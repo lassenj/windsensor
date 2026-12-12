@@ -10,27 +10,28 @@ from ws_draft import lstr, fnum
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
-SH1 = (0.0, 0.0)                  # sheet 1 origin
-AA = (105.0, 60.0, 5.0)           # A-A view: origin offset + scale
+# rev B: geometry is at true size in model space, A-A at the origin -> scale 1
 
 # name, A tag, B tag, view scale, spec value (text), note
 PAIRS = [
-    ("Vane hub bore to tube (radial)", "vane_outline", "tube", 5, "0.30", "spec sec. 2"),
-    ("Cup hub bore to tube (radial)", "cup_outline", "tube", 5, "0.30", "spec sec. 2"),
-    ("Vane hub to cup hub (axial)", "vane_outline", "cup_outline", 5, "1.0", "spec sec. 2"),
-    ("Thrust washer to ring magnet (axial)", "washer", "ring", 5, "0.5", "spec sec. 2"),
+    ("Vane hub bore to tube (radial)", "vane_outline", "tube", 1, "0.30", "spec sec. 2"),
+    ("Cup hub bore to tube (radial)", "cup_outline", "tube", 1, "0.30", "spec sec. 2"),
+    ("Vane hub to cup hub (axial)", "vane_outline", "cup_outline", 1, "1.0", "spec sec. 2"),
+    ("Thrust washer to ring magnet (axial)", "washer", "ring", 1, "0.5", "spec sec. 2"),
     ("Counterweight to cup sweep", "sv_vane", "sweep", 1, ">= 6", "spec sec. 2 (1:1 view)"),
-    ("TMAG5273 top to cap underside", "tmag", "body", 5, "-", "static"),
-    ("Disc PCB to cavity wall (radial)", "disc", "body", 5, "-", "static"),
-    ("Washer bore to tube (radial)", "washer", "tube", 5, "-", "washer fixed"),
-    ("Ring magnet bore to tube (radial)", "ring", "tube", 5, "-", "rotating"),
-    ("Speed magnet to tube (radial)", "smag", "tube", 5, "-", "rotating"),
-    ("Speed magnet to upper cup sleeve", "smag", "csl2", 5, "-", "same part"),
-    ("DRV5032 face to speed magnet", "drv", "smag", 5, "-", "sensing gap"),
-    ("Tube top to jewel (axial)", "tube", "jewel", 5, "-", "rotating"),
-    ("Pivot tip to jewel recess", "pin", "jewel", 5, "0 (contact)", "pivot"),
-    ("Sleeve bore to tube (radial)", "vsl1", "tube", 5, "0 (running fit)", "bearing"),
-    ("Vane hub to body top (axial)", "vane_outline", "body", 5, "0.8 (washer)", "rotating"),
+    ("TMAG5273 top to cap underside", "tmag", "body", 1, "-", "static"),
+    ("Disc PCB to body (stop ring)", "disc", "body", 1, "0 (contact)", "located on stop ring"),
+    ("Washer bore to tube (radial)", "washer", "tube", 1, "-", "washer fixed"),
+    ("Ring magnet bore to tube (radial)", "ring", "tube", 1, "-", "rotating"),
+    ("Speed magnet to tube (radial)", "smag", "tube", 1, "-", "rotating"),
+    ("Speed magnet to upper cup sleeve", "smag", "csl2", 1, "-", "same part"),
+    ("DRV5032 face to speed magnet", "drv", "smag", 1, "-", "sensing gap"),
+    ("Tube top to jewel (axial)", "tube", "jewel", 1, "-", "rotating"),
+    ("Pivot tip to jewel recess", "pin", "jewel", 1, "0 (contact)", "pivot"),
+    ("Sleeve bore to tube (radial)", "vsl1", "tube", 1, "0 (running fit)", "bearing"),
+    ("Vane hub to body top (axial)", "vane_outline", "body", 1, "0.8 (washer)", "rotating"),
+    ("Speed magnet to lower cup sleeve", "smag", "csl1", 1, "-", "same part"),
+    ("Ring magnet to lower vane sleeve", "ring", "vsl1", 1, "-", "same part, roof"),
 ]
 # point-to-curve: name, model point (x, z), B tag, spec
 POINTS = [("Pin shoulder to jewel face (axial)", (1.25, 29.9), "jewel", "0.5")]
@@ -83,8 +84,7 @@ def build():
                  f'(if (and A B) (rep {lstr(nm)} (mind A B) {sc}.0 {lstr(spec)} {lstr(note)}) '
                  f'(write-line (strcat {lstr(nm)} ",MISSING") *mf*))')
     for nm, (x, z), b, spec in POINTS:
-        px, py = SH1[0] + AA[0] + AA[2] * x, SH1[1] + AA[1] + AA[2] * z
-        o.append(f'(setq B (curves-of {lstr(b)}))(rep {lstr(nm)} (ptd (list {fnum(px)} {fnum(py)} 0.0) B) 5.0 {lstr(spec)} "point query")')
+        o.append(f'(setq B (curves-of {lstr(b)}))(rep {lstr(nm)} (ptd (list {fnum(x)} {fnum(z)} 0.0) B) 1.0 {lstr(spec)} "point query")')
     o.append('(foreach x *tmp* (vla-Delete x))(setq *tmp* nil)(close *mf*)(princ)')
     p = os.path.join(OUT, "measure.lsp")
     open(p, "w", encoding="utf-8").write("\n".join(o))

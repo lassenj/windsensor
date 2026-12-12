@@ -31,21 +31,30 @@ D = dict(
     sock_r=P["rod_od"] / 2 + 1.5, sock_len=22.0,         # Ø11 x 22
     rodbore_r=P["rod_od"] / 2 + 0.05, rodbore_s0=4.0,    # Ø8.05 from s=4
     rodpass_r=P["rod_id"] / 2, rodpass_s=(-2.0, 6.0),    # Ø6
-    wirech_x=2.9, wirech_r=0.6, wirech_z=(P["cavity_top"] - 0.5, P["cavity_top"] + 1.5),
-    slot_body=(0.3, 3.3, -3.2, -2.0, 0.6),               # x0,x1,z0,z1,half-y
+    # rev B: wire channel moved out x 2.9 -> 3.5 (web to tube seat 0.3 -> 0.9)
+    wirech_x=3.5, wirech_r=0.6, wirech_z=(P["cavity_top"] - 0.5, P["cavity_top"] + 1.5),
+    slot_body=(0.3, 3.9, -3.2, -2.0, 0.6),               # x0,x1,z0,z1,half-y
     slot_tube=(0.5, 2.5, -3.2, -2.0, 0.5),
     pin_bot=26.0, pin_cyl_top=P["tube_top"] + 0.9, pin_tip=P["tube_top"] + 0.9 + 1.1, pin_tip_r=0.05,
-    sliver=(-0.55, -0.15, 21.9, 25.1, 1.0), drv=(-0.15, 0.25, 22.8, 24.2, 0.55), drv_zc=23.5,
+    # rev B: speed magnet / DRV5032 plane z 23.5 -> 22.5 (between the cup hub sleeves)
+    sliver=(-0.55, -0.15, 20.9, 24.1, 1.0), drv=(-0.15, 0.25, 21.8, 23.2, 0.55), drv_zc=22.5,
     tmag_h=1.45, tmag_l=2.9, tmag_w=1.6,
     bore_r=2.3,
     ring_z0=P["washer_t"] + 0.5,
-    vs1=P["washer_t"] + P["ring_h"] + 1.0, vs2=P["vane_hub_top"] - P["sleeve_len"],
-    boom_z=6.0, boom_r=1.5, boom_x=(-108.0, -4.0), cwboom_x=(4.0, 30.0), cw_x=(26.0, 38.0), cw_r=4.5,
-    fin=(-109.0, -67.0, -5.0, 25.0, 0.6),
+    # rev B: vane hub sleeves pressed from the top through a continuous %%c5.5 bore, lower one
+    # seated on a shoulder at z 5.1 (magnet roof 0.5 -> 0.8)
+    vs1=5.1, vs2=P["vane_hub_top"] - P["sleeve_len"],
+    # rev B: booms, fin and counterweight holder sit on the print bed (z 0.8) -> no support
+    boom_z=P["washer_t"] + 1.5, boom_r=1.5, boom_x=(-108.0, -5.8), cwboom_x=(5.8, 26.0),
+    cw_x=(26.0, 39.0), cw_r=5.0, cw_zc=P["washer_t"] + 5.0,          # printed holder %%c10 x 13
+    brass_x=(27.0, 39.0), brass_r=4.0,                               # brass rod %%c8 x 12, glued
+    fin=(-109.0, -67.0, P["washer_t"], P["washer_t"] + 30.0, 0.6),
     jewel_z=(30.4, 31.9), jewel_r=1.5, jewel_cone=(0.9, 0.6),
-    cs1=P["cup_hub_bot"] + 1.0, cs2=24.5,
-    smag_x=(2.4, 4.4), smag_hole_x=(2.2, 4.4), smag_z=23.5, smag_r=1.0,
+    # rev B: cup hub sleeves pressed from below through a continuous %%c5.5 bore to a shoulder at 28.5
+    cs1=P["cup_hub_bot"], cs2=24.5, cbore_top=28.5,
+    smag_x=(3.55, 5.55), smag_hole_x=(3.55, 6.5), smag_z=22.5, smag_r=1.0,
     arm_r0=5.0,
+    pcb_stop_r=4.2,                                    # rev B: %%c8.4 stop ring locates the disc PCB
 )
 D["pcb_top"] = P["cavity_top"] - 0.2 - D["tmag_h"]          # -5.65
 D["pcb_bot"] = D["pcb_top"] - P["pcb_t"]
@@ -98,7 +107,8 @@ def head_sections(variant="A"):
     j0 = (0.0, jz)
     cav_bot = body_bot + 1.5
     body = unary_union([rect(-R, R, body_bot, 0), along(j0, HEAD_ROD_ANG, 0, D["sock_len"], D["sock_r"])])
-    body = body.difference(rect(-D["cav_r"], D["cav_r"], cav_bot, P["cavity_top"]))
+    body = body.difference(rect(-D["cav_r"], D["cav_r"], cav_bot, D["pcb_top"]))
+    body = body.difference(rect(-D["pcb_stop_r"], D["pcb_stop_r"], D["pcb_top"] - 0.01, P["cavity_top"]))
     body = body.difference(along(j0, HEAD_ROD_ANG, D["rodbore_s0"], 34, D["rodbore_r"]))
     body = body.difference(along(j0, HEAD_ROD_ANG, *D["rodpass_s"], D["rodpass_r"]))
     if variant == "B":                     # potting cavity between rod end and body cavity
@@ -132,12 +142,15 @@ def head_sections(variant="A"):
             rect(-VB["skirt_ir"], VB["skirt_ir"], VB["vskirt_z0"] - 1, z0v))
     hub = hub.difference(rect(-P["ring_od"] / 2, P["ring_od"] / 2, D["ring_z0"], D["ring_z1"]))
     hub = hub.difference(rect(-D["bore_r"], D["bore_r"], z0v - 1, P["vane_hub_top"] + 1))
-    for sz in (D["vs1"], D["vs2"]):
-        hub = hub.difference(rect(-P["sleeve_od"] / 2, P["sleeve_od"] / 2, sz, sz + P["sleeve_len"]))
+    hub = hub.difference(rect(-P["sleeve_od"] / 2, P["sleeve_od"] / 2, D["vs1"], P["vane_hub_top"] + 1))
     bz, br = D["boom_z"], D["boom_r"]
     boom = rect(D["boom_x"][0], D["boom_x"][1], bz - br, bz + br)
     cwb = rect(D["cwboom_x"][0], D["cwboom_x"][1], bz - br, bz + br)
-    cw = rect(D["cw_x"][0], D["cw_x"][1], bz - D["cw_r"], bz + D["cw_r"])
+    cz = D["cw_zc"]
+    cw = rect(D["cw_x"][0], D["cw_x"][1], cz - D["cw_r"], cz + D["cw_r"]).difference(
+        rect(D["brass_x"][0], D["cw_x"][1] + 1, cz - D["brass_r"] - 0.1, cz + D["brass_r"] + 0.1))
+    S["brass"] = rect(D["brass_x"][0], D["brass_x"][1], cz - D["brass_r"], cz + D["brass_r"])
+    S["cw_solid"] = rect(D["cw_x"][0], D["cw_x"][1], cz - D["cw_r"], cz + D["cw_r"])
     fx0, fx1, fz0, fz1, _ = D["fin"]
     fin = rect(fx0, fx1, fz0, fz1)
     S["vane_hub"] = hub
@@ -155,8 +168,7 @@ def head_sections(variant="A"):
             rect(-VB["skirt_ir"], VB["skirt_ir"], VB["cskirt_z0"] - 1, cb))
     ch = ch.difference(rect(-D["bore_r"], D["bore_r"], cb - 3, D["jewel_z"][0]))
     ch = ch.difference(rect(-D["jewel_r"], D["jewel_r"], *D["jewel_z"]))
-    for sz in (D["cs1"], D["cs2"]):
-        ch = ch.difference(rect(-P["sleeve_od"] / 2, P["sleeve_od"] / 2, sz, sz + P["sleeve_len"]))
+    ch = ch.difference(rect(-P["sleeve_od"] / 2, P["sleeve_od"] / 2, cb - 3, D["cbore_top"]))
     ch = ch.difference(rect(D["smag_hole_x"][0], D["smag_hole_x"][1], D["smag_z"] - D["smag_r"], D["smag_z"] + D["smag_r"]))
     az, ar = P["arm_z"], P["arm_d"] / 2
     arm0 = rect(D["arm_r0"], P["cup_r"], az - ar, az + ar)
@@ -191,7 +203,7 @@ def head_exterior():
     E["body"] = unary_union([rect(-R, R, P["body_bot"], 0), along(J0, HEAD_ROD_ANG, 0, D["sock_len"], D["sock_r"])])
     E["washer"] = rect(-P["washer_od"] / 2, P["washer_od"] / 2, 0, P["washer_t"])
     S = head_sections()
-    E["vane"] = unary_union([rect(-R, R, P["washer_t"], P["vane_hub_top"]), S["boom"], S["cwboom"], S["cw"], S["fin"]])
+    E["vane"] = unary_union([rect(-R, R, P["washer_t"], P["vane_hub_top"]), S["boom"], S["cwboom"], S["cw_solid"], S["fin"]])
     E["cup_hub"] = rect(-R, R, P["cup_hub_bot"], P["cup_hub_top"])
     E["rod"] = along(J0, HEAD_ROD_ANG, D["sock_len"], 4 + P["rod_len_shown"], P["rod_od"] / 2)
     return E
@@ -216,7 +228,7 @@ CELL = dict(x0=-30.0, x1=-5.0, y=8.0, z=BWALL + 7.6, r=7.25)
 PCB = dict(cx=10.0, cy=-10.0, l=36.0, w=18.0, t=1.0, z0=BWALL + 4)
 COMP = {  # name: (cx, cy, sx, sy, sz)  on top of PCB, z0 = 7
     "E73": (17, -10, 18, 13, 2.2), "BQ25570": (2, -14, 3.5, 3.5, 0.9),
-    "LSM6DSO": (2, -6, 2.5, 3.0, 0.9), "BME280": (-5, -17, 2.5, 2.5, 0.95)}
+    "LSM6DSO": (2, -6, 2.5, 3.0, 0.9), "BME280": (-2, -17.5, 2.5, 2.5, 0.95)}   # rev B: BME280 off the standoff at (-6,-17)
 STANDOFFS = ((-6, -17), (26, -17), (-6, -3), (26, -3))
 VENT = dict(x=-5.0, z=8.0, r=3.0)
 PLATE = (90.0, 50.0, 3.0)
