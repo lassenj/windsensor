@@ -1,0 +1,17 @@
+windsensor - "Tern" masthead wind sensor
+Copyright (c) 2026 lassenj
+
+This repository is open hardware and open software, under two permissive licences:
+
+  Hardware: everything in 3D_design/ (except 3D_design/cad_tools/), electronics/
+  and docs/ (models, STEP files, drawings, PCB designs, documentation) is licensed
+  under the CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0).
+  See LICENSE-CERN-OHL-P-2.0.txt.
+
+  Software: everything in software/ and 3D_design/cad_tools/ (firmware, drawing
+  and analysis scripts) is licensed under the MIT License. See LICENSE-MIT.txt.
+
+SPDX-License-Identifier: CERN-OHL-P-2.0 AND MIT
+
+The design is provided as is, without any warranty. A wind sensor on a masthead
+is not a safety device; do not rely on it for navigation.
