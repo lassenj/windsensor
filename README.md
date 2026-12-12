@@ -4,8 +4,9 @@
 easy to 3D-print, easy to build, made from off-the-shelf parts.
 (The name is a slender seabird – and sounds like the German *Törn*, a sailing trip.)
 
-![Head section A-A](docs/images/head_section.png)
+![Tern head rev C1](docs/images/head_revC1_iso.png)
 
+**3D view:** [head rev C1 in GitHub's STL viewer](3D_design/stl/tern_head_assembly_revC1.stl) ·
 **3D model (Onshape, public):** [windsensor Tern](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246) – rev C, work in progress.
 
 ## How it works
@@ -15,9 +16,19 @@ easy to 3D-print, easy to build, made from off-the-shelf parts.
   (I²C) in the body.
 - **Wind speed:** a Ø2 × 2 magnet in the cup hub passes a DRV5032 Hall switch on a small
   strip PCB inside the spindle tube.
-- **Base** at the mast top: nRF52840 BLE module (E73), BQ25570 solar harvester, LiFePO4
-  14250 cell, LSM6DSO IMU (heel/pitch), BME280 (pressure, temperature, humidity); flexible
-  solar cells on the lid. A 5-core cable runs through the rod.
+- **Base** at the mast top: BQ25570 solar harvester, LiFePO4 14250 cell, flexible solar
+  cells on the lid. Rev A/B also had the radio in the base; from rev C the **E73 nRF52840
+  module sits in the head** (PCB-04 carrier, antenna end up), clear of the aluminium mast top.
+  Rev A/B: LSM6DSO IMU (heel/pitch) and BME280 (pressure, temperature, humidity) on the
+  base board. In rev C the BME280 moves into the head as well (vent in the body); the IMU
+  location is still open.
+
+## Status – 3D model rev C (Onshape)
+- **Rev C1** (this repo): E73 module in the head; Ø17 body with a 30° rod socket; vane below
+  the cup rotor, as in rev B. Exports in [`3D_design/stl/`](3D_design/stl/) and
+  [`3D_design/step/`](3D_design/step/).
+- **Rev C2** (next): vane on top, cup rotor below. The fin is then out of the cup wake and the
+  tail can be shorter. The TMAG5273 moves onto a sensor strip inside a 5 × 4 spindle tube.
 
 ## Repository
 | Folder | Content |

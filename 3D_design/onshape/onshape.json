@@ -1,0 +1,35 @@
+{
+  "document": "d537baeb9c5f2f2ad3964226",
+  "workspace": "0bbbae7386d6a837981e5246",
+  "source": "tern.fs",
+  "features": [
+    {
+      "type": "ternHead",
+      "name": "Tern head rev C",
+      "parameters": [
+        {
+          "btType": "BTMParameterBoolean-144",
+          "parameterId": "printed",
+          "value": true
+        },
+        {
+          "btType": "BTMParameterBoolean-144",
+          "parameterId": "purchased",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "partstudio": "cb85950607e34d6c7f497c56",
+  "featurestudio": "330952a3cafd9231d6868755",
+  "studios": {
+    "P-01 Body": "cb85950607e34d6c7f497c56",
+    "P-02 Vane": "be6144c443c3000ebbe368fc",
+    "P-03 Rotor": "601ac0a61e7fc36f31612bb0",
+    "Head purchased": "95acd2f33baca1a569444404",
+    "Rod": "7325253ef17bb211aed1141a"
+  },
+  "assemblies": {
+    "Head assembly": "60e0c968429d326fff6bca03"
+  }
+}

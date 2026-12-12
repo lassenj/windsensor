@@ -1,13 +1,16 @@
 # 3D design
 
-Rev C (E73 nRF52840 module moved into the sensor head) is modelled in Onshape: [windsensor Tern](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246).
-STL/STEP exports from Onshape go into `stl/` and `step/`.
+Rev C (E73 nRF52840 module moved into the sensor head) is modelled in Onshape: [windsensor Tern](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246),
+built through the REST API – see [`onshape/`](onshape/).
+
+**3D view:** [complete head rev C1](stl/tern_head_assembly_revC1.stl) (opens in GitHub's STL viewer).
 
 | Path | Content |
 |---|---|
 | `model.py` | parametric CadQuery model; dict `P` is the source of truth for all dimensions (**still rev A**) |
-| `step/` | STEP export of head and base from `model.py` (rev A) |
-| `stl/` | print-ready STL files (to come) |
+| `onshape/` | scripts and ids for the Onshape model (rev C) |
+| `step/` | `tern_head_assembly_revC1.step` (Onshape, rev C1); `windsensor_head/base.step` from `model.py` (rev A) |
+| `stl/` | rev C1: `tern_P-01_body`, `tern_P-02_vane`, `tern_P-03_rotor` (print files, mm) and `tern_head_assembly` (all parts incl. purchased, for viewing) |
 | `drawings/` | ZWCAD drawing set rev B (`windsensor_rev_B.dwg`, not in the repository – generate it as below): geometry 1:1 in model space, one paper-space layout per sheet (A2/A3) |
 | `cad_tools/` | Python and AutoLISP scripts that generate the drawing set |
 
