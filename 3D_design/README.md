@@ -5,7 +5,7 @@
 | `model.py` | parametric CadQuery model; dict `P` is the source of truth for all dimensions (**still rev A**) |
 | `step/` | STEP export of head and base from `model.py` (rev A) |
 | `stl/` | print-ready STL files (to come) |
-| `drawings/windsensor_rev_B.dwg` | ZWCAD drawing set rev B: geometry 1:1 in model space, one paper-space layout per sheet (A2/A3) |
+| `drawings/` | ZWCAD drawing set rev B (`windsensor_rev_B.dwg`, not in the repository – generate it as below): geometry 1:1 in model space, one paper-space layout per sheet (A2/A3) |
 | `cad_tools/` | Python and AutoLISP scripts that generate the drawing set |
 
 ## Regenerating the drawing set
@@ -17,7 +17,7 @@ python ws_sheets.py        # -> out/windsensor_rev_B.lsp   (geometry from ws_geo
 python ws_measure.py       # -> out/measure.lsp            (clearance measurement)
 ```
 
-Then, in a new ZWCAD drawing:
+Then, in a new ZWCAD drawing (save it as `drawings/windsensor_rev_B.dwg`):
 
 ```lisp
 (load "<repo>/3D_design/cad_tools/out/windsensor_rev_B.lsp")

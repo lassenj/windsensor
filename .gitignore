@@ -28,3 +28,6 @@ desktop.ini
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# DWG not published (file metadata holds the local login); rebuild it with 3D_design/cad_tools
+3D_design/drawings/*.dwg

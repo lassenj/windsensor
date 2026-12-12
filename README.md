@@ -20,7 +20,7 @@ easy to 3D-print, easy to build, made from off-the-shelf parts.
 ## Repository
 | Folder | Content |
 |---|---|
-| [`3D_design/`](3D_design/) | parametric model (`model.py`), STEP files, ZWCAD drawing set (`.dwg`) and the scripts that generate it |
+| [`3D_design/`](3D_design/) | parametric model (`model.py`), STEP files and the scripts that generate the ZWCAD drawing set |
 | [`electronics/`](electronics/) | block diagram, cable pin-out, PCB-01/02/03 nets and placement; ECAD projects to come |
 | [`software/`](software/) | firmware (to come) |
 | [`docs/`](docs/) | drawing PDFs, clearance table, images |

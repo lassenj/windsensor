@@ -529,7 +529,7 @@ class Sheet:
             L.pline("THIN", [(x, ys[0]), (x, ys[1])])
         T = lambda x, y, s, h=2.5: L.text("TEXT", (x, y), h, s)
         lab = lambda x, y, s: L.text("TEXT", (x, y), 1.8, s)
-        lab(x0 + 1, y0 + 43, "Project"); T(x0 + 2, y0 + 37.8, "TAKE FIVE wind sensor", 3.5)
+        lab(x0 + 1, y0 + 43, "Project"); T(x0 + 2, y0 + 37.8, "TAKE FIVE wind sensor \"Tern\"", 3.5)
         lab(x0 + 113, y0 + 43, "Drawing no."); T(x0 + 114, y0 + 37.8, self.no, 3.5)
         lab(x0 + 1, y0 + 34, "Title"); T(x0 + 2, y0 + 28.6, self.title, 3.5)
         lab(x0 + 1, y0 + 25, "Scale"); T(x0 + 2, y0 + 19.8, self.scale_txt)
