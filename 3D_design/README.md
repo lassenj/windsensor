@@ -1,5 +1,8 @@
 # 3D design
 
+Rev C (E73 nRF52840 module moved into the sensor head) is modelled in Onshape: [windsensor Tern](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246).
+STL/STEP exports from Onshape go into `stl/` and `step/`.
+
 | Path | Content |
 |---|---|
 | `model.py` | parametric CadQuery model; dict `P` is the source of truth for all dimensions (**still rev A**) |

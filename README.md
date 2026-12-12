@@ -6,6 +6,8 @@ easy to 3D-print, easy to build, made from off-the-shelf parts.
 
 ![Head section A-A](docs/images/head_section.png)
 
+**3D model (Onshape, public):** [windsensor Tern](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246) – rev C, work in progress.
+
 ## How it works
 - **Head** on a carbon rod (8 × 6) at the masthead: cup anemometer and wind vane on one
   stainless spindle tube, running in iglidur sleeves with a sapphire jewel pivot at the top.
@@ -20,7 +22,7 @@ easy to 3D-print, easy to build, made from off-the-shelf parts.
 ## Repository
 | Folder | Content |
 |---|---|
-| [`3D_design/`](3D_design/) | parametric model (`model.py`), STEP files and the scripts that generate the ZWCAD drawing set |
+| [`3D_design/`](3D_design/) | parametric model (`model.py`), STEP files, the scripts that generate the ZWCAD drawing set; rev C model in [Onshape](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246) |
 | [`electronics/`](electronics/) | block diagram, cable pin-out, PCB-01/02/03 nets and placement; ECAD projects to come |
 | [`software/`](software/) | firmware (to come) |
 | [`docs/`](docs/) | drawing PDFs, clearance table, images |
