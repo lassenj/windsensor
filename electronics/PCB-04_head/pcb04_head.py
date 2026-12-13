@@ -50,8 +50,8 @@ def build():
     s.place(C, "C5", "100n", (200.66, 60.96), {"1": "VBAT", "2": "GND"}, C0402, fields=C100N)
     # ---------------- rotor: TMR bipolar latch at the bottom edge, on the axis
     s.place(LIB["tern:TMR_Latch_SOT23"], "U3", "TMR1215S", (180.34, 160.02), {"VCC": "VBAT", "GND": "GND", "OUT": "ROTOR"},
-            fields={"MPN": "TMR1215S (MDT) or LF11215TMR (Littelfuse) - check pin-out",
-                    "Note": "on the axis, 1 mm above the board bottom edge; sensing axis = board X"})
+            fields={"MPN": "TMR1215S", "Note": "MultiDimension TMR121x datasheet V2.0.1: 1 VCC, 2 VOUT, 3 GND; sensing "
+                    "axis along the package long side = board X; sensor area 0.475 mm off centre towards pin 1, placed on the axis"})
     s.place(C, "C6", "100n", (200.66, 160.02), {"1": "VBAT", "2": "GND"}, C0402, fields=C100N)
     # ---------------- accelerometer (heel, pitch) and air sensor, back side
     s.place(LIB["tern:LIS2DW12"], "U4", "LIS2DW12", (180.34, 106.68),

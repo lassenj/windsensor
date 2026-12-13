@@ -22,7 +22,7 @@ JLC_MIN_ASSEMBLED = 2           # JLCPCB assembles at least 2 of them
 ELEC_PRICE = {
     "E73-2G4M08S1C": (7.59, "C356849", "lcsc_e73", False),
     "TMAG5273A1QDBVR": (0.64, "C3716049", "lcsc_tmag", False),
-    "TMR1215S": (1.50, "", "est", False),     # not at LCSC: DigiKey/Mouser (TMR1215S or LF11215TMR), by hand
+    "TMR1215S": (1.50, "", "est", False),     # MultiDimension; not at LCSC: DigiKey/Mouser, by hand
     "LIS2DW12": (0.94, "C189624", "lcsc_lis", True),
     "BMP390": (3.00, "C5124834", "est", True),       # LCSC page shows no price to scripts: estimate
     "BQ25504RGTR": (3.32, "C2876746", "lcsc_bq", True),

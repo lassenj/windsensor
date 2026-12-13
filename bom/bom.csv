@@ -20,7 +20,7 @@ PCB-04 parts,1,4u7 C_0402_1005Metric,,,0.01,0.02,0.05,0.01,est.,C9; JLCPCB assem
 PCB-04 parts,2,4k7 R_0402_1005Metric,,,0.005,0.02,0.05,0.01,est.,R1 R2; JLCPCB assembly
 PCB-04 parts,1,E73-2G4M08S1C E73-2G4M08S1C,E73-2G4M08S1C,C356849,7.59,7.59,37.95,7.59,https://www.lcsc.com/product-image/C356849.html,U1; hand-soldered (buy from LCSC)
 PCB-04 parts,1,TMAG5273A1QDBVR SOT-23-6,TMAG5273A1QDBVR,C3716049,0.64,0.64,3.2,0.64,https://www.lcsc.com/product-detail/C3716049.html,U2; hand-soldered (buy from LCSC)
-PCB-04 parts,1,TMR1215S SOT-23-3,TMR1215S (MDT) or LF11215TMR (Littelfuse) - check pin-out,,1.5,1.5,7.5,1.5,est.,U3; hand-soldered (buy from LCSC)
+PCB-04 parts,1,TMR1215S SOT-23-3,TMR1215S,,1.5,1.5,7.5,1.5,est.,U3; hand-soldered (buy from LCSC)
 PCB-04 parts,1,LIS2DW12 LGA-12_2x2mm_P0.5mm,LIS2DW12TR,C189624,0.94,1.88,4.7,0.94,https://www.lcsc.com/product-detail/C189624.html,U4; JLCPCB assembly
 PCB-04 parts,1,BMP390 Bosch_LGA-10_2x2mm_P0.5mm,BMP390,C5124834,3.0,6.0,15.0,3.0,est.,U5; JLCPCB assembly
 PCB-03 parts,2,4u7 C_0603_1608Metric,,,0.01,0.04,0.1,0.02,est.,C1 C2; JLCPCB assembly

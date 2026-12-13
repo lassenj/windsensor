@@ -41,7 +41,8 @@ PLACE = {
     "TP5": (4.1, 16.6, 0, "B"),
     "C2": (1.9, 18.35, 0, "B"),
     "C1": (-2.6, 18.2, 0, "B"),
-    "U3": (0.0, 21.45, 90, "B"),         # TMR latch: long side across the board (sensing axis = board x, check datasheet)
+    "U3": (-0.475, 21.45, 90, "B"),      # TMR1215S: long side across the board = sensing axis (board x); its sensor
+                                         # area is 0.475 off the package centre towards pin 1 (+x): shifted onto the axis
     "C6": (2.6, 21.9, 90, "B"),
     "TP1": (5.6, 22.6, 0, "B"),          # cable pads on the rod side (board right = model -X)
     "TP2": (5.6, 20.0, 0, "B"),

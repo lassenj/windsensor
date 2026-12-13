@@ -33,9 +33,10 @@ z_vane_mag = -(T.U_HEAD_END + T.MAG_L / 2)          # magnet centres
 z_rot_mag = F + T.U_HEAD_END + T.MAG_L / 2
 # sensing elements as placed in PCB-04_head/layout.py (board front face at global y -0.8, back face at -1.6):
 # TMAG5273 on the front, Hall elements on the axis 1.15 mm below the board top edge, ~0.5 mm above the board;
-# TMR latch on the back, package centre on the axis 2.15 mm above the board bottom edge, die ~0.5 mm below the board
+# TMR latch on the back, sensor area on the axis 2.15 mm above the board bottom edge; die 0.6-0.8 mm under the package
+# top (TMR121x datasheet fig. 11), package ~1.1 high -> ~0.4 mm below the board
 tmag = np.array([0.0, -0.8 + 0.5, T.CAR_TOP - 1.15])
-tmr = np.array([0.0, -1.6 - 0.5, T.CAR_BOT + 2.15])
+tmr = np.array([0.0, -1.6 - 0.4, T.CAR_BOT + 2.15])
 
 angles = np.arange(0, 360, 5)
 
@@ -107,9 +108,12 @@ if best:
     print(f"-> first position meeting both (A > 2.6 x BOP, off-window >= 2 ms): y {best[0]:+.1f}, gap {best[1]:.1f} mm,"
           f" A {best[2]:.1f} mT")
 
-# bipolar latch instead (TMR1215S / LF11215TMR, +-1.7 mT): toggles at +BOP and -BRP -> high half a turn, low half a turn
+# bipolar latch instead: TMR1215S (MultiDimension TMR121x datasheet V2.0.1): BOP -3.5 mT, BRP +3.5 mT typ, |max| 4.0 mT;
+# the datasheet asks for a peak field >= 2 x BOP. Toggles at BOP and BRP -> high half a turn, low half a turn
+LATCH_MAX = 4.0
 p = tmr
 A = np.abs(field_at(p, z_rot_mag)[:, 0]).max()
 half = 1 / (2 * rev_s) * 1e3
-print(f"bipolar latch at the planned position (gap {abs(p[2] - z_rot_mag) - T.MAG_L / 2:.1f} mm): A {A:.1f} mT = {A / BOP:.0f} x BOP,"
+print(f"bipolar latch at the planned position (gap {abs(p[2] - z_rot_mag) - T.MAG_L / 2:.1f} mm): A {A:.1f} mT"
+      f" = {A / LATCH_MAX:.1f} x the worst-case switch point {LATCH_MAX} mT (datasheet: >= 2 x),"
       f" each state lasts {half:.1f} ms at {V_MAX:.0f} m/s = {half * F_RESP / 1e3:.0f} sample periods -> ok")

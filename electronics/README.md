@@ -18,7 +18,7 @@ BQ25504.) PCB-01 and PCB-02 (rev B) are dropped.
 
 **Rotor sensor:** the DRV5032 samples at 20 Hz (80 Hz for the DG version), which counts the rotor only up to
 about 13 m/s wind. At 40 m/s the rotor turns about 62 times a second (cup centre at about 1/3 of the wind speed,
-r = 34 mm). A **bipolar TMR latch** samples at 1 kHz at 1.5 µA and toggles at ±1.7 mT: high for half a turn, low
+r = 34 mm). A **bipolar TMR latch** samples at 1 kHz at 1.5 µA and toggles at ±3.5 mT (±4.0 mT worst case): high for half a turn, low
 for the other half, i.e. 8 ms per state at 40 m/s = 8 samples. An *omnipolar* switch does not work here: with
 the turning magnet it is off only near the zero crossings, and that window is shorter than 2 samples wherever
 the field is strong enough to switch safely ([`calc/magnet_field.py`](calc/magnet_field.py)).
@@ -30,7 +30,7 @@ Steps:
    | Function | Part | Why |
    |---|---|---|
    | vane angle | **TMAG5273A1** (SOT-23-6), ±40/±80 mT range | 26 mT at the Hall element (19–36 mT for ±0.5 mm element position); the other magnet adds at most 0.36° error |
-   | rotor | **TMR1215S** (MDT) or **LF11215TMR** (Littelfuse), bipolar TMR latch, SOT-23-3, 1.8–5.5 V, 1.5 µA, push-pull | 37 mT at 2.6 mm = 22 × the switching point; 8 samples per state at 40 m/s |
+   | rotor | **TMR1215S** (MultiDimension), bipolar TMR latch, SOT-23-3, 1.8–5.5 V, 1.5 µA, push-pull; datasheet TMR121x V2.0.1: pins 1 VCC, 2 VOUT, 3 GND, sensing axis along the package's long side, sensor area 0.475 mm off centre towards pin 1 | 16 mT peak = 4 × the worst-case switch point (datasheet asks ≥ 2 ×); 8 samples per state at 40 m/s |
    | radio | **E73-2G4M08S1C** (nRF52840), 43 castellated pads, 1.27 mm pitch – hand-solderable | VDD 1.7 V and up; SWDIO pin 37, SWCLK pin 39, RESET (P0.18) pin 26 |
    | 32 kHz clock | none on the module (XL1/XL2 pins 11/13 are free): use the internal RC (LFRC), footprint for a 2012 crystal as an option | saves space; crystal saves ~0.5 µA |
    | heel/pitch | **LIS2DW12** (LGA-12 2 × 2), accelerometer only | 0.38 µA at 1.6 Hz (datasheet), gravity is enough for heel/pitch; LSM6DSO adds a gyro and more current |
@@ -76,7 +76,7 @@ Steps:
    - Rules: 0.15 mm tracks and gaps, 0.6/0.3 mm vias, 0.2 mm copper to the edge (JLCPCB 2-layer standard).
    - Tracks only at 0°, 45° and 90° (each stretch of a found path: one straight run plus one 45° run).
    - Fields at the layout positions ([`calc/magnet_field.py`](calc/magnet_field.py)): TMAG5273 35.6 mT, up to
-     51 mT with tolerances → A1 in its **80 mT range**; TMR latch 15.8 mT = 9 × BOP, 8 ms per state at 40 m/s.
+     51 mT with tolerances → A1 in its **80 mT range**; TMR latch 16.1 mT = 4 × its worst-case switch point (4.0 mT), 8 ms per state at 40 m/s.
    - The routing is done by a small grid router ([`tools/kipcb.py`](tools/kipcb.py)) – fine for 13 nets on a
      tiny board, but worth a look in KiCad before ordering (`PCB-04_head/PCB-04_head.kicad_pcb`).
 5. [x] Fit check (2026-12-13): the board's KiCad STEP (`PCB-04_head/PCB-04_head.step`, exported by hand with
@@ -109,18 +109,17 @@ Steps:
      10 nF CREF (PCB-03 C5) is C0G.
    - In JLCPCB's placement preview, check the rotation of every IC (their reel orientation can differ from
      KiCad's).
-   - **Before ordering:** check the TMR latch's pin-out (assumed 1 VCC, 2 OUT, 3 GND, as MDT's TMR13xx) and
-     sensing direction (assumed along the board's x) against the datasheet of the part actually bought; the
-     datasheets couldn't be fetched here.
+   - TMR latch checked against the MultiDimension TMR121x datasheet (V2.0.1): pin-out 1 VCC, 2 VOUT, 3 GND and
+     sensing axis along the package's long side (= board x) as assumed; U3 is shifted 0.475 mm so its off-centre
+     sensor area sits on the rotor axis.
 
 Risks:
 - **Antenna near metal:** the E73 antenna is 5–8 mm from the M4 bolt, nut and bearings of the vane unit; the
   E73 manual asks for the antenna exposed, "preferably vertically upward", away from metal -> early range test
   with a prototype (antenna end up vs. down); fallback: module with an external antenna.
 - 14.2 mm board width leaves little room on the back for parts and the SWD pads (solved in the layout).
-- The TMR latch's sensing direction (board x assumed) and pin-out are from the MDT TMR1302B datasheet; check
-  them for the part ordered. On the back, 2.1 mm off the axis, it also sees an alternating axial field of
-  16 mT, so it switches in either in-plane orientation.
+- The TMR latch on the back sits ~2 mm off the rotor axis (normal to the board); it also sees an alternating
+  axial field there, but only its in-plane sensing axis (board x) counts (datasheet).
 
 Rev B board set (PCB-01 sensor disc, PCB-02 Hall strip, PCB-03 main, 5-core cable): [`../_bak/electronics/README_revB.md`](../_bak/electronics/README_revB.md).
 

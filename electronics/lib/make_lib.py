@@ -35,7 +35,7 @@ def lis2dw12_symbol():
 
 
 def tmr_latch_symbol():
-    # MDT TMR13xx/TMR12xx SOT23-3 pin-out (TMR1302B datasheet: 1 VCC, 2 VOUT, 3 GND) - check for TMR1215S / LF11215TMR
+    # MultiDimension TMR121x datasheet V2.0.1 (SOT23-3): 1 VCC, 2 VOUT, 3 GND
     return k.make_symbol("tern:TMR_Latch_SOT23", "U", "TMR1215S", [("1", "VCC", PW), ("3", "GND", PW)], [("2", "OUT", OUT)],
                          footprint="Package_TO_SOT_SMD:SOT-23-3", descr="TMR bipolar latch, push-pull")
 

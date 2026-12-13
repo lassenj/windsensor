@@ -95,7 +95,7 @@ How the columns are meant:
   Order files: `electronics/PCB-0*/fab/` (see the electronics README, step 6).
 - By hand: the **TMAG5273** (SOT-23-6) and the **E73** (castellated edge pads) on the front of PCB-04 – both bought
   from LCSC – and the **TMR latch** (SOT-23-3) on the back of PCB-04: LCSC doesn't stock it, it comes from
-  DigiKey/Mouser (TMR1215S or LF11215TMR).
+  DigiKey/Mouser (TMR1215S, MultiDimension).
 
 ## Still to fill in
 - LCSC numbers for the plain passives (10 µF, 4.7 µF, 10 nF, 4.7 kΩ, the 4.3–15 MΩ 1 % dividers): left empty on

@@ -11,7 +11,7 @@ ITEMS = [  # name, average current in uA, source / assumption
     ("nRF52840 sleep (System ON, RAM retained, RTC, LFRC)", 3.0, "assumed, measure (datasheet ~1.5-3 uA + LFRC)"),
     ("BLE advertising, 1 s interval, 0 dBm, DCDC", 13.28 * 1.5, "Online Power Profiler 13.28 uC/event, +50 % (DevZone: +54 % measured)"),
     ("TMAG5273 angle, 2 Hz (conversion + I2C)", 2 * 0.5, "assumed 0.5 uC per sample"),
-    ("TMR latch TMR1215S / LF11215TMR", 1.5, "datasheet 1.5 uA"),
+    ("TMR latch TMR1215S", 1.5, "datasheet 1.5 uA"),
     ("rotor edge wake-ups at 6 m/s (2 edges/rev, 30 nC each)", 2 * rev(6) * 0.030, "assumed 3 mA x 10 us"),
     ("BMP390, forced mode once a minute", 1.45, "datasheet 3.2 uA at 1 Hz -> /60 + sleep 1.4 uA"),
     ("LIS2DW12, 1.6 Hz low-power mode 1", 1.0, "datasheet 0.38 uA; up to 2.9 uA measured (ST community)"),

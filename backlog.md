@@ -41,7 +41,7 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
 ## Electronics
 - [x] PCB plan rev C (`electronics/README.md`): all electronics in the head (PCB-04), base power only,
       3-core cable, TMR switch for the rotor (DRV5032 too slow above ~13 m/s), SKiDL + KiCad 9, JLCPCB assembly
-- [x] PCB part checks (plan step 2): TMAG5273A1, TMR bipolar latch (TMR1215S / LF11215TMR), LIS2DW12, BME280,
+- [x] PCB part checks (plan step 2): TMAG5273A1, TMR bipolar latch (TMR1215S), LIS2DW12, BME280,
       E73 without 32 kHz crystal (LFRC), BQ25504, cell feeds the head directly (2-core cable), budget ~29 µA
 - [x] Schematics PCB-04 head and PCB-03 base (KiCad 10, generated from Python, ERC clean)
 - [x] Layout PCB-04 head (KiCad 10, placed and routed by script, DRC clean)
@@ -49,8 +49,10 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
 - [x] Layout PCB-03 base (16 × 16 provisional, DRC clean)
 - [x] JLCPCB order files for both boards (`tools/jlc_fab.py`: Gerbers, BOM, CPL); LCSC numbers for the ICs,
       100 nF and the inductor (Taiyo Yuden CBC3225T220MR, C90320)
-- [ ] **Create PCB** – step 6 of the plan: order; before that: TMR latch pin-out and sensing direction from its
-      datasheet (not readable here), PCB-03 size and pad positions once the base housing exists
+- [x] TMR latch checked against the MultiDimension TMR121x datasheet: pin-out and sensing axis as assumed,
+      switch points +-3.5 mT (4.0 max) -> 16 mT peak = 4 x; U3 shifted 0.475 mm (off-centre sensor area)
+- [ ] **Create PCB** – step 6 of the plan: order; before that: PCB-03 size and pad positions once the base
+      housing exists
 - [ ] **Test PCB** – bring-up, current consumption in sleep and while advertising, harvester start-up from an
       empty cell, sensor readings against a reference
 - [ ] RF test: BLE range from the masthead (halyard test, nRF dongle / nRF Connect), Coded PHY
