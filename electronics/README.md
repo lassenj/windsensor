@@ -69,6 +69,7 @@ Steps:
      (SDA/SCL on the front, VBAT/GND on the back). No copper under the antenna end (keep-out in the footprint).
    - Front tracks only under the middle of the module, clear of the E73's own bottom pads; vias there tented.
    - Rules: 0.15 mm tracks and gaps, 0.6/0.3 mm vias, 0.2 mm copper to the edge (JLCPCB 2-layer standard).
+   - Tracks only at 0°, 45° and 90° (each stretch of a found path: one straight run plus one 45° run).
    - Fields at the layout positions ([`calc/magnet_field.py`](calc/magnet_field.py)): TMAG5273 35.6 mT, up to
      51 mT with tolerances → A1 in its **80 mT range**; TMR latch 15.8 mT = 9 × BOP, 8 ms per state at 40 m/s.
    - The routing is done by a small grid router ([`tools/kipcb.py`](tools/kipcb.py)) – fine for 13 nets on a

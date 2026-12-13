@@ -38,7 +38,7 @@ PLACE = {
     "C5": (0.0, 1.25, 0, "B"),
     "R1": (-3.4, 8.4, 0, "B"),
     "R2": (3.1, 8.6, 0, "B"),
-    "U5": (-1.6, 11.6, 0, "B"),
+    "U5": (-1.6, 11.6, 90, "B"),
     "C8": (-1.6, 9.4, 0, "B"),
     "U4": (1.2, 15.4, 270, "B"),
     "C7": (1.2, 13.4, 0, "B"),
@@ -171,6 +171,14 @@ class Layout:
 
     # ------------------------------------------------------------ fixed copper
     def track(self, net, layer, pts):
+        # keep 0/45/90 deg: snap a nearly straight piece (pads a few 0.01 mm off line) to the exact line
+        pts = [tuple(p) for p in pts]
+        for k in range(1, len(pts)):
+            (x0, y0), (x1, y1) = pts[k - 1], pts[k]
+            if 0 < abs(x1 - x0) < 0.05:
+                pts[k] = (x0, y1)
+            elif 0 < abs(y1 - y0) < 0.05:
+                pts[k] = (x1, y0)
         self.fixed.append((net, layer, pts))
 
     def via(self, net, p):

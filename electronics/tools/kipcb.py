@@ -3,7 +3,7 @@
 Copper is kept as simple shapes (rectangles, circles, round-ended segments) on a grid per layer. For every grid
 cell and layer two arrays say which net may put a track centre (env_t) or a via centre (env_v) there:
 0 = any net, n > 0 = only net n, -1 = no net. A connection is found with Dijkstra (8 directions, vias between the
-layers), then straightened by string pulling and returned as tracks and vias. The grid margin keeps every
+layers), then straightened into 0/45/90 degree segments and returned as tracks and vias. The grid margin keeps every
 straight segment at least `clearance` away from other copper; KiCad's DRC checks the result.
 """
 import heapq
@@ -169,6 +169,18 @@ class Router:
                 return False
         return True
 
+    def _octi(self, net, L, a, b):
+        """corner points to go from cell a to b with one 0/90 deg and one 45 deg segment (None if blocked)"""
+        dj, di = b[0] - a[0], b[1] - a[1]
+        n = min(abs(dj), abs(di))
+        sj, si = (dj > 0) - (dj < 0), (di > 0) - (di < 0)
+        diag_first = (a[0] + sj * n, a[1] + si * n)
+        straight_first = (b[0] - sj * n, b[1] - si * n)
+        for c in (straight_first, diag_first):
+            if self._clear(net, L, a, c) and self._clear(net, L, c, b):
+                return [c, b] if c not in (a, b) else [b]
+        return None
+
     def to_geometry(self, net, path):
         """cells -> (tracks [(L, (x, y), (x, y))], vias [(x, y)]) with string pulling per layer run"""
         pt = lambda c: (round(self.x0 + c[1] * self.g, 4), round(self.y0 + c[0] * self.g, 4))
@@ -186,13 +198,33 @@ class Router:
         for run in runs:
             L = run[0][0]
             cells = [c[1:] for c in run]
+            pts = [cells[0]]
             k = 0
             while k < len(cells) - 1:
-                m = len(cells) - 1
-                while m > k + 1 and not self._clear(net, L, cells[k], cells[m]):
-                    m -= 1
-                tracks.append((L, pt(cells[k]), pt(cells[m])))
+                # farthest cell reachable as one straight (0/90 deg) run plus one 45 deg run, in either order
+                for m in range(len(cells) - 1, k, -1):
+                    leg = self._octi(net, L, cells[k], cells[m])
+                    if leg is not None:
+                        break
+                else:
+                    leg, m = [cells[k + 1]], k + 1
+                pts += leg
                 k = m
+            # merge collinear pieces
+            out = [pts[0]]
+            for q in pts[1:]:
+                if q == out[-1]:
+                    continue
+                if len(out) >= 2:
+                    (j0, i0), (j1, i1) = out[-2], out[-1]
+                    d1 = (j1 - j0, i1 - i0)
+                    d2 = (q[0] - j1, q[1] - i1)
+                    if d1[0] * d2[1] == d1[1] * d2[0] and d1[0] * d2[0] + d1[1] * d2[1] > 0:
+                        out[-1] = q
+                        continue
+                out.append(q)
+            for a, b in zip(out, out[1:]):
+                tracks.append((L, pt(a), pt(b)))
         return tracks, vias
 
     def connect(self, net, src, dst):
