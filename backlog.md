@@ -39,8 +39,9 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
 ## Electronics
 - [x] PCB plan rev C (`electronics/README.md`): all electronics in the head (PCB-04), base power only,
       3-core cable, TMR switch for the rotor (DRV5032 too slow above ~13 m/s), SKiDL + KiCad 9, JLCPCB assembly
-- [ ] **Create PCB** – steps 2–6 of the plan: part checks (TMR switch, TMAG5273 A1/A2, E73 internals,
-      accelerometer, power budget), schematics, layout from the 3D model, fit check, order
+- [x] PCB part checks (plan step 2): TMAG5273A1, TMR bipolar latch (TMR1215S / LF11215TMR), LIS2DW12, BME280,
+      E73 without 32 kHz crystal (LFRC), BQ25504, cell feeds the head directly (2-core cable), budget ~28 µA
+- [ ] **Create PCB** – steps 3–6 of the plan: schematics (SKiDL), layout from the 3D model, fit check, order
 - [ ] **Test PCB** – bring-up, current consumption in sleep and while advertising, harvester start-up from an
       empty cell, sensor readings against a reference
 - [ ] RF test: BLE range from the masthead (halyard test, nRF dongle / nRF Connect), Coded PHY
