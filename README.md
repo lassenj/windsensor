@@ -52,7 +52,7 @@ section drawing (PDF/DXF), the pictures above and the assembly pictures. Current
 | vane | brass Ø8 × 13.6 (5.8 g), centre of mass 0.04 mm from the axis |
 | interference | none between any two parts |
 | clearance (full turn) | rotor–rod 5.2 mm, hub–body 0.5 mm, bolt head and nut–body 0.4 mm |
-| magnet to sensor | 1.7 mm (TMAG5273), 1.9 mm (DRV5032) |
+| magnet to sensor | 1.7 mm (TMAG5273, vane), 1.9 mm (rotor switch) |
 
 Rev C5 splits the body into two halves so the bearings and the carrier board can be laid in,
 and uses uncut M4 A4 hex bolts as shafts. The head is inside and the thread points out into
@@ -63,43 +63,20 @@ both sensors on the E73 carrier.
 
 Next steps: [`backlog.md`](backlog.md).
 
-Earlier revisions: C1 (vane below the rotor) was modelled in
-[Onshape](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246);
-its exports stay in [`3D_design/stl/`](3D_design/stl/) and [`3D_design/step/`](3D_design/step/).
-The Onshape document is no longer maintained and is left half-way between C2 and C3.
+Older revisions (rev A model, rev B drawing set, rev C1 Onshape exports) are in [`_bak/`](_bak/).
 
 ## Repository
 | Folder | Content |
 |---|---|
-| [`3D_design/`](3D_design/) | rev C5 model (`tern_head.py`), STEP/STL exports, section drawing, the scripts that generate the ZWCAD drawing set (rev B), Onshape scripts (rev C1/C2, archive) |
-| [`electronics/`](electronics/) | block diagram, cable pin-out, PCB-01/02/03 nets and placement; ECAD projects to come |
+| [`3D_design/`](3D_design/) | rev C5 model (`tern_head.py`), STEP/STL exports, section drawing |
 | [`assembly/`](assembly/) | step-by-step assembly guide with pictures |
+| [`electronics/`](electronics/) | rev C PCB plan; PCB-03 base and PCB-04 head (ECAD to come) |
 | [`software/`](software/) | firmware (to come) |
-| [`docs/`](docs/) | drawing PDFs, clearance table, images |
-
-## Status – drawing set rev B (2026-12-12)
-11 sheets, ISO 128 / ISO 129, A2/A3 – see [`docs/drawings/`](docs/drawings/):
-
-| Sheet | Content |
-|---|---|
-| 01 (A2) | Head assembly, parts list |
-| 02 | Head details 10:1 (pivot, magnet air gap, speed sensor) |
-| 03–05 | Printed parts P-01 body, P-02 vane, P-03 cup rotor |
-| 06–07 | Base housing, lid, base assembly |
-| 08 | Wiring and block diagram |
-| 09 | Variant B proposals |
-| 10–11 | PCB-01 sensor disc, PCB-02 Hall strip, PCB-03 main board |
-
-Open points:
-- upward retention of the hubs (gravity only today, see sheet 9);
-- TMAG5273 Hall element position (assumed at the package centre);
-- DRV5032 variant: check BOP against approx. 18 mT at 3.3 mm;
-- `model.py` and the STEP files still show rev A geometry; the drawings are rev B;
-- PCB routing and BQ25570 resistor values (ECAD).
+| [`docs/images/`](docs/images/) | pictures for this README |
+| [`_bak/`](_bak/) | superseded revisions, kept for reference |
 
 ## Printing
-Printed parts in ASA (UV-stable) or PETG. Every hole on the drawings gives the function
-size and the FDM print size (rev B). Rev C5: no print pauses (all magnets sit on the bolt
+Printed parts in ASA (UV-stable) or PETG. Rev C5: no print pauses (all magnets sit on the bolt
 heads). The body halves are exported ready to print, split face down on the bed, without
 supports (the cavity roof bridges about 10 mm). FDM allowances for the bearing seats are
 still open (see the backlog).

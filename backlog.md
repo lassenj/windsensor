@@ -29,7 +29,7 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
       drip edges, cable routing through the rod, serviceability
 - [ ] Base housing and lid in build123d (solar cells, BQ25570, LiFePO4 14250), top-level "Tern" assembly
       (head + rod + base)
-- [ ] Retire `model.py` (rev A) and the ZWCAD drawing set (rev B), or regenerate the drawings from rev C5
+- [x] Retire `model.py` (rev A), the ZWCAD drawing set (rev B) and the Onshape scripts: moved to `_bak/`
 - [ ] Purchased-part sourcing: SMR74ZZ, M4×25 ISO 4014 A4, nyloc M4 A4, M2×6 + M2 nuts A4, brass tube 5 × 0.45,
       magnets D4×2 diametric
 - [ ] **Test print + build** – print all parts, fit bearings, bolts, spacers, magnets; spin-down and start-up
