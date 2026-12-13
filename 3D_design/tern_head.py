@@ -1,59 +1,78 @@
 """Tern masthead wind sensor - head, modelled in build123d (OpenCascade B-rep).
 
-    python tern_head.py            build, check, export STEP/STL, section drawing and preview
+    python tern_head.py            build, check, export STEP/STL, section drawing, preview and assembly images
 
-Rev C4. Layout, bottom to top: cup rotor below the body (clear of the 30 deg rod), body with the
+Rev C5. Layout, bottom to top: cup rotor below the body (clear of the 30 deg rod), body with the
 electronics, vane on top with a triangular fin close to the axis.
 
 Coordinates in mm. Z = spindle axis (up), +X = forward, the rod runs aft-down (-X) at 30 deg below
-horizontal and meets the axis at z = -28. z = 0 is the top face of the body.
+horizontal. z = 0 is the top face of the body.
+
+Body: two halves split on the XZ plane (Y = 0), each printed split face down, held by 5 bolts M2x6
+(ISO 4762 A4) with nuts M2 (ISO 4032 A4) in hex pockets of the -Y half. Bearings, shafts, carrier PCB
+and rod are laid into the open -Y half; the rod is clamped between the halves.
 
 One bearing unit, used twice (vane: body top, pointing up; rotor: body bottom, pointing down):
-  shaft D4 x 30 (1.4301), glued into the hub, turns with it
-  2 ball bearings SMR74ZZ 4x7x2.5 pressed into the body, 5 mm apart -> takes load up and down
-  the hub touches the outer bearing's inner ring; a brass sleeve 5x4.1x2 glued on the inner shaft end
-  holds the inner bearing's inner ring -> shaft captive both ways
-  magnet D4x2 diametric on the inner shaft end; the sensor sits on the axis in front of it:
+  shaft = hex bolt M4x25 ISO 4014 / DIN 931 A4, used as bought (shank 11, thread 14)
+  head inside the body, brass spacer 5x4.1x1 under the head on the inner bearing's inner ring
+  2 ball bearings SMR74ZZ 4x7x2.5 in the body, 2 mm shoulder between them, lips on both sides
+  thread out of the body: brass spacer 5x4.1x3.5 on the outer bearing's inner ring, nyloc nut M4
+  (ISO 10511 / DIN 985 A4) -> both inner rings clamped; set in the open body half, thread end held with pliers
+  hub (vane / rotor) = housing: hex pocket open towards the body slides over the nut, blind bore over the
+  thread end, filled with epoxy -> the hub is glued onto nut and bolt, closed on top
+  magnet D4x2 diametric glued on the bolt head; the sensor sits on the axis in front of it:
   TMAG5273 (vane angle) at the top and DRV5032 (rotor pulses) at the bottom of the E73 carrier PCB-04
 """
 import math
 from pathlib import Path
 
-from build123d import (Axis, Box, Color, Compound, Location, Plane, Polyline, Pos, Rot, Solid, Sphere,
+from build123d import (Axis, Box, Color, Compound, Plane, Polyline, Pos, RegularPolygon, Rot, Solid, Sphere,
                        export_step, export_stl, extrude, make_face, revolve, section)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-REV = "revC4"
+REV = "revC5"
 
 RHO_PRINT = 1.27e-3   # g/mm3, PETG solid (ASA 1.07)
 RHO_BRASS = 8.47e-3   # g/mm3, CuZn39Pb3
 
 # ---------------------------------------------------------------- parameters (mm)
-ROD_ANG, JOINT_Z = 30.0, -28.0          # rod: deg below horizontal (aft), meets the axis at this z
+# bearing unit, local coordinate u = depth into the body from its outer face (negative = into the hub)
+SHAFT_R = 2.0
+BOLT_L, BOLT_B = 25.0, 14.0             # M4x25 ISO 4014: length under head, thread length
+HEAD_K, HEX_E = 2.8, 7.66               # hex head M4: height, across corners (s 7)
+NUT_M = 5.0                             # nyloc M4 ISO 10511 height (s 7)
+BRG_RO, BRG_W = 3.5, 2.5                # SMR74ZZ 4x7x2.5
+LIP, LIP_R = 0.5, 3.0                   # lip in front of the outer bearing (touches the outer ring only)
+BRG_OUT_U = LIP                         # 0.5
+BRG_IN_U = BRG_OUT_U + BRG_W + 2.0      # 5.0 (2 mm shoulder between the bearings)
+U_LIP2 = BRG_IN_U + BRG_W + 0.6         # 8.1: inner lip ends, head chamber starts
+SPACER_RO, SPACER_L = 2.5, 1.0          # brass tube 5x4.1, 1 mm slice
+U_HEAD = BRG_IN_U + BRG_W + SPACER_L    # 8.5: bearing face of the bolt head
+U_HEAD_END = U_HEAD + HEAD_K            # 11.3
+MAG_R, MAG_L = 2.0, 2.0                 # magnet D4x2 diametric, glued on the head
+U_MAG_END = U_HEAD_END + MAG_L          # 13.3
+U_THREAD = U_HEAD - (BOLT_L - BOLT_B)   # -2.5: thread starts (shank 11)
+U_BOLT_END = U_HEAD - BOLT_L            # -16.5
+U_NUT = -3.0                            # nut face (0.5 mm past the thread start)
+U_NUT_END = U_NUT - NUT_M               # -8.0: nut top = bottom of the hub pocket
+SPACER2_L = BRG_OUT_U - U_NUT           # 3.5: outer spacer, outer bearing inner ring to nut
+HUB_GAP = 0.5                           # hub face to body face
+HUB_R = 5.6                             # hub round the nut pocket
+POCKET_RC = 7.3 / math.sqrt(3)          # hex pocket s 7.3, corner radius 4.21
+CHAMBER_R = 4.6                         # body chamber round the turning head
+
+SENSOR_GAP, CAR_LEN = 1.5, 23.6         # magnet face to carrier edge; carrier length (E73 + sensors)
+Z_VANE_FACE = 0.0                       # body top
+Z_ROTOR_FACE = -(2 * U_MAG_END + 2 * SENSOR_GAP + CAR_LEN)   # -53.2: bottom face of the body
+
+ROD_ANG, JOINT_Z = 30.0, Z_ROTOR_FACE / 2 - 3.0               # rod: deg below horizontal, meets the axis here
 SOCK_R, SOCK_END = 5.5, 27.5            # rod socket on the body
-RODBORE_R, RODBORE_S0 = 4.05, 11.0      # rod bore (rod end at s 11, outside the cavity)
+RODBORE_R, RODBORE_S0 = 4.0, 11.0       # rod bore = rod (clamped by the halves), rod end at s 11
 RODPASS_R = 3.0                         # wire passage into the cavity
 ROD_R, ROD_ID_R, ROD_SHOWN = 4.0, 3.0, 150.0
 
-# bearing unit, local coordinate u = depth into the body from its outer face
-SHAFT_R, SHAFT_L = 2.0, 30.0
-BRG_RO, BRG_W = 3.5, 2.5                # SMR74ZZ 4x7x2.5
-BRG_OUT_U, BRG_IN_U = 0.2, 5.2          # bearing start depths (outer, inner)
-SHOULDER_R = 3.0                        # bore shoulder behind the inner bearing
-COLLAR_RO, COLLAR_L = 2.5, 2.0          # brass sleeve 5x4.1x2
-MAG_R, MAG_L = 2.0, 2.0                 # magnet D4x2 diametric
-HUB_GAP = 0.5                           # hub face to body face
-U_SHAFT_END = BRG_IN_U + BRG_W + COLLAR_L          # 9.7: shaft end = collar end
-U_MAG_END = U_SHAFT_END + MAG_L                    # 11.7
-
-Z_VANE_FACE = 0.0                       # body top
-Z_ROTOR_FACE = -50.0                    # bottom face of the rotor bearing boss
-BODY_BOT = Z_ROTOR_FACE + BRG_IN_U + BRG_W         # -42.3: body bottom = boss top
-CAV_FLOOR = BODY_BOT + 1.0              # -41.3
-BOSS_R = 5.0
-
-Z_ARM = -67.0                           # cup centre height
+Z_ARM = Z_ROTOR_FACE - 17.0             # cup centre height
 CUP_RAD, CUP_SR, CUP_WALL = 34.0, 9.0, 0.8
 ARM_R, ARM_X0 = 1.25, 5.0
 
@@ -61,13 +80,22 @@ Z_BOOM, BOOM_R = 5.0, 1.5               # vane booms
 FIN = [(-6.0, Z_BOOM - 1.5), (-68.0, Z_BOOM - 1.5), (-68.0, Z_BOOM + 38.5)]   # triangle in XZ
 FIN_T = 1.2
 X_HOLDER, HOLDER_R, BRASS_R = 8.0, 5.0, 4.0
-VANE_HUB_R, SKIRT_R = 4.5, 7.5          # vane hub; rain skirt over the body top (body r 6)
+SKIRT_R = 7.5                           # vane rain skirt over the body top (body r 6)
 
-CAR_W, CAR_T, CAR_TOP, CAR_BOT = 13.6, 0.8, -13.2, -36.8   # PCB-04 carrier (y -1.6..-0.8), TMAG/DRV on its front
-E73_W, E73_L, E73_T, E73_TOP = 13.0, 18.0, 2.0, -16.6
+CAR_W, CAR_T = 14.2, 0.8                # PCB-04 carrier, y -1.6..-0.8, in a groove of the -Y half
+CAR_TOP = -U_MAG_END - SENSOR_GAP       # -14.8
+CAR_BOT = CAR_TOP - CAR_LEN             # -38.4
+E73_W, E73_L, E73_T = 13.0, 18.0, 2.0
+E73_TOP = CAR_TOP - 3.4
+
+# split bolts M2x6 ISO 4762 + nut ISO 4032, along Y; lugs +-3 thick on the split plane
+LUG_T, LUG_R, LUG_X = 3.0, 3.2, 10.6
+M2_HOLE, M2_HEAD_R, M2_HEAD_K = 1.1, 1.9, 2.0
+M2_NUT_RC, M2_NUT_M, M2_POCKET_RC, M2_POCKET_D = 4.0 / math.sqrt(3), 1.6, 4.16 / math.sqrt(3), 1.7
 
 # ---------------------------------------------------------------- helpers
 GREY, STEEL, MAGNET = Color(0.92, 0.92, 0.88), Color(0.65, 0.67, 0.70), Color(0.30, 0.30, 0.33)
+GREY2 = Color(0.80, 0.82, 0.86)
 PCB, BRASS, BEARING = Color(0.10, 0.45, 0.20), Color(0.80, 0.65, 0.25), Color(0.55, 0.57, 0.62)
 BLUE, ORANGE, BLACK, CHIP = Color(0.15, 0.40, 0.75), Color(0.95, 0.55, 0.10), Color(0.12, 0.12, 0.12), Color(0.2, 0.2, 0.22)
 
@@ -105,6 +133,12 @@ def box(x0, y0, z0, x1, y1, z1):
     return Pos((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2) * Box(x1 - x0, y1 - y0, z1 - z0)
 
 
+def hex_prism(rc, p0, axis, h):
+    """hexagonal prism, corner radius rc, base centre p0, height h along a unit axis"""
+    x_dir = (1, 0, 0) if abs(axis[0]) < 0.9 else (0, 1, 0)
+    return extrude(Plane(origin=p0, x_dir=x_dir, z_dir=axis) * RegularPolygon(rc, 6), amount=h)
+
+
 def rod_pt(s, off=0.0):
     """point on the rod axis at distance s from the joint, shifted off along the rod normal (XZ)"""
     c, sn = math.cos(math.radians(ROD_ANG)), math.sin(math.radians(ROD_ANG))
@@ -117,6 +151,12 @@ def part(shape, label, color):
     return shape
 
 
+def moved(p, x=0.0, y=0.0, z=0.0):
+    q = Pos(x, y, z) * p
+    q.label, q.color = p.label, p.color
+    return q
+
+
 # ---------------------------------------------------------------- bearing unit
 def zu(face, d, u):
     """global z of depth u into the body; d = -1 for the top face (inward = down), +1 for the bottom face"""
@@ -124,59 +164,105 @@ def zu(face, d, u):
 
 
 def bearing_unit(face, d, who):
-    """purchased parts of one bearing unit"""
+    """purchased parts of one bearing unit, as a dict"""
     z = lambda u: zu(face, d, u)
-    return [
-        part(zcyl(SHAFT_R, z(U_SHAFT_END - SHAFT_L), z(U_SHAFT_END)), f"Shaft D4x{SHAFT_L:.0f} h6 1.4301 ({who})", STEEL),
-        part(ring(SHAFT_R, BRG_RO, z(BRG_OUT_U), z(BRG_OUT_U + BRG_W)), f"Ball bearing SMR74ZZ 4x7x2.5 outer ({who})", BEARING),
-        part(ring(SHAFT_R, BRG_RO, z(BRG_IN_U), z(BRG_IN_U + BRG_W)), f"Ball bearing SMR74ZZ 4x7x2.5 inner ({who})", BEARING),
-        part(ring(SHAFT_R, COLLAR_RO, z(BRG_IN_U + BRG_W), z(U_SHAFT_END)), f"Brass sleeve 5x4.1x2 glued ({who})", BRASS),
-        part(zcyl(MAG_R, z(U_SHAFT_END), z(U_MAG_END)), f"Magnet D4x2 diametric N35 ({who})", MAGNET),
-    ]
+    head = hex_prism(HEX_E / 2, (0, 0, z(U_HEAD)), (0, 0, d), HEAD_K)
+    bolt = head + zcyl(SHAFT_R, z(U_HEAD), z(U_BOLT_END))
+    nut = hex_prism(HEX_E / 2, (0, 0, z(U_NUT)), (0, 0, -d), NUT_M) - zcyl(SHAFT_R, z(U_NUT + 1), z(U_NUT - NUT_M - 1))
+    return {
+        "bolt": part(bolt, f"Hex bolt M4x25 ISO 4014 A4 = shaft ({who})", STEEL),
+        "brg_out": part(ring(SHAFT_R, BRG_RO, z(BRG_OUT_U), z(BRG_OUT_U + BRG_W)), f"Ball bearing SMR74ZZ 4x7x2.5 outer ({who})", BEARING),
+        "brg_in": part(ring(SHAFT_R, BRG_RO, z(BRG_IN_U), z(BRG_IN_U + BRG_W)), f"Ball bearing SMR74ZZ 4x7x2.5 inner ({who})", BEARING),
+        "spacer": part(ring(SHAFT_R, SPACER_RO, z(BRG_IN_U + BRG_W), z(U_HEAD)), f"Brass spacer 5x4.1x1 ({who})", BRASS),
+        "spacer2": part(ring(SHAFT_R, SPACER_RO, z(BRG_OUT_U), z(U_NUT)), f"Brass spacer 5x4.1x3.5 ({who})", BRASS),
+        "magnet": part(zcyl(MAG_R, z(U_HEAD_END), z(U_MAG_END)), f"Magnet D4x2 diametric N35 ({who})", MAGNET),
+        "nut": part(nut, f"Nyloc nut M4 ISO 10511 A4 ({who})", STEEL),
+    }
 
 
 def bearing_seat(face, d):
-    """cutting tool in the body: bearing bore and the shoulder hole behind it"""
+    """cutting tool in the body: front lip hole, two bearing bores, shoulder hole, rear lip hole"""
     z = lambda u: zu(face, d, u)
-    return zcyl(BRG_RO, z(-0.1), z(BRG_IN_U + BRG_W)) + zcyl(SHOULDER_R, z(BRG_IN_U + BRG_W - 0.1), z(BRG_IN_U + BRG_W + 1.1))
+    t = zcyl(LIP_R, z(-0.1), z(U_LIP2 + 0.1))
+    t += zcyl(BRG_RO, z(BRG_OUT_U), z(BRG_OUT_U + BRG_W))
+    t += zcyl(BRG_RO, z(BRG_IN_U), z(BRG_IN_U + BRG_W))
+    return t
 
 
-def hub_seat(face, d, length):
-    """hub features common to both units: contact ring on the inner race, shaft bore (glued); returns (add, cut)"""
+def hub_seat(face, d):
+    """cutting tool for the hub (the bolt housing): hex pocket open towards the body over spacer and nut,
+    blind bore over the thread end"""
     z = lambda u: zu(face, d, u)
-    add = ring(SHAFT_R, 2.55, z(BRG_OUT_U), z(-HUB_GAP))
-    cut = zcyl(SHAFT_R, z(BRG_OUT_U), z(U_SHAFT_END - SHAFT_L))
-    return add, cut
+    u0 = -HUB_GAP + 0.3                                             # starts in the gap -> open
+    cut = hex_prism(POCKET_RC, (0, 0, z(u0)), (0, 0, -d), u0 - U_NUT_END)
+    cut += zcyl(SHAFT_R + 0.1, z(U_NUT_END + 0.1), z(U_BOLT_END - 0.3))
+    return cut
 
 
 # ---------------------------------------------------------------- printed parts
+def lug(c, a):
+    """bolt lug on the split plane: round end at c=(x, z), bar back to the anchor a, +-LUG_T in Y"""
+    dx, dz = c[0] - a[0], c[1] - a[1]
+    n = math.hypot(dx, dz)
+    nx, nz = -dz / n * LUG_R, dx / n * LUG_R
+    bar = extrude(profile([(a[0] + nx, a[1] + nz), (c[0] + nx, c[1] + nz), (c[0] - nx, c[1] - nz), (a[0] - nx, a[1] - nz)]),
+                  amount=LUG_T, both=True)
+    return bar + cyl((c[0], -LUG_T, c[1]), (c[0], LUG_T, c[1]), LUG_R)
+
+
+def bolt_positions():
+    F = Z_ROTOR_FACE
+    lo, hi = rod_pt(16, -6.6), rod_pt(22, 6.6)
+    return [  # (bolt (x, z), lug anchor (x, z))
+        ((LUG_X, -14.5), (6.5, -14.5)),
+        ((-LUG_X, -14.5), (-6.5, -14.5)),
+        ((LUG_X, F + 14.5), (6.5, F + 14.5)),
+        ((lo[0], lo[2]), (rod_pt(16)[0], rod_pt(16)[2])),       # under the rod, by the body
+        ((hi[0], hi[2]), (rod_pt(22)[0], rod_pt(22)[2])),       # over the rod, socket end
+    ]
+
+
 def body():
-    outer = rev_z([(0, 0), (6, 0), (6, -9), (8.5, -11.5), (8.5, BODY_BOT), (BOSS_R, BODY_BOT), (BOSS_R, Z_ROTOR_FACE),
-                   (0, Z_ROTOR_FACE)])
+    F = Z_ROTOR_FACE
+    outer = rev_z([(0, 0), (6, 0), (6, -9), (8.5, -11.5), (8.5, F + 11.5), (6, F + 9), (6, F), (0, F)])
     outer += cyl(rod_pt(0), rod_pt(SOCK_END), SOCK_R)
-    sh = -(BRG_IN_U + BRG_W + 1.0)                                  # -8.7: below the vane shoulder
-    cavity = rev_z([(0, sh), (SHOULDER_R, sh), (7.3, sh - (7.3 - SHOULDER_R)), (7.3, CAV_FLOOR), (0, CAV_FLOOR)])
-    b = outer - cavity - bearing_seat(Z_VANE_FACE, -1) - bearing_seat(Z_ROTOR_FACE, +1)
+    for c, a in bolt_positions():
+        outer += lug(c, a)
+    cavity = rev_z([(0, -U_LIP2), (CHAMBER_R, -U_LIP2), (CHAMBER_R, -10.0), (7.3, -12.7), (7.3, F + 12.7),
+                    (CHAMBER_R, F + 10.0), (CHAMBER_R, F + U_LIP2), (0, F + U_LIP2)])
+    b = outer - cavity - bearing_seat(Z_VANE_FACE, -1) - bearing_seat(F, +1)
     b -= cyl(rod_pt(RODBORE_S0), rod_pt(SOCK_END + 1), RODBORE_R)  # rod bore
     b -= cyl(rod_pt(-1), rod_pt(RODBORE_S0 + 0.5), RODPASS_R)      # wire passage
-    b -= cyl((0, 5, -32), (0, 9.5, -32), 1.5)                      # vent
-    return part(b, f"P-01 Body ({REV})", GREY)
+    zm = (CAR_TOP + CAR_BOT) / 2
+    b -= cyl((0, 5, zm), (0, 9.5, zm), 1.5)                         # vent (+Y half)
+    b -= box(-CAR_W / 2 - 0.2, -1.75, CAR_BOT - 0.1, CAR_W / 2 + 0.2, -0.65, CAR_TOP + 0.1)   # carrier groove (-Y half)
+    for (x, z), _ in bolt_positions():
+        b -= cyl((x, -LUG_T - 0.1, z), (x, LUG_T + 0.1, z), M2_HOLE)
+        b -= hex_prism(M2_POCKET_RC, (x, -LUG_T - 0.1, z), (0, 1, 0), M2_POCKET_D + 0.1)
+    return b
+
+
+def body_halves(b):
+    big = 200
+    hp = part(b & box(-big, 0, -big, big, big, big), f"P-01a Body half +Y, bolt heads ({REV})", GREY)
+    hn = part(b & box(-big, -big, -big, big, 0, big), f"P-01b Body half -Y, nuts + carrier ({REV})", GREY2)
+    return hp, hn
 
 
 def vane_without_counterweight():
-    add, cut = hub_seat(Z_VANE_FACE, -1, SHAFT_L)
-    top = U_SHAFT_END - SHAFT_L                                     # shaft end in the hub (u < 0 -> z > 0)
+    top_u = U_BOLT_END - 1.0                                        # hub end 1 mm past the bolt end
+    cut = hub_seat(Z_VANE_FACE, -1)
     hub = rev_z([(0, HUB_GAP), (SKIRT_R - 1.0, HUB_GAP), (SKIRT_R - 1.0, -2.0), (SKIRT_R, -2.0), (SKIRT_R, HUB_GAP + 1.2),
-                 (VANE_HUB_R, HUB_GAP + 2.7), (VANE_HUB_R, -top + 1.0), (0, -top + 1.0)])
-    boom = cyl((FIN[1][0], 0, Z_BOOM), (-VANE_HUB_R + 0.5, 0, Z_BOOM), BOOM_R)
+                 (HUB_R, HUB_GAP + 3.1), (HUB_R, -top_u), (0, -top_u)])
+    boom = cyl((FIN[1][0], 0, Z_BOOM), (-HUB_R + 0.5, 0, Z_BOOM), BOOM_R)
     fin = extrude(profile(FIN), amount=FIN_T / 2, both=True)
-    return hub + add + boom + fin - cut
+    return hub + boom + fin - cut
 
 
 def counterweight(L):
     """printed boom + holder for a brass D8 x L (holder minus bore), and the brass itself"""
     x0 = X_HOLDER
-    printed = cyl((VANE_HUB_R - 0.5, 0, Z_BOOM), (x0 + 0.5, 0, Z_BOOM), BOOM_R)
+    printed = cyl((HUB_R - 0.5, 0, Z_BOOM), (x0 + 0.5, 0, Z_BOOM), BOOM_R)
     printed += cyl((x0, 0, Z_BOOM), (x0 + L + 1, 0, Z_BOOM), HOLDER_R)
     printed -= cyl((x0 + 1, 0, Z_BOOM), (x0 + L + 2, 0, Z_BOOM), BRASS_R + 0.1)
     brass = cyl((x0 + 1, 0, Z_BOOM), (x0 + 1 + L, 0, Z_BOOM), BRASS_R)
@@ -206,30 +292,43 @@ def vane():
 
 
 def rotor():
-    add, cut = hub_seat(Z_ROTOR_FACE, +1, SHAFT_L)
-    z_top = Z_ROTOR_FACE - HUB_GAP
-    z_bot = zu(Z_ROTOR_FACE, +1, U_SHAFT_END - SHAFT_L) - 1.0      # 1 mm below the shaft end
-    hub = rev_z([(0, z_top), (4.0, z_top), (4.0, Z_ARM + 6.0), (6.5, Z_ARM + 3.5), (6.5, z_bot), (0, z_bot)])
+    F = Z_ROTOR_FACE
+    z_top = F - HUB_GAP
+    z_bot = Z_ARM - 4.0
+    cut = hub_seat(F, +1)
+    hub = rev_z([(0, z_top), (HUB_R, z_top), (HUB_R, Z_ARM + 6.0), (6.5, Z_ARM + 3.5), (6.5, z_bot), (0, z_bot)])
     cup = Pos(CUP_RAD, 0, Z_ARM) * Sphere(CUP_SR) - Pos(CUP_RAD, 0, Z_ARM) * Sphere(CUP_SR - CUP_WALL)
     cup -= box(CUP_RAD - CUP_SR - 1, -CUP_SR - 1, Z_ARM - CUP_SR - 1, CUP_RAD + CUP_SR + 1, 0.0, Z_ARM + CUP_SR + 1)
     cup += cyl((ARM_X0, 0, Z_ARM), (CUP_RAD - CUP_SR + 0.6, 0, Z_ARM), ARM_R)
-    r = hub + add
+    r = hub
     for a in (0, 120, 240):
         r += Rot(0, 0, a) * cup
     return part(r - cut, f"P-03 Rotor ({REV})", ORANGE)
 
 
 # ---------------------------------------------------------------- purchased parts and electronics
-def purchased(L_brass_part):
-    P = bearing_unit(Z_VANE_FACE, -1, "vane") + bearing_unit(Z_ROTOR_FACE, +1, "rotor") + [
-        L_brass_part,
+def electronics():
+    return [
         part(box(-CAR_W / 2, -1.6, CAR_BOT, CAR_W / 2, -1.6 + CAR_T, CAR_TOP), "PCB-04 E73 carrier with TMAG5273 + DRV5032", PCB),
         part(box(-0.8, -0.8, CAR_TOP - 3.1, 0.8, 0.65, CAR_TOP - 0.2), "TMAG5273A2 SOT-23-6 (vane angle, X-Z axes)", CHIP),
         part(box(-0.55, -0.8, CAR_BOT + 0.4, 0.55, -0.4, CAR_BOT + 1.8), "DRV5032 X2SON omnipolar (rotor, 2 pulses/rev)", CHIP),
         part(box(-E73_W / 2, -0.8, E73_TOP - E73_L, E73_W / 2, -0.8 + E73_T, E73_TOP), "E73-2G4M08S1C (antenna end up)", Color(0.75, 0.75, 0.78)),
     ]
-    rod = cyl(rod_pt(RODBORE_S0), rod_pt(RODBORE_S0 + ROD_SHOWN), ROD_R) - cyl(rod_pt(RODBORE_S0 - 1), rod_pt(RODBORE_S0 + ROD_SHOWN + 1), ROD_ID_R)
-    return P, part(rod, f"Mast rod 8x6 (shown {ROD_SHOWN:.0f})", BLACK)
+
+
+def split_bolts():
+    bolts, nuts = [], []
+    for i, ((x, z), _) in enumerate(bolt_positions(), 1):
+        b = cyl((x, -LUG_T, z), (x, LUG_T, z), 1.0) + cyl((x, LUG_T, z), (x, LUG_T + M2_HEAD_K, z), M2_HEAD_R)
+        n = hex_prism(M2_NUT_RC, (x, -LUG_T, z), (0, 1, 0), M2_NUT_M) - cyl((x, -LUG_T - 1, z), (x, 0, z), 1.0)
+        bolts.append(part(b, f"Bolt M2x6 ISO 4762 A4 #{i}", STEEL))
+        nuts.append(part(n, f"Nut M2 ISO 4032 A4 #{i}", STEEL))
+    return bolts, nuts
+
+
+def rod_part(length=ROD_SHOWN):
+    r = cyl(rod_pt(RODBORE_S0), rod_pt(RODBORE_S0 + length), ROD_R) - cyl(rod_pt(RODBORE_S0 - 1), rod_pt(RODBORE_S0 + length + 1), ROD_ID_R)
+    return part(r, f"Mast rod 8x6 (shown {length:.0f})", BLACK)
 
 
 # ---------------------------------------------------------------- checks
@@ -248,9 +347,9 @@ def interference(parts, tol=1e-2):
 
 
 def clearance(moving, static, steps=12, span=360):
-    """minimum distance between a part rotating about Z and a set of static parts"""
-    st = Compound(static)
-    return min((Rot(0, 0, span * k / steps) * moving).distance_to(st) for k in range(steps))
+    """minimum distance between parts rotating about Z and a set of static parts"""
+    mv, st = Compound(moving), Compound(static)
+    return min((Rot(0, 0, span * k / steps) * mv).distance_to(st) for k in range(steps))
 
 
 def inertia_zz(shape, rho):
@@ -263,35 +362,41 @@ def mesh(shape, tol=0.02, ang=0.1):
     return [(v.X, v.Y, v.Z) for v in verts], tris
 
 
-def preview_png(parts, path, elev=18, azim=-60):
+def preview_png(parts, path, elev=18, azim=-60, zoom=1.3, size=(8, 9), labels=()):
+    """shaded ortho view; all triangles in one collection so they are depth-sorted together.
+    labels: (text, (x, y, z)) callouts"""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import numpy as np
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
-    fig = plt.figure(figsize=(8, 9), dpi=150)
+    fig = plt.figure(figsize=size, dpi=150)
     ax = fig.add_subplot(projection="3d")
     ax.set_proj_type("ortho")
     light = np.array([0.4, -0.6, 0.8]); light /= np.linalg.norm(light)
-    allv = []
+    tris, cols = [], []
     for p in parts:
         v, t = mesh(p, 0.05, 0.2)
         V = np.array(v); T = np.array(t)
         tri = V[T]
         n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
         n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
-        shade = 0.45 + 0.55 * np.clip(n @ light, 0, 1)
+        shade = 0.45 + 0.55 * np.clip(np.abs(n @ light), 0, 1)
         base = np.array(tuple(p.color)[:3])
-        cols = np.clip(base[None, :] * shade[:, None], 0, 1)
-        ax.add_collection3d(Poly3DCollection(tri, facecolors=cols, edgecolors="none"))
-        allv.append(V)
-    A = np.vstack(allv)
+        tris.append(tri)
+        cols.append(np.clip(base[None, :] * shade[:, None], 0, 1))
+    tri = np.vstack(tris)
+    ax.add_collection3d(Poly3DCollection(tri, facecolors=np.vstack(cols), edgecolors="none"))
+    A = tri.reshape(-1, 3)
     lo, hi = A.min(0), A.max(0)
     ax.set_xlim(lo[0], hi[0]); ax.set_ylim(lo[1], hi[1]); ax.set_zlim(lo[2], hi[2])
-    ax.set_box_aspect(tuple(hi - lo), zoom=1.3)
+    ax.set_box_aspect(tuple(np.maximum(hi - lo, 1e-3)), zoom=zoom)
     ax.view_init(elev=elev, azim=azim)
     ax.set_axis_off()
+    for text, (x, y, z) in labels:
+        ax.text(x, y, z, text, fontsize=8, zorder=10,
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="0.5", lw=0.4, alpha=0.9))
     fig.tight_layout()
     fig.savefig(path, transparent=False, facecolor="white")
     plt.close(fig)
@@ -313,7 +418,7 @@ def section_drawing(parts, png, pdf, dxf, title):
     import matplotlib.pyplot as plt
     from matplotlib.patches import PathPatch
     from matplotlib.path import Path as MPath
-    from build123d import ExportDXF, LineType, Unit
+    from build123d import ExportDXF, Unit
 
     cut_faces = []
     for p in parts:
@@ -334,8 +439,12 @@ def section_drawing(parts, png, pdf, dxf, title):
     ox, oz = 130.0, 210.0                                    # sheet position of the head origin
     ax.set_xlim(-ox, W - ox); ax.set_ylim(-oz, H - oz); ax.set_aspect("equal"); ax.axis("off")
     dx = ExportDXF(unit=Unit.MM)
+    used = set()
     for p, faces in cut_faces:
         layer = "".join(ch if ch.isalnum() or ch in " -_." else "_" for ch in p.label)[:60]
+        if layer in used:
+            continue
+        used.add(layer)
         dx.add_layer(layer)
         for f in faces:
             verts, codes = [], []
@@ -350,7 +459,7 @@ def section_drawing(parts, png, pdf, dxf, title):
     ax.text(W - ox - 8, -oz + 8, title, ha="right", va="bottom", fontsize=8, family="monospace")
     ax.text(-ox + 8, H - oz - 8, "Section Y = 0 (XZ), scale 1:1 on A4, mm", ha="left", va="top", fontsize=7)
     fig.savefig(pdf)
-    ax.set_xlim(-75, 50); ax.set_ylim(-80, 50)             # PNG: head only, rod cut off
+    ax.set_xlim(-75, 50); ax.set_ylim(-85, 45)             # PNG: head only, rod cut off
     for t in ax.texts:
         t.set_visible(False)
     fig.set_size_inches(125 / 25.4, 130 / 25.4)
@@ -359,49 +468,94 @@ def section_drawing(parts, png, pdf, dxf, title):
     dx.write(dxf)
 
 
+def assembly_images(hp, hn, v, brass, r, U_vane, U_rotor, elec, bolts, nuts, out):
+    """step images for assembly/README.md"""
+    out.mkdir(parents=True, exist_ok=True)
+    F = Z_ROTOR_FACE
+    # 1: bearing unit, exploded along the axis (vane unit, shown upside up)
+    ex = {"bolt": -22, "spacer": -12, "brg_in": -6, "brg_out": 0, "spacer2": 6, "nut": 14, "magnet": -32}
+    parts = [moved(U_vane[k], z=dz) for k, dz in ex.items()]
+    hub = part(v & zcyl(SKIRT_R + 0.1, -3, 21), "vane hub (detail)", BLUE)
+    parts.append(moved(hub, z=30))
+    preview_png(parts, out / "01_bearing_unit.png", elev=12, azim=-55, zoom=1.0, size=(6, 9), labels=[
+        ("vane hub, pocket below", (9, 0, 44)), ("nyloc nut M4", (6, 0, 19)), ("spacer 5x4.1x3.5", (6, 0, 7)),
+        ("outer bearing", (6, 0, -1)),
+        ("inner bearing", (6, 0, -12)), ("spacer 5x4.1x1", (6, 0, -21)), ("bolt M4x25", (6, 0, -36)),
+        ("magnet D4x2", (6, 0, -46))])
+    # 2: the open -Y half with bearing units, electronics and rod laid in (view into the half)
+    units = [p for U in (U_vane, U_rotor) for p in U.values()]
+    rod = rod_part(45)
+    preview_png([hn] + nuts + units, out / "02_bearings_in_half.png", elev=25, azim=80, zoom=1.2, size=(8, 9))
+    preview_png([hn] + nuts + units + elec + [rod], out / "03_carrier_and_rod.png", elev=25, azim=80, zoom=1.2,
+                size=(8, 9))
+    # 4: close with the +Y half and 5 bolts (exploded in +Y)
+    preview_png([hn] + nuts + units + elec + [rod, moved(hp, y=22)] + [moved(b, y=34) for b in bolts],
+                out / "04_close_body.png", elev=22, azim=60, zoom=1.2, size=(8, 9))
+    # 5: hubs: epoxy in the pocket, push over nut and thread
+    body_done = [hn, hp] + bolts + nuts + [rod]
+    preview_png(body_done + units + [moved(v, z=30), moved(brass, z=30), moved(r, z=-30)],
+                out / "05_hubs.png", elev=15, azim=-60, zoom=1.2, size=(8, 10))
+    preview_png(body_done + units + [v, brass, r], out / "06_done.png", elev=18, azim=-60, size=(8, 9))
+
+
 def main():
-    b = body()
+    full = body()
+    hp, hn = body_halves(full)
     v, brass, L, m_tail = vane()
     r = rotor()
-    P, rod = purchased(brass)
-    printed = [b, v, r]
-    allp = printed + P + [rod]
+    U_vane = bearing_unit(Z_VANE_FACE, -1, "vane")
+    U_rotor = bearing_unit(Z_ROTOR_FACE, +1, "rotor")
+    elec = electronics()
+    bolts, nuts = split_bolts()
+    rod = rod_part()
+    printed = [hp, hn, v, r]
+    purchased = list(U_vane.values()) + list(U_rotor.values()) + [brass] + elec + bolts + nuts
+    allp = printed + purchased + [rod]
 
+    print(f"body length {-Z_ROTOR_FACE:.1f} mm, rod joint z {JOINT_Z:.1f}, cups z {Z_ARM:.1f}")
     print("printed parts (PETG):")
     for p in printed:
-        print(f"  {p.label:28s} {p.volume:9.1f} mm3  {RHO_PRINT * p.volume:6.2f} g")
+        print(f"  {p.label:44s} {p.volume:9.1f} mm3  {RHO_PRINT * p.volume:6.2f} g  solids {len(p.solids())}")
     mv, mb = RHO_PRINT * v.volume, RHO_BRASS * brass.volume
     cg = (mv * v.center().X + mb * brass.center().X) / (mv + mb)
     print(f"vane: tail moment without counterweight {m_tail:.1f} g*mm -> brass D8x{L} ({mb:.2f} g),"
           f" vane total {mv + mb:.2f} g, centre of mass x {cg:+.3f} mm")
-    fin_area = 0.5 * (FIN[0][0] - FIN[1][0]) * (FIN[2][1] - FIN[1][1])
-    fin_c = sum(p[0] for p in FIN) / 3
-    print(f"  fin {fin_area:.0f} mm2, centroid {abs(fin_c):.1f} mm aft of the axis;"
-          f" Izz vane {inertia_zz(v, RHO_PRINT) + inertia_zz(brass, RHO_BRASS):.0f} g*mm2")
-    print(f"rotor: Izz {inertia_zz(r, RHO_PRINT):.0f} g*mm2")
+    print(f"  Izz vane {inertia_zz(v, RHO_PRINT) + inertia_zz(brass, RHO_BRASS):.0f} g*mm2,"
+          f" rotor {inertia_zz(r, RHO_PRINT):.0f} g*mm2")
 
     bad = interference(allp)
     print("interference:", "none" if not bad else "")
     for a, c, vol in bad:
         print(f"  {a}  x  {c}: {vol:.3f} mm3")
-    print(f"clearance over a full turn: rotor-rod {clearance(r, [rod], 24):.2f} mm, rotor-body {clearance(r, [b], 24):.2f} mm,"
-          f" vane-body {clearance(v, [b], 24):.2f} mm")
+    static = [hp, hn] + elec + bolts + nuts
+    print(f"clearance over a full turn: rotor-rod {clearance([r], [rod], 24):.2f} mm,"
+          f" rotor-body {clearance([r], [hp, hn] + bolts + nuts, 24):.2f} mm,"
+          f" vane-body {clearance([v], [hp, hn], 24):.2f} mm")
+    for who, U in (("vane", U_vane), ("rotor", U_rotor)):
+        turning = [U["bolt"], U["spacer"], U["spacer2"], U["nut"], U["magnet"]]
+        print(f"  {who} unit: bolt/spacers/nut/magnet to body + electronics {clearance(turning, static, 12):.2f} mm,"
+              f" magnet to sensor {min(U['magnet'].distance_to(e) for e in elec[1:3]):.2f} mm")
 
     asm = Compound(children=allp, label=f"Tern head {REV}")
     (ROOT / "3D_design/step").mkdir(exist_ok=True)
     (ROOT / "3D_design/stl").mkdir(exist_ok=True)
     export_step(asm, str(ROOT / f"3D_design/step/tern_head_assembly_{REV}.step"))
-    for tag, p in (("P-01_body", b), ("P-02_vane", v), ("P-03_rotor", r)):
+    # STLs print-ready: body halves split face down on z = 0
+    stl = {"P-01a_body_half_plusY": Rot(90, 0, 0) * hp, "P-01b_body_half_minusY": Rot(-90, 0, 0) * hn,
+           "P-02_vane": v, "P-03_rotor": r}
+    for tag, p in stl.items():
         export_stl(p, str(ROOT / f"3D_design/stl/tern_{tag}_{REV}.stl"), tolerance=0.01, angular_tolerance=0.1)
     export_stl(Compound(children=allp), str(ROOT / f"3D_design/stl/tern_head_assembly_{REV}.stl"),
                tolerance=0.02, angular_tolerance=0.15)
     img = ROOT / "docs/images"
-    rod_short = part(cyl(rod_pt(RODBORE_S0), rod_pt(70), ROD_R) - cyl(rod_pt(RODBORE_S0 - 1), rod_pt(71), ROD_ID_R), "rod", BLACK)
-    preview_png(printed + P + [rod_short], img / f"head_{REV}_iso.png")
-    section_drawing(allp, img / f"head_{REV}_section.png", ROOT / f"3D_design/drawings/head_{REV}_section.pdf",
+    preview_png(printed + purchased + [rod_part(60)], img / f"head_{REV}_iso.png")
+    full_p = part(full, f"P-01 Body ({REV})", GREY)
+    section_drawing([full_p, v, r] + purchased + [rod], img / f"head_{REV}_section.png",
+                    ROOT / f"3D_design/drawings/head_{REV}_section.pdf",
                     str(ROOT / f"3D_design/drawings/head_{REV}_section.dxf"),
                     f'TAKE FIVE wind sensor "Tern" - head {REV}\nsection Y=0, brass D8x{L}')
-    print("exported STEP, STL, preview and section")
+    assembly_images(hp, hn, v, brass, r, U_vane, U_rotor, elec, bolts, nuts, ROOT / "assembly/images")
+    print("exported STEP, STL, preview, section and assembly images")
 
 
 if __name__ == "__main__":

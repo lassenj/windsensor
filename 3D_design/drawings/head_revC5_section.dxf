@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461388.4374537035
+2461388.5160300927
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461388.4374537035
+2461388.5160300927
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-100
+16C
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{DB5DE501-E2B5-4891-8930-3966265A5070}
+{F6947716-4C85-429E-A1E5-566D54462257}
   9
 $VERSIONGUID
   2
-{F5D8E720-996E-4BE4-B658-2FEAFCC7215E}
+{66E2BC3D-312F-41FD-8F9E-842E7DE73F2E}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1377,7 +1377,7 @@ AcDbSymbolTable
   0
 VPORT
   5
-FC
+168
 330
 8
 100
@@ -1399,7 +1399,7 @@ AcDbViewportTableRecord
  12
 -49.21504500464732
  22
-34.23205080756887
+35.03205080756888
  13
 0.0
  23
@@ -1425,7 +1425,7 @@ AcDbViewportTableRecord
  37
 0.0
  40
-155.46410161513774
+157.06410161513776
  41
 1.34
  42
@@ -1573,7 +1573,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-21
+35
   0
 LAYER
   5
@@ -1635,7 +1635,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-P-01 Body _revC4_
+P-01 Body _revC5_
  70
 0
  62
@@ -1651,7 +1651,7 @@ Continuous
   0
 LAYER
   5
-5C
+8F
 330
 1
 100
@@ -1659,7 +1659,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-P-02 Vane _revC4_
+P-02 Vane _revC5_
  70
 0
  62
@@ -1675,7 +1675,7 @@ Continuous
   0
 LAYER
   5
-82
+B3
 330
 1
 100
@@ -1683,7 +1683,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-P-03 Rotor _revC4_
+P-03 Rotor _revC5_
  70
 0
  62
@@ -1699,7 +1699,7 @@ Continuous
   0
 LAYER
   5
-98
+C9
 330
 1
 100
@@ -1707,7 +1707,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Shaft D4x30 h6 1.4301 _vane_
+Hex bolt M4x25 ISO 4014 A4 _ shaft _vane_
  70
 0
  62
@@ -1723,7 +1723,7 @@ Continuous
   0
 LAYER
   5
-9D
+D2
 330
 1
 100
@@ -1747,7 +1747,7 @@ Continuous
   0
 LAYER
   5
-A6
+DB
 330
 1
 100
@@ -1771,7 +1771,7 @@ Continuous
   0
 LAYER
   5
-AF
+E4
 330
 1
 100
@@ -1779,223 +1779,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Brass sleeve 5x4.1x2 glued _vane_
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-B8
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-Magnet D4x2 diametric N35 _vane_
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-BD
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-Shaft D4x30 h6 1.4301 _rotor_
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-C2
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-CB
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-D4
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-Brass sleeve 5x4.1x2 glued _rotor_
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-DD
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-Magnet D4x2 diametric N35 _rotor_
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-E2
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-Brass counterweight D8x13.6 _vane_
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-E7
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-PCB-04 E73 carrier with TMAG5273 _ DRV5032
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-E8
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-TMAG5273A2 SOT-23-6 _vane angle_ X-Z axes_
+Brass spacer 5x4.1x1 _vane_
  70
 0
  62
@@ -2019,6 +1803,318 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
+Brass spacer 5x4.1x3.5 _vane_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+F6
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Magnet D4x2 diametric N35 _vane_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+FB
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Nyloc nut M4 ISO 10511 A4 _vane_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+104
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Hex bolt M4x25 ISO 4014 A4 _ shaft _rotor_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+10D
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+116
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+11F
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Brass spacer 5x4.1x1 _rotor_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+128
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Brass spacer 5x4.1x3.5 _rotor_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+131
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Magnet D4x2 diametric N35 _rotor_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+136
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Nyloc nut M4 ISO 10511 A4 _rotor_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+13F
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Brass counterweight D8x13.6 _vane_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+144
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PCB-04 E73 carrier with TMAG5273 _ DRV5032
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+145
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+TMAG5273A2 SOT-23-6 _vane angle_ X-Z axes_
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+14A
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
 DRV5032 X2SON omnipolar _rotor_ 2 pulses_rev_
  70
 0
@@ -2035,7 +2131,7 @@ Continuous
   0
 LAYER
   5
-EE
+14B
 330
 1
 100
@@ -2059,7 +2155,247 @@ Continuous
   0
 LAYER
   5
-F3
+150
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Bolt M2x6 ISO 4762 A4 _1
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+152
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Bolt M2x6 ISO 4762 A4 _2
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+154
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Bolt M2x6 ISO 4762 A4 _3
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+156
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Bolt M2x6 ISO 4762 A4 _4
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+158
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Bolt M2x6 ISO 4762 A4 _5
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+15A
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Nut M2 ISO 4032 A4 _1
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+15B
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Nut M2 ISO 4032 A4 _2
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+15C
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Nut M2 ISO 4032 A4 _3
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+15D
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Nut M2 ISO 4032 A4 _4
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+15E
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Nut M2 ISO 4032 A4 _5
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+15F
 330
 1
 100
@@ -2181,7 +2517,7 @@ ACAD
   0
 APPID
   5
-FD
+169
 330
 3
 100
@@ -2195,7 +2531,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-FE
+16A
 330
 3
 100
@@ -2511,7 +2847,7 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
@@ -2535,13 +2871,13 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
-8.5
+8.3
  20
-11.5
+11.3
  30
 0.0
  11
@@ -2559,23 +2895,23 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
-8.5
+10.6
  20
-42.3
+11.3
  30
 0.0
  11
-8.5
+8.3
  21
-11.5
+11.3
  31
 0.0
   0
-LINE
+ARC
   5
 33
 330
@@ -2583,21 +2919,23 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
-AcDbLine
+AcDbCircle
  10
-5.0
+10.6
  20
-42.3
+14.5
  30
 0.0
- 11
-8.5
- 21
-42.3
- 31
-0.0
+ 40
+3.2
+100
+AcDbArc
+ 50
+-90.0
+ 51
+90.0
   0
 LINE
   5
@@ -2607,19 +2945,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
-5.0
+8.5
  20
-50.0
+17.7
  30
 0.0
  11
-5.0
+10.6
  21
-42.3
+17.7
  31
 0.0
   0
@@ -2631,19 +2969,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
-3.5
+8.5
  20
-50.0
+35.5
  30
 0.0
  11
-5.0
+8.5
  21
-50.0
+17.7
  31
 0.0
   0
@@ -2655,23 +2993,23 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
-3.5
+10.6
  20
-42.3
+35.5
  30
 0.0
  11
-3.5
+8.5
  21
-50.0
+35.5
  31
 0.0
   0
-LINE
+ARC
   5
 37
 330
@@ -2679,21 +3017,23 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
-AcDbLine
+AcDbCircle
  10
-3.0
+10.6
  20
-42.3
+38.7
  30
 0.0
- 11
-3.5
- 21
-42.3
- 31
-0.0
+ 40
+3.2
+100
+AcDbArc
+ 50
+-90.0
+ 51
+90.0
   0
 LINE
   5
@@ -2703,19 +3043,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
-3.0
+8.3
  20
-41.3
+41.900000000000006
  30
 0.0
  11
-3.0
+10.6
  21
-42.3
+41.900000000000006
  31
 0.0
   0
@@ -2727,19 +3067,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
-7.3
+6.0
  20
-41.3
+44.2
  30
 0.0
  11
-3.0
+8.299999999999999
  21
-41.3
+41.900000000000006
  31
 0.0
   0
@@ -2751,19 +3091,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
-7.3
+6.0
  20
-13.0
+53.2
  30
 0.0
  11
-7.3
+6.0
  21
-41.3
+44.2
  31
 0.0
   0
@@ -2775,19 +3115,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
 3.0
  20
-8.7
+53.2
  30
 0.0
  11
-7.3
+6.0
  21
-13.0
+53.2
  31
 0.0
   0
@@ -2799,19 +3139,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
 3.0
  20
-7.7
+52.7
  30
 0.0
  11
 3.0
  21
-8.7
+53.2
  31
 0.0
   0
@@ -2823,19 +3163,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
 3.5
  20
-7.7
+52.7
  30
 0.0
  11
 3.0
  21
-7.7
+52.7
  31
 0.0
   0
@@ -2847,19 +3187,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
 3.5
  20
-0.0
+50.2
  30
 0.0
  11
 3.5
  21
-7.7
+52.7
  31
 0.0
   0
@@ -2871,19 +3211,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
-6.0
+3.0
  20
-0.0
+50.2
  30
 0.0
  11
 3.5
  21
-0.0
+50.2
  31
 0.0
   0
@@ -2895,19 +3235,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--21.065698604072068
+3.0
  20
-46.513139720814415
+48.2
  30
 0.0
  11
--8.500000000000002
+3.0
  21
-39.258330249197705
+50.2
  31
 0.0
   0
@@ -2919,19 +3259,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--21.79069860407207
+3.5
  20
-45.25740288532698
+48.2
  30
 0.0
  11
--21.065698604072068
+3.0
  21
-46.513139720814415
+48.2
  31
 0.0
   0
@@ -2943,19 +3283,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--7.501279441628826
+3.5
  20
-37.007402885326975
+45.7
  30
 0.0
  11
--21.790698604072077
+3.5
  21
-45.25740288532698
+48.2
  31
 0.0
   0
@@ -2967,19 +3307,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--8.026279441628827
+3.0
  20
-36.09807621135332
+45.7
  30
 0.0
  11
--7.501279441628828
+3.5
  21
-37.00740288532698
+45.7
  31
 0.0
   0
@@ -2991,19 +3331,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--7.300000000000001
+3.0
  20
-35.67875858022202
+45.1
  30
 0.0
  11
--8.026279441628825
+3.0
  21
-36.098076211353316
+45.7
  31
 0.0
   0
@@ -3015,19 +3355,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--7.3
+4.6
  20
-41.3
+45.1
  30
 0.0
  11
--7.3
+3.0
  21
-35.67875858022202
+45.1
  31
 0.0
   0
@@ -3039,19 +3379,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--3.0
+4.6
  20
-41.3
+43.2
  30
 0.0
  11
--7.3
+4.6
  21
-41.3
+45.1
  31
 0.0
   0
@@ -3063,19 +3403,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--3.0
+7.3
  20
-42.3
+40.5
  30
 0.0
  11
--3.0
+4.6
  21
-41.3
+43.2
  31
 0.0
   0
@@ -3087,19 +3427,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--3.5
+7.3
  20
-42.3
+12.7
  30
 0.0
  11
--3.0
+7.3
  21
-42.3
+40.5
  31
 0.0
   0
@@ -3111,19 +3451,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--3.5
+4.6
  20
-50.0
+10.0
  30
 0.0
  11
--3.5
+7.3
  21
-42.3
+12.7
  31
 0.0
   0
@@ -3135,19 +3475,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--5.0
+4.6
  20
-50.0
+8.1
  30
 0.0
  11
--3.5
+4.6
  21
-50.0
+10.0
  31
 0.0
   0
@@ -3159,19 +3499,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--5.0
+3.0
  20
-42.3
+8.1
  30
 0.0
  11
--5.0
+4.6
  21
-50.0
+8.1
  31
 0.0
   0
@@ -3183,19 +3523,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--8.5
+3.0
  20
-42.3
+7.5
  30
 0.0
  11
--5.0
+3.0
  21
-42.3
+8.1
  31
 0.0
   0
@@ -3207,19 +3547,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--8.5
+3.5
  20
-39.258330249197705
+7.5
  30
 0.0
  11
--8.5
+3.0
  21
-42.3
+7.5
  31
 0.0
   0
@@ -3231,19 +3571,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--3.5
+3.5
  20
-7.7
+5.0
  30
 0.0
  11
--3.5
+3.5
  21
-0.0
+7.5
  31
 0.0
   0
@@ -3255,19 +3595,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--3.0
+3.0
  20
-7.7
+5.0
  30
 0.0
  11
--3.5
+3.5
  21
-7.7
+5.0
  31
 0.0
   0
@@ -3279,19 +3619,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--3.0
+3.0
  20
-8.7
+3.0
  30
 0.0
  11
--3.0
+3.0
  21
-7.7
+5.0
  31
 0.0
   0
@@ -3303,19 +3643,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--7.3
+3.5
  20
-13.0
+3.0
  30
 0.0
  11
--2.9999999999999996
+3.0
  21
-8.7
+3.0
  31
 0.0
   0
@@ -3327,19 +3667,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--7.3
+3.5
  20
-28.750555349946517
+0.5
  30
 0.0
  11
--7.3
+3.5
  21
-13.0
+3.0
  31
 0.0
   0
@@ -3351,19 +3691,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--11.026279441628825
+3.0
  20
-30.901923788646684
+0.5
  30
 0.0
  11
--7.300000000000002
+3.5
  21
-28.750555349946513
+0.5
  31
 0.0
   0
@@ -3375,19 +3715,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--11.551279441628829
+3.0
  20
-29.992597114673025
+0.0
  30
 0.0
  11
--11.026279441628828
+3.0
  21
-30.901923788646688
+0.5
  31
 0.0
   0
@@ -3399,23 +3739,23 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--25.840698604072067
+6.0
  20
-38.24259711467303
+0.0
  30
 0.0
  11
--11.551279441628827
+3.0
  21
-29.992597114673025
+0.0
  31
 0.0
   0
-LINE
+CIRCLE
   5
 56
 330
@@ -3423,23 +3763,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
-AcDbLine
+AcDbCircle
  10
--26.565698604072068
+10.6
  20
-36.98686027918559
+14.5
  30
 0.0
- 11
--25.840698604072067
- 21
-38.242597114673025
- 31
-0.0
+ 40
+1.1
   0
-LINE
+CIRCLE
   5
 57
 330
@@ -3447,21 +3783,17 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
-AcDbLine
+AcDbCircle
  10
--8.5
+10.6
  20
-26.556624327025933
+38.7
  30
 0.0
- 11
--26.56569860407207
- 21
-36.98686027918559
- 31
-0.0
+ 40
+1.1
   0
 LINE
   5
@@ -3471,19 +3803,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--8.5
+-21.065698604072068
  20
-11.5
+48.11313972081442
  30
 0.0
  11
--8.5
+-13.877687752661224
  21
-26.556624327025933
+43.96313972081442
  31
 0.0
   0
@@ -3495,19 +3827,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--6.0
+-21.815698604072068
  20
-9.0
+46.81410161513776
  30
 0.0
  11
--8.499999999999998
+-21.065698604072068
  21
-11.499999999999996
+48.11313972081442
  31
 0.0
   0
@@ -3519,7 +3851,1185 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-7.526279441628827
+ 20
+38.56410161513776
+ 30
+0.0
+ 11
+-21.815698604072068
+ 21
+46.81410161513776
+ 31
+0.0
+  0
+LINE
+  5
+5B
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-8.026279441628827
+ 20
+37.698076211353325
+ 30
+0.0
+ 11
+-7.526279441628827
+ 21
+38.56410161513776
+ 31
+0.0
+  0
+LINE
+  5
+5C
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-7.300000000000001
+ 20
+37.278758580222025
+ 30
+0.0
+ 11
+-8.026279441628825
+ 21
+37.69807621135332
+ 31
+0.0
+  0
+LINE
+  5
+5D
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-7.3
+ 20
+40.5
+ 30
+0.0
+ 11
+-7.3
+ 21
+37.278758580222025
+ 31
+0.0
+  0
+LINE
+  5
+5E
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-4.600000000000001
+ 20
+43.2
+ 30
+0.0
+ 11
+-7.300000000000002
+ 21
+40.5
+ 31
+0.0
+  0
+LINE
+  5
+5F
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-4.6
+ 20
+45.1
+ 30
+0.0
+ 11
+-4.6
+ 21
+43.2
+ 31
+0.0
+  0
+LINE
+  5
+60
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+45.1
+ 30
+0.0
+ 11
+-4.6
+ 21
+45.1
+ 31
+0.0
+  0
+LINE
+  5
+61
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+45.7
+ 30
+0.0
+ 11
+-3.0
+ 21
+45.1
+ 31
+0.0
+  0
+LINE
+  5
+62
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+45.7
+ 30
+0.0
+ 11
+-3.0
+ 21
+45.7
+ 31
+0.0
+  0
+LINE
+  5
+63
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+48.2
+ 30
+0.0
+ 11
+-3.5
+ 21
+45.7
+ 31
+0.0
+  0
+LINE
+  5
+64
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+48.2
+ 30
+0.0
+ 11
+-3.5
+ 21
+48.2
+ 31
+0.0
+  0
+LINE
+  5
+65
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+50.2
+ 30
+0.0
+ 11
+-3.0
+ 21
+48.2
+ 31
+0.0
+  0
+LINE
+  5
+66
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+50.2
+ 30
+0.0
+ 11
+-3.0
+ 21
+50.2
+ 31
+0.0
+  0
+LINE
+  5
+67
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+52.7
+ 30
+0.0
+ 11
+-3.5
+ 21
+50.2
+ 31
+0.0
+  0
+LINE
+  5
+68
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+52.7
+ 30
+0.0
+ 11
+-3.5
+ 21
+52.7
+ 31
+0.0
+  0
+LINE
+  5
+69
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+53.2
+ 30
+0.0
+ 11
+-3.0
+ 21
+52.7
+ 31
+0.0
+  0
+LINE
+  5
+6A
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-6.0
+ 20
+53.2
+ 30
+0.0
+ 11
+-3.0
+ 21
+53.2
+ 31
+0.0
+  0
+LINE
+  5
+6B
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-6.0
+ 20
+44.2
+ 30
+0.0
+ 11
+-6.0
+ 21
+53.2
+ 31
+0.0
+  0
+LINE
+  5
+6C
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-7.397903320376241
+ 20
+42.80209667962376
+ 30
+0.0
+ 11
+-5.999999999999999
+ 21
+44.2
+ 31
+0.0
+  0
+ARC
+  5
+6D
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbCircle
+ 10
+-10.55640646055102
+ 20
+43.315767664977294
+ 30
+0.0
+ 40
+3.2
+100
+AcDbArc
+ 50
+-9.237206871912177
+ 51
+149.99999999999997
+  0
+LINE
+  5
+6E
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-13.87768775266122
+ 20
+43.96313972081442
+ 30
+0.0
+ 11
+-13.327687752661223
+ 21
+44.915767664977295
+ 31
+0.0
+  0
+CIRCLE
+  5
+6F
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbCircle
+ 10
+-10.55640646055102
+ 20
+43.315767664977294
+ 30
+0.0
+ 40
+1.1
+  0
+LINE
+  5
+70
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+0.5
+ 30
+0.0
+ 11
+-3.0
+ 21
+0.0
+ 31
+0.0
+  0
+LINE
+  5
+71
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+0.5
+ 30
+0.0
+ 11
+-3.0
+ 21
+0.5
+ 31
+0.0
+  0
+LINE
+  5
+72
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+3.0
+ 30
+0.0
+ 11
+-3.5
+ 21
+0.5
+ 31
+0.0
+  0
+LINE
+  5
+73
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+3.0
+ 30
+0.0
+ 11
+-3.5
+ 21
+3.0
+ 31
+0.0
+  0
+LINE
+  5
+74
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+5.0
+ 30
+0.0
+ 11
+-3.0
+ 21
+3.0
+ 31
+0.0
+  0
+LINE
+  5
+75
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+5.0
+ 30
+0.0
+ 11
+-3.0
+ 21
+5.0
+ 31
+0.0
+  0
+LINE
+  5
+76
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+7.5
+ 30
+0.0
+ 11
+-3.5
+ 21
+5.0
+ 31
+0.0
+  0
+LINE
+  5
+77
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+7.5
+ 30
+0.0
+ 11
+-3.5
+ 21
+7.5
+ 31
+0.0
+  0
+LINE
+  5
+78
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+8.1
+ 30
+0.0
+ 11
+-3.0
+ 21
+7.5
+ 31
+0.0
+  0
+LINE
+  5
+79
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-4.6
+ 20
+8.1
+ 30
+0.0
+ 11
+-3.0
+ 21
+8.1
+ 31
+0.0
+  0
+LINE
+  5
+7A
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-4.6
+ 20
+10.0
+ 30
+0.0
+ 11
+-4.6
+ 21
+8.1
+ 31
+0.0
+  0
+LINE
+  5
+7B
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-7.3
+ 20
+12.7
+ 30
+0.0
+ 11
+-4.6000000000000005
+ 21
+10.0
+ 31
+0.0
+  0
+LINE
+  5
+7C
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-7.3
+ 20
+30.350555349946514
+ 30
+0.0
+ 11
+-7.3
+ 21
+12.7
+ 31
+0.0
+  0
+LINE
+  5
+7D
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-11.026279441628825
+ 20
+32.501923788646685
+ 30
+0.0
+ 11
+-7.3
+ 21
+30.350555349946514
+ 31
+0.0
+  0
+LINE
+  5
+7E
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-11.526279441628827
+ 20
+31.63589838486225
+ 30
+0.0
+ 11
+-11.026279441628827
+ 21
+32.50192378864669
+ 31
+0.0
+  0
+LINE
+  5
+7F
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-25.81569860407207
+ 20
+39.88589838486225
+ 30
+0.0
+ 11
+-11.526279441628827
+ 21
+31.635898384862248
+ 31
+0.0
+  0
+LINE
+  5
+80
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-26.565698604072068
+ 20
+38.58686027918559
+ 30
+0.0
+ 11
+-25.815698604072068
+ 21
+39.88589838486225
+ 31
+0.0
+  0
+LINE
+  5
+81
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-24.573840175367856
+ 20
+37.43686027918559
+ 30
+0.0
+ 11
+-26.56569860407207
+ 21
+38.586860279185586
+ 31
+0.0
+  0
+LINE
+  5
+82
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-25.12384017536786
+ 20
+36.48423233502271
+ 30
+0.0
+ 11
+-24.57384017536786
+ 21
+37.436860279185595
+ 31
+0.0
+  0
+ARC
+  5
+83
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbCircle
+ 10
+-22.352558883257654
+ 20
+34.88423233502271
+ 30
+0.0
+ 40
+3.2
+100
+AcDbArc
+ 50
+149.99999999999997
+ 51
+330.0
+  0
+LINE
+  5
+84
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-19.031277591147457
+ 20
+34.23686027918559
+ 30
+0.0
+ 11
+-19.581277591147455
+ 21
+33.28423233502271
+ 31
+0.0
+  0
+LINE
+  5
+85
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-8.500000000000005
+ 20
+28.156624327025938
+ 30
+0.0
+ 11
+-19.031277591147447
+ 21
+34.236860279185585
+ 31
+0.0
+  0
+LINE
+  5
+86
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-8.5
+ 20
+17.7
+ 30
+0.0
+ 11
+-8.5
+ 21
+28.156624327025945
+ 31
+0.0
+  0
+LINE
+  5
+87
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-10.6
+ 20
+17.7
+ 30
+0.0
+ 11
+-8.5
+ 21
+17.7
+ 31
+0.0
+  0
+ARC
+  5
+88
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbCircle
+ 10
+-10.6
+ 20
+14.5
+ 30
+0.0
+ 40
+3.2
+100
+AcDbArc
+ 50
+90.0
+ 51
+270.0
+  0
+LINE
+  5
+89
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-8.299999999999999
+ 20
+11.3
+ 30
+0.0
+ 11
+-10.6
+ 21
+11.3
+ 31
+0.0
+  0
+LINE
+  5
+8A
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbLine
+ 10
+-6.0
+ 20
+9.0
+ 30
+0.0
+ 11
+-8.299999999999997
+ 21
+11.299999999999997
+ 31
+0.0
+  0
+LINE
+  5
+8B
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
 100
 AcDbLine
  10
@@ -3537,17 +5047,17 @@ AcDbLine
   0
 LINE
   5
-5B
+8C
 330
 17
 100
 AcDbEntity
   8
-P-01 Body _revC4_
+P-01 Body _revC5_
 100
 AcDbLine
  10
--3.5
+-3.0
  20
 0.0
  30
@@ -3559,19 +5069,59 @@ AcDbLine
  31
 0.0
   0
-LINE
+CIRCLE
   5
-5D
+8D
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-01 Body _revC5_
+100
+AcDbCircle
+ 10
+-10.6
+ 20
+14.5
+ 30
+0.0
+ 40
+1.1
+  0
+CIRCLE
+  5
+8E
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC5_
+100
+AcDbCircle
+ 10
+-22.352558883257654
+ 20
+34.88423233502271
+ 30
+0.0
+ 40
+1.1
+  0
+LINE
+  5
+90
+330
+17
+100
+AcDbEntity
+  8
+P-02 Vane _revC5_
 100
 AcDbLine
  10
-2.55
+4.214656965084268
  20
 -0.5
  30
@@ -3585,13 +5135,13 @@ AcDbLine
   0
 LINE
   5
-5E
+91
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3609,13 +5159,13 @@ AcDbLine
   0
 LINE
   5
-5F
+92
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3633,13 +5183,13 @@ AcDbLine
   0
 LINE
   5
-60
+93
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3657,13 +5207,13 @@ AcDbLine
   0
 LINE
   5
-61
+94
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3673,49 +5223,25 @@ AcDbLine
  30
 0.0
  11
-4.5
+5.699999999999999
  21
--3.2
+-3.5
  31
 0.0
   0
 LINE
   5
-62
+95
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
-4.5
- 20
--3.2
- 30
-0.0
- 11
-4.5
- 21
--3.500000000000001
- 31
-0.0
-  0
-LINE
-  5
-63
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _revC4_
-100
-AcDbLine
- 10
-4.5
+5.699999999999999
  20
 -3.5
  30
@@ -3729,13 +5255,13 @@ AcDbLine
   0
 LINE
   5
-64
+96
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3753,13 +5279,13 @@ AcDbLine
   0
 LINE
   5
-65
+97
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3777,13 +5303,13 @@ AcDbLine
   0
 LINE
   5
-66
+98
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3801,13 +5327,13 @@ AcDbLine
   0
 LINE
   5
-67
+99
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3825,13 +5351,13 @@ AcDbLine
   0
 LINE
   5
-68
+9A
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3849,13 +5375,13 @@ AcDbLine
   0
 LINE
   5
-69
+9B
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3873,13 +5399,13 @@ AcDbLine
   0
 LINE
   5
-6A
+9C
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3897,13 +5423,13 @@ AcDbLine
   0
 LINE
   5
-6B
+9D
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3921,13 +5447,13 @@ AcDbLine
   0
 LINE
   5
-6C
+9E
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3945,13 +5471,13 @@ AcDbLine
   0
 LINE
   5
-6D
+9F
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -3961,7 +5487,7 @@ AcDbLine
  30
 0.0
  11
-4.5
+5.6
  21
 -6.5
  31
@@ -3969,71 +5495,71 @@ AcDbLine
   0
 LINE
   5
-6E
+A0
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
-4.5
+5.6
  20
 -6.5
  30
 0.0
  11
-4.5
+5.6
  21
--21.3
+-17.5
  31
 0.0
   0
 LINE
   5
-6F
+A1
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
-4.5
+5.6
  20
--21.3
+-17.5
  30
 0.0
  11
--4.5
+-5.6
  21
--21.3
+-17.5
  31
 0.0
   0
 LINE
   5
-70
+A2
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
--4.5
+-5.6
  20
--21.3
+-17.5
  30
 0.0
  11
--4.5
+-5.6
  21
 -6.5
  31
@@ -4041,17 +5567,17 @@ AcDbLine
   0
 LINE
   5
-71
+A3
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
--4.5
+-5.599999999999966
  20
 -6.5
  30
@@ -4065,13 +5591,13 @@ AcDbLine
   0
 LINE
   5
-72
+A4
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -4089,13 +5615,13 @@ AcDbLine
   0
 LINE
   5
-73
+A5
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -4113,13 +5639,13 @@ AcDbLine
   0
 LINE
   5
-74
+A6
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -4129,69 +5655,45 @@ AcDbLine
  30
 0.0
  11
--4.5
+-5.69999999999424
  21
--3.5
+-3.500000000005169
  31
 0.0
   0
 LINE
   5
-75
+A7
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
--4.5
+-5.699999999994536
  20
--3.5
+-3.500000000005463
  30
 0.0
  11
--4.5
+-7.500000000000001
  21
--3.2
+-1.6999999999999993
  31
 0.0
   0
 LINE
   5
-76
+A8
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
-100
-AcDbLine
- 10
--4.5
- 20
--3.2000000000000006
- 30
-0.0
- 11
--7.499999999999999
- 21
--1.700000000000001
- 31
-0.0
-  0
-LINE
-  5
-77
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -4209,13 +5711,13 @@ AcDbLine
   0
 LINE
   5
-78
+A9
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _revC4_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
@@ -4233,1103 +5735,25 @@ AcDbLine
   0
 LINE
   5
-79
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _revC4_
-100
-AcDbLine
- 10
--6.5
- 20
-2.0
- 30
-0.0
- 11
--6.5
- 21
--0.5
- 31
-0.0
-  0
-LINE
-  5
-7A
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _revC4_
-100
-AcDbLine
- 10
--6.5
- 20
--0.5
- 30
-0.0
- 11
--2.55
- 21
--0.5
- 31
-0.0
-  0
-LINE
-  5
-7B
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _revC4_
-100
-AcDbLine
- 10
--2.55
- 20
--0.49999999999999994
- 30
-0.0
- 11
--2.55
- 21
-0.2
- 31
-0.0
-  0
-LINE
-  5
-7C
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _revC4_
-100
-AcDbLine
- 10
--2.55
- 20
-0.2
- 30
-0.0
- 11
--2.0
- 21
-0.2
- 31
-0.0
-  0
-LINE
-  5
-7D
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _revC4_
-100
-AcDbLine
- 10
--2.0
- 20
-0.19999999999999996
- 30
-0.0
- 11
--2.0
- 21
--20.3
- 31
-0.0
-  0
-LINE
-  5
-7E
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _revC4_
-100
-AcDbLine
- 10
--2.0
- 20
--20.3
- 30
-0.0
- 11
-2.0
- 21
--20.3
- 31
-0.0
-  0
-LINE
-  5
-7F
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _revC4_
-100
-AcDbLine
- 10
-2.0
- 20
--20.3
- 30
-0.0
- 11
-2.0
- 21
-0.20000000000000004
- 31
-0.0
-  0
-LINE
-  5
-80
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _revC4_
-100
-AcDbLine
- 10
-2.0
- 20
-0.2
- 30
-0.0
- 11
-2.55
- 21
-0.2
- 31
-0.0
-  0
-LINE
-  5
-81
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _revC4_
-100
-AcDbLine
- 10
-2.55
- 20
-0.2
- 30
-0.0
- 11
-2.55
- 21
--0.49999999999999994
- 31
-0.0
-  0
-LINE
-  5
-83
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
-4.0
- 20
-61.0
- 30
-0.0
- 11
-4.0
- 21
-50.5
- 31
-0.0
-  0
-LINE
-  5
-84
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
-4.0
- 20
-50.5
- 30
-0.0
- 11
-2.55
- 21
-50.5
- 31
-0.0
-  0
-LINE
-  5
-85
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
-2.55
- 20
-50.5
- 30
-0.0
- 11
-2.55
- 21
-49.8
- 31
-0.0
-  0
-LINE
-  5
-86
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
-2.55
- 20
-49.8
- 30
-0.0
- 11
-2.0
- 21
-49.8
- 31
-0.0
-  0
-LINE
-  5
-87
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
-2.0
- 20
-49.79999999999999
- 30
-0.0
- 11
-2.0
- 21
-70.3
- 31
-0.0
-  0
-LINE
-  5
-88
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
-2.0
- 20
-70.3
- 30
-0.0
- 11
--2.0
- 21
-70.3
- 31
-0.0
-  0
-LINE
-  5
-89
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
--2.0
- 20
-70.3
- 30
-0.0
- 11
--2.0
- 21
-49.8
- 31
-0.0
-  0
-LINE
-  5
-8A
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
--2.0
- 20
-49.8
- 30
-0.0
- 11
--2.55
- 21
-49.8
- 31
-0.0
-  0
-LINE
-  5
-8B
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
--2.55
- 20
-49.8
- 30
-0.0
- 11
--2.55
- 21
-50.5
- 31
-0.0
-  0
-LINE
-  5
-8C
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
--2.55
- 20
-50.5
- 30
-0.0
- 11
--4.0
- 21
-50.5
- 31
-0.0
-  0
-LINE
-  5
-8D
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
--4.0
- 20
-50.5
- 30
-0.0
- 11
--4.0
- 21
-61.0
- 31
-0.0
-  0
-LINE
-  5
-8E
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
--3.999999999999999
- 20
-61.0
- 30
-0.0
- 11
--6.499999999999999
- 21
-63.5
- 31
-0.0
-  0
-LINE
-  5
-8F
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
--6.5
- 20
-63.5
- 30
-0.0
- 11
--6.5
- 21
-71.3
- 31
-0.0
-  0
-LINE
-  5
-90
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
--6.5
- 20
-71.3
- 30
-0.0
- 11
-6.5
- 21
-71.3
- 31
-0.0
-  0
-LINE
-  5
-91
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
-6.5
- 20
-71.3
- 30
-0.0
- 11
-6.5
- 21
-68.25
- 31
-0.0
-  0
-LINE
-  5
-92
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
-6.5
- 20
-68.25
- 30
-0.0
- 11
-25.087228265012058
- 21
-68.25
- 31
-0.0
-  0
-ARC
-  5
-93
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbCircle
- 10
-34.0
- 20
-67.0
- 30
-0.0
- 40
-9.0
-100
-AcDbArc
- 50
--172.0164438544448
- 51
-172.0164438544446
-  0
-LINE
-  5
-94
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
-25.08722826501205
- 20
-65.75
- 30
-0.0
- 11
-6.5
- 21
-65.75
- 31
-0.0
-  0
-LINE
-  5
-95
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
-6.5
- 20
-65.75
- 30
-0.0
- 11
-6.5
- 21
-63.5
- 31
-0.0
-  0
-LINE
-  5
-96
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbLine
- 10
-6.5
- 20
-63.5
- 30
-0.0
- 11
-4.0
- 21
-61.0
- 31
-0.0
-  0
-CIRCLE
-  5
-97
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _revC4_
-100
-AcDbCircle
- 10
-34.0
- 20
-67.0
- 30
-0.0
- 40
-8.200000000000003
-  0
-LINE
-  5
-99
-330
-17
-100
-AcDbEntity
-  8
-Shaft D4x30 h6 1.4301 _vane_
-100
-AcDbLine
- 10
-2.0
- 20
-9.7
- 30
-0.0
- 11
-2.0
- 21
--20.3
- 31
-0.0
-  0
-LINE
-  5
-9A
-330
-17
-100
-AcDbEntity
-  8
-Shaft D4x30 h6 1.4301 _vane_
-100
-AcDbLine
- 10
--2.0
- 20
-9.7
- 30
-0.0
- 11
-2.0
- 21
-9.7
- 31
-0.0
-  0
-LINE
-  5
-9B
-330
-17
-100
-AcDbEntity
-  8
-Shaft D4x30 h6 1.4301 _vane_
-100
-AcDbLine
- 10
--2.0
- 20
--20.3
- 30
-0.0
- 11
--2.0
- 21
-9.7
- 31
-0.0
-  0
-LINE
-  5
-9C
-330
-17
-100
-AcDbEntity
-  8
-Shaft D4x30 h6 1.4301 _vane_
-100
-AcDbLine
- 10
-2.0
- 20
--20.3
- 30
-0.0
- 11
--2.0
- 21
--20.3
- 31
-0.0
-  0
-LINE
-  5
-9E
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
-100
-AcDbLine
- 10
-2.0
- 20
-2.7
- 30
-0.0
- 11
-3.5
- 21
-2.7
- 31
-0.0
-  0
-LINE
-  5
-9F
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
-100
-AcDbLine
- 10
-2.0
- 20
-0.2
- 30
-0.0
- 11
-2.0
- 21
-2.7
- 31
-0.0
-  0
-LINE
-  5
-A0
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
-100
-AcDbLine
- 10
-3.5
- 20
-0.2
- 30
-0.0
- 11
-2.0
- 21
-0.2
- 31
-0.0
-  0
-LINE
-  5
-A1
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
-100
-AcDbLine
- 10
-3.5
- 20
-2.7
- 30
-0.0
- 11
-3.5
- 21
-0.20000000000000018
- 31
-0.0
-  0
-LINE
-  5
-A2
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
-100
-AcDbLine
- 10
--3.5
- 20
-2.7
- 30
-0.0
- 11
--2.0
- 21
-2.7
- 31
-0.0
-  0
-LINE
-  5
-A3
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
-100
-AcDbLine
- 10
--3.5
- 20
-0.20000000000000018
- 30
-0.0
- 11
--3.5
- 21
-2.7
- 31
-0.0
-  0
-LINE
-  5
-A4
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
-100
-AcDbLine
- 10
--2.0
- 20
-0.2
- 30
-0.0
- 11
--3.5
- 21
-0.2
- 31
-0.0
-  0
-LINE
-  5
-A5
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
-100
-AcDbLine
- 10
--2.0
- 20
-2.7
- 30
-0.0
- 11
--2.0
- 21
-0.2
- 31
-0.0
-  0
-LINE
-  5
-A7
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
-100
-AcDbLine
- 10
-2.0
- 20
-7.7
- 30
-0.0
- 11
-3.5
- 21
-7.7
- 31
-0.0
-  0
-LINE
-  5
-A8
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
-100
-AcDbLine
- 10
-2.0
- 20
-5.2
- 30
-0.0
- 11
-2.0
- 21
-7.7
- 31
-0.0
-  0
-LINE
-  5
-A9
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
-100
-AcDbLine
- 10
-3.5
- 20
-5.2
- 30
-0.0
- 11
-2.0
- 21
-5.2
- 31
-0.0
-  0
-LINE
-  5
 AA
 330
 17
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
-3.5
+-6.5
  20
-7.7
+2.0
  30
 0.0
  11
-3.5
+-6.5
  21
-5.2
+-0.5
  31
 0.0
   0
@@ -5341,19 +5765,19 @@ AB
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
--3.5
+-6.5
  20
-7.7
+-0.5
  30
 0.0
  11
--2.0
+-4.214656965084268
  21
-7.7
+-0.5
  31
 0.0
   0
@@ -5365,19 +5789,19 @@ AC
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
--3.5
+-4.214656965084268
  20
-5.2
+-0.5
  30
 0.0
  11
--3.5
+-4.214656965084268
  21
-7.7
+-8.0
  31
 0.0
   0
@@ -5389,19 +5813,19 @@ AD
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
--2.0
+-4.214656965084268
  20
-5.2
+-8.0
  30
 0.0
  11
--3.5
+-2.1
  21
-5.2
+-8.0
  31
 0.0
   0
@@ -5413,19 +5837,43 @@ AE
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
--2.0
+-2.1
  20
-7.7
+-8.0
  30
 0.0
  11
--2.0
+-2.1
  21
-5.2
+-16.8
+ 31
+0.0
+  0
+LINE
+  5
+AF
+330
+17
+100
+AcDbEntity
+  8
+P-02 Vane _revC5_
+100
+AcDbLine
+ 10
+-2.1
+ 20
+-16.8
+ 30
+0.0
+ 11
+2.1
+ 21
+-16.8
  31
 0.0
   0
@@ -5437,19 +5885,19 @@ B0
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _vane_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
-2.0
+2.1
  20
-9.7
+-16.8
  30
 0.0
  11
-2.5
+2.1
  21
-9.7
+-8.0
  31
 0.0
   0
@@ -5461,19 +5909,19 @@ B1
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _vane_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
-2.0
+2.1
  20
-7.7
+-8.0
  30
 0.0
  11
-2.0
+4.214656965084268
  21
-9.7
+-8.0
  31
 0.0
   0
@@ -5485,43 +5933,19 @@ B2
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _vane_
+P-02 Vane _revC5_
 100
 AcDbLine
  10
-2.5
+4.214656965084268
  20
-7.7
+-8.0
  30
 0.0
  11
-2.0
+4.214656965084268
  21
-7.7
- 31
-0.0
-  0
-LINE
-  5
-B3
-330
-17
-100
-AcDbEntity
-  8
-Brass sleeve 5x4.1x2 glued _vane_
-100
-AcDbLine
- 10
-2.5
- 20
-9.7
- 30
-0.0
- 11
-2.5
- 21
-7.7
+-0.5
  31
 0.0
   0
@@ -5533,19 +5957,19 @@ B4
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _vane_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
--2.5
+5.6
  20
-9.7
+64.2
  30
 0.0
  11
--2.0
+5.6
  21
-9.7
+53.7
  31
 0.0
   0
@@ -5557,19 +5981,19 @@ B5
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _vane_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
--2.5
+5.6
  20
-7.7
+53.7
  30
 0.0
  11
--2.5
+4.214656965084268
  21
-9.7
+53.7
  31
 0.0
   0
@@ -5581,19 +6005,19 @@ B6
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _vane_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
--2.0
+4.214656965084268
  20
-7.7
+53.7
  30
 0.0
  11
--2.5
+4.214656965084268
  21
-7.7
+61.2
  31
 0.0
   0
@@ -5605,19 +6029,43 @@ B7
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _vane_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
--2.0
+4.214656965084268
  20
-9.7
+61.2
  30
 0.0
  11
--2.0
+2.1
  21
-7.7
+61.2
+ 31
+0.0
+  0
+LINE
+  5
+B8
+330
+17
+100
+AcDbEntity
+  8
+P-03 Rotor _revC5_
+100
+AcDbLine
+ 10
+2.1
+ 20
+61.2
+ 30
+0.0
+ 11
+2.1
+ 21
+70.0
  31
 0.0
   0
@@ -5629,19 +6077,19 @@ B9
 100
 AcDbEntity
   8
-Magnet D4x2 diametric N35 _vane_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
-2.0
+2.1
  20
-11.7
+70.0
  30
 0.0
  11
-2.0
+-2.1
  21
-9.7
+70.0
  31
 0.0
   0
@@ -5653,19 +6101,19 @@ BA
 100
 AcDbEntity
   8
-Magnet D4x2 diametric N35 _vane_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
--2.0
+-2.1
  20
-11.7
+70.0
  30
 0.0
  11
-2.0
+-2.1
  21
-11.7
+61.2
  31
 0.0
   0
@@ -5677,19 +6125,19 @@ BB
 100
 AcDbEntity
   8
-Magnet D4x2 diametric N35 _vane_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
--2.0
+-2.1
  20
-9.7
+61.2
  30
 0.0
  11
--2.0
+-4.214656965084268
  21
-11.7
+61.2
  31
 0.0
   0
@@ -5701,19 +6149,43 @@ BC
 100
 AcDbEntity
   8
-Magnet D4x2 diametric N35 _vane_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
-2.0
+-4.214656965084268
  20
-9.7
+61.2
  30
 0.0
  11
--2.0
+-4.214656965084268
  21
-9.7
+53.7
+ 31
+0.0
+  0
+LINE
+  5
+BD
+330
+17
+100
+AcDbEntity
+  8
+P-03 Rotor _revC5_
+100
+AcDbLine
+ 10
+-4.214656965084268
+ 20
+53.7
+ 30
+0.0
+ 11
+-5.6
+ 21
+53.7
  31
 0.0
   0
@@ -5725,19 +6197,19 @@ BE
 100
 AcDbEntity
   8
-Shaft D4x30 h6 1.4301 _rotor_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
-2.0
+-5.6
  20
-70.3
+53.7
  30
 0.0
  11
-2.0
+-5.6
  21
-40.3
+64.2
  31
 0.0
   0
@@ -5749,19 +6221,19 @@ BF
 100
 AcDbEntity
   8
-Shaft D4x30 h6 1.4301 _rotor_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
--2.0
+-5.6000000000000005
  20
-70.3
+64.2
  30
 0.0
  11
-2.0
+-6.500000000000002
  21
-70.3
+66.7
  31
 0.0
   0
@@ -5773,19 +6245,19 @@ C0
 100
 AcDbEntity
   8
-Shaft D4x30 h6 1.4301 _rotor_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
--2.0
+-6.5
  20
-40.3
+66.7
  30
 0.0
  11
--2.0
+-6.5
  21
-70.3
+74.2
  31
 0.0
   0
@@ -5797,19 +6269,43 @@ C1
 100
 AcDbEntity
   8
-Shaft D4x30 h6 1.4301 _rotor_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
-2.0
+-6.5
  20
-40.3
+74.2
  30
 0.0
  11
--2.0
+6.5
  21
-40.3
+74.2
+ 31
+0.0
+  0
+LINE
+  5
+C2
+330
+17
+100
+AcDbEntity
+  8
+P-03 Rotor _revC5_
+100
+AcDbLine
+ 10
+6.5
+ 20
+74.2
+ 30
+0.0
+ 11
+6.5
+ 21
+71.45
  31
 0.0
   0
@@ -5821,23 +6317,23 @@ C3
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
-2.0
+6.5
  20
-49.8
+71.45
  30
 0.0
  11
-3.5
+25.087228265012058
  21
-49.8
+71.45
  31
 0.0
   0
-LINE
+ARC
   5
 C4
 330
@@ -5845,21 +6341,23 @@ C4
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+P-03 Rotor _revC5_
 100
-AcDbLine
+AcDbCircle
  10
-2.0
+34.0
  20
-47.3
+70.2
  30
 0.0
- 11
-2.0
- 21
-49.8
- 31
-0.0
+ 40
+9.0
+100
+AcDbArc
+ 50
+-172.01644385444467
+ 51
+172.0164438544446
   0
 LINE
   5
@@ -5869,19 +6367,19 @@ C5
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
-3.5
+25.08722826501205
  20
-47.3
+68.95
  30
 0.0
  11
-2.0
+6.5
  21
-47.3
+68.95
  31
 0.0
   0
@@ -5893,19 +6391,19 @@ C6
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
-3.5
+6.5
  20
-49.8
+68.95
  30
 0.0
  11
-3.5
+6.5
  21
-47.3
+66.7
  31
 0.0
   0
@@ -5917,23 +6415,23 @@ C7
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+P-03 Rotor _revC5_
 100
 AcDbLine
  10
--3.5
+6.5
  20
-49.8
+66.7
  30
 0.0
  11
--2.0
+5.6
  21
-49.8
+64.2
  31
 0.0
   0
-LINE
+CIRCLE
   5
 C8
 330
@@ -5941,45 +6439,17 @@ C8
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+P-03 Rotor _revC5_
 100
-AcDbLine
+AcDbCircle
  10
--3.5
+33.99999999999999
  20
-47.3
+70.2
  30
 0.0
- 11
--3.5
- 21
-49.8
- 31
-0.0
-  0
-LINE
-  5
-C9
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
-100
-AcDbLine
- 10
--2.0
- 20
-47.3
- 30
-0.0
- 11
--3.5
- 21
-47.3
- 31
-0.0
+ 40
+8.200000000000005
   0
 LINE
   5
@@ -5989,19 +6459,43 @@ CA
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+Hex bolt M4x25 ISO 4014 A4 _ shaft _vane_
 100
 AcDbLine
  10
--2.0
+3.83
  20
-49.8
+11.3
  30
 0.0
  11
--2.0
+3.83
  21
-47.3
+8.5
+ 31
+0.0
+  0
+LINE
+  5
+CB
+330
+17
+100
+AcDbEntity
+  8
+Hex bolt M4x25 ISO 4014 A4 _ shaft _vane_
+100
+AcDbLine
+ 10
+-3.830000000000001
+ 20
+11.3
+ 30
+0.0
+ 11
+3.83
+ 21
+11.3
  31
 0.0
   0
@@ -6013,19 +6507,19 @@ CC
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+Hex bolt M4x25 ISO 4014 A4 _ shaft _vane_
 100
 AcDbLine
  10
-2.0
+-3.83
  20
-44.8
+8.5
  30
 0.0
  11
-3.5
+-3.83
  21
-44.8
+11.3
  31
 0.0
   0
@@ -6037,19 +6531,19 @@ CD
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+Hex bolt M4x25 ISO 4014 A4 _ shaft _vane_
 100
 AcDbLine
  10
-2.0
+-2.0
  20
-42.3
+8.5
  30
 0.0
  11
-2.0
+-3.830000000000001
  21
-44.8
+8.5
  31
 0.0
   0
@@ -6061,19 +6555,19 @@ CE
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+Hex bolt M4x25 ISO 4014 A4 _ shaft _vane_
 100
 AcDbLine
  10
-3.5
+-2.0
  20
-42.3
+-16.5
  30
 0.0
  11
-2.0
+-2.0
  21
-42.3
+8.5
  31
 0.0
   0
@@ -6085,19 +6579,19 @@ CF
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+Hex bolt M4x25 ISO 4014 A4 _ shaft _vane_
 100
 AcDbLine
  10
-3.5
+2.0
  20
-44.8
+-16.5
  30
 0.0
  11
-3.5
+-2.0
  21
-42.3
+-16.5
  31
 0.0
   0
@@ -6109,19 +6603,19 @@ D0
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+Hex bolt M4x25 ISO 4014 A4 _ shaft _vane_
 100
 AcDbLine
  10
--3.5
+2.0
  20
-44.8
+8.5
  30
 0.0
  11
--2.0
+2.0
  21
-44.8
+-16.5
  31
 0.0
   0
@@ -6133,43 +6627,19 @@ D1
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+Hex bolt M4x25 ISO 4014 A4 _ shaft _vane_
 100
 AcDbLine
  10
--3.5
+3.83
  20
-42.3
+8.5
  30
 0.0
  11
--3.5
+2.0
  21
-44.8
- 31
-0.0
-  0
-LINE
-  5
-D2
-330
-17
-100
-AcDbEntity
-  8
-Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
-100
-AcDbLine
- 10
--2.0
- 20
-42.3
- 30
-0.0
- 11
--3.5
- 21
-42.3
+8.5
  31
 0.0
   0
@@ -6181,19 +6651,43 @@ D3
 100
 AcDbEntity
   8
-Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
--2.0
+2.0
  20
-44.8
+3.0
  30
 0.0
  11
--2.0
+3.5
  21
-42.3
+3.0
+ 31
+0.0
+  0
+LINE
+  5
+D4
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
+100
+AcDbLine
+ 10
+2.0
+ 20
+0.5
+ 30
+0.0
+ 11
+2.0
+ 21
+3.0
  31
 0.0
   0
@@ -6205,19 +6699,19 @@ D5
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
-2.0
+3.5
  20
-42.3
+0.5
  30
 0.0
  11
-2.5
+2.0
  21
-42.3
+0.5
  31
 0.0
   0
@@ -6229,19 +6723,19 @@ D6
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
-2.0
+3.5
  20
-40.3
+3.0
  30
 0.0
  11
-2.0
+3.5
  21
-42.3
+0.5
  31
 0.0
   0
@@ -6253,19 +6747,19 @@ D7
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
-2.5
+-3.5
  20
-40.3
+3.0
  30
 0.0
  11
-2.0
+-2.0
  21
-40.3
+3.0
  31
 0.0
   0
@@ -6277,19 +6771,19 @@ D8
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
-2.5
+-3.5
  20
-42.3
+0.5
  30
 0.0
  11
-2.5
+-3.5
  21
-40.3
+3.0
  31
 0.0
   0
@@ -6301,19 +6795,19 @@ D9
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
--2.5
+-2.0
  20
-42.3
+0.5
  30
 0.0
  11
--2.0
+-3.5
  21
-42.3
+0.5
  31
 0.0
   0
@@ -6325,43 +6819,19 @@ DA
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _rotor_
-100
-AcDbLine
- 10
--2.5
- 20
-40.3
- 30
-0.0
- 11
--2.5
- 21
-42.3
- 31
-0.0
-  0
-LINE
-  5
-DB
-330
-17
-100
-AcDbEntity
-  8
-Brass sleeve 5x4.1x2 glued _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
 -2.0
  20
-40.3
+3.0
  30
 0.0
  11
--2.5
+-2.0
  21
-40.3
+0.5
  31
 0.0
   0
@@ -6373,19 +6843,43 @@ DC
 100
 AcDbEntity
   8
-Brass sleeve 5x4.1x2 glued _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
--2.0
+2.0
  20
-42.3
+7.5
  30
 0.0
  11
--2.0
+3.5
  21
-40.3
+7.5
+ 31
+0.0
+  0
+LINE
+  5
+DD
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
+100
+AcDbLine
+ 10
+2.0
+ 20
+5.0
+ 30
+0.0
+ 11
+2.0
+ 21
+7.5
  31
 0.0
   0
@@ -6397,19 +6891,19 @@ DE
 100
 AcDbEntity
   8
-Magnet D4x2 diametric N35 _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
-2.0
+3.5
  20
-40.3
+5.0
  30
 0.0
  11
 2.0
  21
-38.3
+5.0
  31
 0.0
   0
@@ -6421,19 +6915,19 @@ DF
 100
 AcDbEntity
   8
-Magnet D4x2 diametric N35 _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
--2.0
+3.5
  20
-40.3
+7.5
  30
 0.0
  11
-2.0
+3.5
  21
-40.3
+5.0
  31
 0.0
   0
@@ -6445,19 +6939,19 @@ E0
 100
 AcDbEntity
   8
-Magnet D4x2 diametric N35 _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
--2.0
+-3.5
  20
-38.3
+7.5
  30
 0.0
  11
 -2.0
  21
-40.3
+7.5
  31
 0.0
   0
@@ -6469,19 +6963,43 @@ E1
 100
 AcDbEntity
   8
-Magnet D4x2 diametric N35 _rotor_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
-2.0
+-3.5
  20
-38.3
+5.0
  30
 0.0
  11
--2.0
+-3.5
  21
-38.3
+7.5
+ 31
+0.0
+  0
+LINE
+  5
+E2
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+5.0
+ 30
+0.0
+ 11
+-3.5
+ 21
+5.0
  31
 0.0
   0
@@ -6493,43 +7011,19 @@ E3
 100
 AcDbEntity
   8
-Brass counterweight D8x13.6 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
-22.6
+-2.0
  20
--1.0
+7.5
  30
 0.0
  11
-22.6
+-2.0
  21
--9.0
- 31
-0.0
-  0
-LINE
-  5
-E4
-330
-17
-100
-AcDbEntity
-  8
-Brass counterweight D8x13.6 _vane_
-100
-AcDbLine
- 10
-9.0
- 20
--1.0
- 30
-0.0
- 11
-22.6
- 21
--1.0
+5.0
  31
 0.0
   0
@@ -6541,6 +7035,1974 @@ E5
 100
 AcDbEntity
   8
+Brass spacer 5x4.1x1 _vane_
+100
+AcDbLine
+ 10
+2.0
+ 20
+8.5
+ 30
+0.0
+ 11
+2.5
+ 21
+8.5
+ 31
+0.0
+  0
+LINE
+  5
+E6
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _vane_
+100
+AcDbLine
+ 10
+2.0
+ 20
+7.5
+ 30
+0.0
+ 11
+2.0
+ 21
+8.5
+ 31
+0.0
+  0
+LINE
+  5
+E7
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _vane_
+100
+AcDbLine
+ 10
+2.5
+ 20
+7.5
+ 30
+0.0
+ 11
+2.0
+ 21
+7.5
+ 31
+0.0
+  0
+LINE
+  5
+E8
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _vane_
+100
+AcDbLine
+ 10
+2.5
+ 20
+8.5
+ 30
+0.0
+ 11
+2.5
+ 21
+7.5
+ 31
+0.0
+  0
+LINE
+  5
+E9
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _vane_
+100
+AcDbLine
+ 10
+-2.5
+ 20
+8.5
+ 30
+0.0
+ 11
+-2.0
+ 21
+8.5
+ 31
+0.0
+  0
+LINE
+  5
+EA
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _vane_
+100
+AcDbLine
+ 10
+-2.5
+ 20
+7.5
+ 30
+0.0
+ 11
+-2.5
+ 21
+8.5
+ 31
+0.0
+  0
+LINE
+  5
+EB
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _vane_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+7.5
+ 30
+0.0
+ 11
+-2.5
+ 21
+7.5
+ 31
+0.0
+  0
+LINE
+  5
+EC
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _vane_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+8.5
+ 30
+0.0
+ 11
+-2.0
+ 21
+7.5
+ 31
+0.0
+  0
+LINE
+  5
+EE
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _vane_
+100
+AcDbLine
+ 10
+2.0
+ 20
+0.5
+ 30
+0.0
+ 11
+2.5
+ 21
+0.5
+ 31
+0.0
+  0
+LINE
+  5
+EF
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _vane_
+100
+AcDbLine
+ 10
+2.0
+ 20
+-3.0
+ 30
+0.0
+ 11
+2.0
+ 21
+0.5
+ 31
+0.0
+  0
+LINE
+  5
+F0
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _vane_
+100
+AcDbLine
+ 10
+2.5
+ 20
+-3.0
+ 30
+0.0
+ 11
+2.0
+ 21
+-3.0
+ 31
+0.0
+  0
+LINE
+  5
+F1
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _vane_
+100
+AcDbLine
+ 10
+2.5
+ 20
+0.5
+ 30
+0.0
+ 11
+2.5
+ 21
+-3.0
+ 31
+0.0
+  0
+LINE
+  5
+F2
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _vane_
+100
+AcDbLine
+ 10
+-2.5
+ 20
+0.5
+ 30
+0.0
+ 11
+-2.0
+ 21
+0.5
+ 31
+0.0
+  0
+LINE
+  5
+F3
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _vane_
+100
+AcDbLine
+ 10
+-2.5
+ 20
+-3.0
+ 30
+0.0
+ 11
+-2.5
+ 21
+0.5
+ 31
+0.0
+  0
+LINE
+  5
+F4
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _vane_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+-3.0
+ 30
+0.0
+ 11
+-2.5
+ 21
+-3.0
+ 31
+0.0
+  0
+LINE
+  5
+F5
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _vane_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+0.5
+ 30
+0.0
+ 11
+-2.0
+ 21
+-3.0
+ 31
+0.0
+  0
+LINE
+  5
+F7
+330
+17
+100
+AcDbEntity
+  8
+Magnet D4x2 diametric N35 _vane_
+100
+AcDbLine
+ 10
+2.0
+ 20
+13.3
+ 30
+0.0
+ 11
+2.0
+ 21
+11.3
+ 31
+0.0
+  0
+LINE
+  5
+F8
+330
+17
+100
+AcDbEntity
+  8
+Magnet D4x2 diametric N35 _vane_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+13.3
+ 30
+0.0
+ 11
+2.0
+ 21
+13.3
+ 31
+0.0
+  0
+LINE
+  5
+F9
+330
+17
+100
+AcDbEntity
+  8
+Magnet D4x2 diametric N35 _vane_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+11.3
+ 30
+0.0
+ 11
+-2.0
+ 21
+13.3
+ 31
+0.0
+  0
+LINE
+  5
+FA
+330
+17
+100
+AcDbEntity
+  8
+Magnet D4x2 diametric N35 _vane_
+100
+AcDbLine
+ 10
+2.0
+ 20
+11.3
+ 30
+0.0
+ 11
+-2.0
+ 21
+11.3
+ 31
+0.0
+  0
+LINE
+  5
+FC
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _vane_
+100
+AcDbLine
+ 10
+2.0
+ 20
+-3.0
+ 30
+0.0
+ 11
+3.83
+ 21
+-3.0
+ 31
+0.0
+  0
+LINE
+  5
+FD
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _vane_
+100
+AcDbLine
+ 10
+2.0
+ 20
+-8.0
+ 30
+0.0
+ 11
+2.0
+ 21
+-3.0
+ 31
+0.0
+  0
+LINE
+  5
+FE
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _vane_
+100
+AcDbLine
+ 10
+3.83
+ 20
+-8.0
+ 30
+0.0
+ 11
+2.0
+ 21
+-8.0
+ 31
+0.0
+  0
+LINE
+  5
+FF
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _vane_
+100
+AcDbLine
+ 10
+3.83
+ 20
+-3.0
+ 30
+0.0
+ 11
+3.83
+ 21
+-8.0
+ 31
+0.0
+  0
+LINE
+  5
+100
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _vane_
+100
+AcDbLine
+ 10
+-3.83
+ 20
+-8.0
+ 30
+0.0
+ 11
+-3.83
+ 21
+-3.0
+ 31
+0.0
+  0
+LINE
+  5
+101
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _vane_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+-8.0
+ 30
+0.0
+ 11
+-3.830000000000001
+ 21
+-8.0
+ 31
+0.0
+  0
+LINE
+  5
+102
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _vane_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+-3.0
+ 30
+0.0
+ 11
+-2.0
+ 21
+-8.0
+ 31
+0.0
+  0
+LINE
+  5
+103
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _vane_
+100
+AcDbLine
+ 10
+-3.830000000000001
+ 20
+-3.0
+ 30
+0.0
+ 11
+-2.0
+ 21
+-3.0
+ 31
+0.0
+  0
+LINE
+  5
+105
+330
+17
+100
+AcDbEntity
+  8
+Hex bolt M4x25 ISO 4014 A4 _ shaft _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+44.7
+ 30
+0.0
+ 11
+3.83
+ 21
+44.7
+ 31
+0.0
+  0
+LINE
+  5
+106
+330
+17
+100
+AcDbEntity
+  8
+Hex bolt M4x25 ISO 4014 A4 _ shaft _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+69.7
+ 30
+0.0
+ 11
+2.0
+ 21
+44.7
+ 31
+0.0
+  0
+LINE
+  5
+107
+330
+17
+100
+AcDbEntity
+  8
+Hex bolt M4x25 ISO 4014 A4 _ shaft _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+69.7
+ 30
+0.0
+ 11
+2.0
+ 21
+69.7
+ 31
+0.0
+  0
+LINE
+  5
+108
+330
+17
+100
+AcDbEntity
+  8
+Hex bolt M4x25 ISO 4014 A4 _ shaft _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+44.7
+ 30
+0.0
+ 11
+-2.0
+ 21
+69.7
+ 31
+0.0
+  0
+LINE
+  5
+109
+330
+17
+100
+AcDbEntity
+  8
+Hex bolt M4x25 ISO 4014 A4 _ shaft _rotor_
+100
+AcDbLine
+ 10
+-3.830000000000001
+ 20
+44.7
+ 30
+0.0
+ 11
+-2.0
+ 21
+44.7
+ 31
+0.0
+  0
+LINE
+  5
+10A
+330
+17
+100
+AcDbEntity
+  8
+Hex bolt M4x25 ISO 4014 A4 _ shaft _rotor_
+100
+AcDbLine
+ 10
+-3.83
+ 20
+41.900000000000006
+ 30
+0.0
+ 11
+-3.83
+ 21
+44.7
+ 31
+0.0
+  0
+LINE
+  5
+10B
+330
+17
+100
+AcDbEntity
+  8
+Hex bolt M4x25 ISO 4014 A4 _ shaft _rotor_
+100
+AcDbLine
+ 10
+3.83
+ 20
+41.900000000000006
+ 30
+0.0
+ 11
+-3.830000000000001
+ 21
+41.900000000000006
+ 31
+0.0
+  0
+LINE
+  5
+10C
+330
+17
+100
+AcDbEntity
+  8
+Hex bolt M4x25 ISO 4014 A4 _ shaft _rotor_
+100
+AcDbLine
+ 10
+3.83
+ 20
+44.7
+ 30
+0.0
+ 11
+3.83
+ 21
+41.900000000000006
+ 31
+0.0
+  0
+LINE
+  5
+10E
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+52.7
+ 30
+0.0
+ 11
+3.5
+ 21
+52.7
+ 31
+0.0
+  0
+LINE
+  5
+10F
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+50.2
+ 30
+0.0
+ 11
+2.0
+ 21
+52.7
+ 31
+0.0
+  0
+LINE
+  5
+110
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+100
+AcDbLine
+ 10
+3.5
+ 20
+50.2
+ 30
+0.0
+ 11
+2.0
+ 21
+50.2
+ 31
+0.0
+  0
+LINE
+  5
+111
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+100
+AcDbLine
+ 10
+3.5
+ 20
+52.7
+ 30
+0.0
+ 11
+3.5
+ 21
+50.2
+ 31
+0.0
+  0
+LINE
+  5
+112
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+52.7
+ 30
+0.0
+ 11
+-2.0
+ 21
+52.7
+ 31
+0.0
+  0
+LINE
+  5
+113
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+50.2
+ 30
+0.0
+ 11
+-3.5
+ 21
+52.7
+ 31
+0.0
+  0
+LINE
+  5
+114
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+50.2
+ 30
+0.0
+ 11
+-3.5
+ 21
+50.2
+ 31
+0.0
+  0
+LINE
+  5
+115
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+52.7
+ 30
+0.0
+ 11
+-2.0
+ 21
+50.2
+ 31
+0.0
+  0
+LINE
+  5
+117
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+48.2
+ 30
+0.0
+ 11
+3.5
+ 21
+48.2
+ 31
+0.0
+  0
+LINE
+  5
+118
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+45.7
+ 30
+0.0
+ 11
+2.0
+ 21
+48.2
+ 31
+0.0
+  0
+LINE
+  5
+119
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+100
+AcDbLine
+ 10
+3.5
+ 20
+45.7
+ 30
+0.0
+ 11
+2.0
+ 21
+45.7
+ 31
+0.0
+  0
+LINE
+  5
+11A
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+100
+AcDbLine
+ 10
+3.5
+ 20
+48.2
+ 30
+0.0
+ 11
+3.5
+ 21
+45.7
+ 31
+0.0
+  0
+LINE
+  5
+11B
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+48.2
+ 30
+0.0
+ 11
+-2.0
+ 21
+48.2
+ 31
+0.0
+  0
+LINE
+  5
+11C
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+45.7
+ 30
+0.0
+ 11
+-3.5
+ 21
+48.2
+ 31
+0.0
+  0
+LINE
+  5
+11D
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+45.7
+ 30
+0.0
+ 11
+-3.5
+ 21
+45.7
+ 31
+0.0
+  0
+LINE
+  5
+11E
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+48.2
+ 30
+0.0
+ 11
+-2.0
+ 21
+45.7
+ 31
+0.0
+  0
+LINE
+  5
+120
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+45.7
+ 30
+0.0
+ 11
+2.5
+ 21
+45.7
+ 31
+0.0
+  0
+LINE
+  5
+121
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+44.7
+ 30
+0.0
+ 11
+2.0
+ 21
+45.7
+ 31
+0.0
+  0
+LINE
+  5
+122
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _rotor_
+100
+AcDbLine
+ 10
+2.5
+ 20
+44.7
+ 30
+0.0
+ 11
+2.0
+ 21
+44.7
+ 31
+0.0
+  0
+LINE
+  5
+123
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _rotor_
+100
+AcDbLine
+ 10
+2.5
+ 20
+45.7
+ 30
+0.0
+ 11
+2.5
+ 21
+44.7
+ 31
+0.0
+  0
+LINE
+  5
+124
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _rotor_
+100
+AcDbLine
+ 10
+-2.5
+ 20
+45.7
+ 30
+0.0
+ 11
+-2.0
+ 21
+45.7
+ 31
+0.0
+  0
+LINE
+  5
+125
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _rotor_
+100
+AcDbLine
+ 10
+-2.5
+ 20
+44.7
+ 30
+0.0
+ 11
+-2.5
+ 21
+45.7
+ 31
+0.0
+  0
+LINE
+  5
+126
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+44.7
+ 30
+0.0
+ 11
+-2.5
+ 21
+44.7
+ 31
+0.0
+  0
+LINE
+  5
+127
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x1 _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+45.7
+ 30
+0.0
+ 11
+-2.0
+ 21
+44.7
+ 31
+0.0
+  0
+LINE
+  5
+129
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+56.2
+ 30
+0.0
+ 11
+2.5
+ 21
+56.2
+ 31
+0.0
+  0
+LINE
+  5
+12A
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+52.7
+ 30
+0.0
+ 11
+2.0
+ 21
+56.2
+ 31
+0.0
+  0
+LINE
+  5
+12B
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _rotor_
+100
+AcDbLine
+ 10
+2.5
+ 20
+52.7
+ 30
+0.0
+ 11
+2.0
+ 21
+52.7
+ 31
+0.0
+  0
+LINE
+  5
+12C
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _rotor_
+100
+AcDbLine
+ 10
+2.5
+ 20
+56.2
+ 30
+0.0
+ 11
+2.5
+ 21
+52.7
+ 31
+0.0
+  0
+LINE
+  5
+12D
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _rotor_
+100
+AcDbLine
+ 10
+-2.5
+ 20
+56.2
+ 30
+0.0
+ 11
+-2.0
+ 21
+56.2
+ 31
+0.0
+  0
+LINE
+  5
+12E
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _rotor_
+100
+AcDbLine
+ 10
+-2.5
+ 20
+52.7
+ 30
+0.0
+ 11
+-2.5
+ 21
+56.2
+ 31
+0.0
+  0
+LINE
+  5
+12F
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+52.7
+ 30
+0.0
+ 11
+-2.5
+ 21
+52.7
+ 31
+0.0
+  0
+LINE
+  5
+130
+330
+17
+100
+AcDbEntity
+  8
+Brass spacer 5x4.1x3.5 _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+56.2
+ 30
+0.0
+ 11
+-2.0
+ 21
+52.7
+ 31
+0.0
+  0
+LINE
+  5
+132
+330
+17
+100
+AcDbEntity
+  8
+Magnet D4x2 diametric N35 _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+41.900000000000006
+ 30
+0.0
+ 11
+2.0
+ 21
+39.900000000000006
+ 31
+0.0
+  0
+LINE
+  5
+133
+330
+17
+100
+AcDbEntity
+  8
+Magnet D4x2 diametric N35 _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+41.900000000000006
+ 30
+0.0
+ 11
+2.0
+ 21
+41.900000000000006
+ 31
+0.0
+  0
+LINE
+  5
+134
+330
+17
+100
+AcDbEntity
+  8
+Magnet D4x2 diametric N35 _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+39.900000000000006
+ 30
+0.0
+ 11
+-2.0
+ 21
+41.900000000000006
+ 31
+0.0
+  0
+LINE
+  5
+135
+330
+17
+100
+AcDbEntity
+  8
+Magnet D4x2 diametric N35 _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+39.900000000000006
+ 30
+0.0
+ 11
+-2.0
+ 21
+39.900000000000006
+ 31
+0.0
+  0
+LINE
+  5
+137
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _rotor_
+100
+AcDbLine
+ 10
+3.83
+ 20
+61.2
+ 30
+0.0
+ 11
+3.83
+ 21
+56.2
+ 31
+0.0
+  0
+LINE
+  5
+138
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+61.2
+ 30
+0.0
+ 11
+3.83
+ 21
+61.2
+ 31
+0.0
+  0
+LINE
+  5
+139
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _rotor_
+100
+AcDbLine
+ 10
+2.0
+ 20
+56.2
+ 30
+0.0
+ 11
+2.0
+ 21
+61.2
+ 31
+0.0
+  0
+LINE
+  5
+13A
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _rotor_
+100
+AcDbLine
+ 10
+3.83
+ 20
+56.2
+ 30
+0.0
+ 11
+2.0
+ 21
+56.2
+ 31
+0.0
+  0
+LINE
+  5
+13B
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+56.2
+ 30
+0.0
+ 11
+-3.830000000000001
+ 21
+56.2
+ 31
+0.0
+  0
+LINE
+  5
+13C
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _rotor_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+61.2
+ 30
+0.0
+ 11
+-2.0
+ 21
+56.2
+ 31
+0.0
+  0
+LINE
+  5
+13D
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _rotor_
+100
+AcDbLine
+ 10
+-3.830000000000001
+ 20
+61.2
+ 30
+0.0
+ 11
+-2.0
+ 21
+61.2
+ 31
+0.0
+  0
+LINE
+  5
+13E
+330
+17
+100
+AcDbEntity
+  8
+Nyloc nut M4 ISO 10511 A4 _rotor_
+100
+AcDbLine
+ 10
+-3.83
+ 20
+56.2
+ 30
+0.0
+ 11
+-3.83
+ 21
+61.2
+ 31
+0.0
+  0
+LINE
+  5
+140
+330
+17
+100
+AcDbEntity
+  8
+Brass counterweight D8x13.6 _vane_
+100
+AcDbLine
+ 10
+22.6
+ 20
+-1.0
+ 30
+0.0
+ 11
+22.6
+ 21
+-9.0
+ 31
+0.0
+  0
+LINE
+  5
+141
+330
+17
+100
+AcDbEntity
+  8
+Brass counterweight D8x13.6 _vane_
+100
+AcDbLine
+ 10
+9.0
+ 20
+-1.0
+ 30
+0.0
+ 11
+22.6
+ 21
+-1.0
+ 31
+0.0
+  0
+LINE
+  5
+142
+330
+17
+100
+AcDbEntity
+  8
 Brass counterweight D8x13.6 _vane_
 100
 AcDbLine
@@ -6559,7 +9021,7 @@ AcDbLine
   0
 LINE
   5
-E6
+143
 330
 17
 100
@@ -6583,7 +9045,7 @@ AcDbLine
   0
 LINE
   5
-E9
+146
 330
 17
 100
@@ -6595,19 +9057,19 @@ AcDbLine
  10
 0.8000000000000002
  20
-13.399999999999999
+15.000000000000004
  30
 0.0
  11
 -0.8
  21
-13.399999999999999
+15.000000000000004
  31
 0.0
   0
 LINE
   5
-EA
+147
 330
 17
 100
@@ -6619,19 +9081,19 @@ AcDbLine
  10
 0.8
  20
-16.3
+17.900000000000006
  30
 0.0
  11
 0.8
  21
-13.399999999999999
+15.000000000000004
  31
 0.0
   0
 LINE
   5
-EB
+148
 330
 17
 100
@@ -6643,19 +9105,19 @@ AcDbLine
  10
 -0.8
  20
-16.3
+17.900000000000006
  30
 0.0
  11
 0.8000000000000002
  21
-16.3
+17.900000000000006
  31
 0.0
   0
 LINE
   5
-EC
+149
 330
 17
 100
@@ -6667,19 +9129,19 @@ AcDbLine
  10
 -0.8
  20
-13.399999999999999
+15.000000000000004
  30
 0.0
  11
 -0.8
  21
-16.3
+17.900000000000006
  31
 0.0
   0
 LINE
   5
-EF
+14C
 330
 17
 100
@@ -6691,19 +9153,19 @@ AcDbLine
  10
 6.5
  20
-16.6
+18.2
  30
 0.0
  11
 -6.5
  21
-16.6
+18.2
  31
 0.0
   0
 LINE
   5
-F0
+14D
 330
 17
 100
@@ -6715,19 +9177,19 @@ AcDbLine
  10
 6.5
  20
-34.6
+36.2
  30
 0.0
  11
 6.5
  21
-16.6
+18.2
  31
 0.0
   0
 LINE
   5
-F1
+14E
 330
 17
 100
@@ -6739,19 +9201,19 @@ AcDbLine
  10
 -6.5
  20
-34.6
+36.2
  30
 0.0
  11
 6.5
  21
-34.6
+36.2
  31
 0.0
   0
 LINE
   5
-F2
+14F
 330
 17
 100
@@ -6763,19 +9225,119 @@ AcDbLine
  10
 -6.5
  20
-16.6
+18.2
  30
 0.0
  11
 -6.5
  21
-34.6
+36.2
  31
 0.0
   0
+CIRCLE
+  5
+151
+330
+17
+100
+AcDbEntity
+  8
+Bolt M2x6 ISO 4762 A4 _1
+100
+AcDbCircle
+ 10
+10.6
+ 20
+14.5
+ 30
+0.0
+ 40
+1.0
+  0
+CIRCLE
+  5
+153
+330
+17
+100
+AcDbEntity
+  8
+Bolt M2x6 ISO 4762 A4 _2
+100
+AcDbCircle
+ 10
+-10.6
+ 20
+14.5
+ 30
+0.0
+ 40
+1.0
+  0
+CIRCLE
+  5
+155
+330
+17
+100
+AcDbEntity
+  8
+Bolt M2x6 ISO 4762 A4 _3
+100
+AcDbCircle
+ 10
+10.6
+ 20
+38.7
+ 30
+0.0
+ 40
+1.0
+  0
+CIRCLE
+  5
+157
+330
+17
+100
+AcDbEntity
+  8
+Bolt M2x6 ISO 4762 A4 _4
+100
+AcDbCircle
+ 10
+-10.55640646055102
+ 20
+43.315767664977294
+ 30
+0.0
+ 40
+1.0
+  0
+CIRCLE
+  5
+159
+330
+17
+100
+AcDbEntity
+  8
+Bolt M2x6 ISO 4762 A4 _5
+100
+AcDbCircle
+ 10
+-22.352558883257654
+ 20
+34.88423233502271
+ 30
+0.0
+ 40
+1.0
+  0
 LINE
   5
-F4
+160
 330
 17
 100
@@ -6785,21 +9347,21 @@ Mast rod 8x6 _shown 150_
 100
 AcDbLine
  10
--137.93009000929462
+-137.93009000929464
  20
-111.09807621135329
+112.69807621135334
  30
 0.0
  11
--137.43009000929462
+-137.43009000929464
  21
-111.96410161513774
+113.56410161513776
  31
 0.0
   0
 LINE
   5
-F5
+161
 330
 17
 100
@@ -6811,19 +9373,19 @@ AcDbLine
  10
 -8.026279441628827
  20
-36.098076211353316
+37.69807621135332
  30
 0.0
  11
--137.93009000929464
+-137.93009000929467
  21
-111.0980762113533
+112.69807621135334
  31
 0.0
   0
 LINE
   5
-F6
+162
 330
 17
 100
@@ -6835,19 +9397,19 @@ AcDbLine
  10
 -7.526279441628827
  20
-36.96410161513775
+38.56410161513776
  30
 0.0
  11
 -8.026279441628827
  21
-36.098076211353316
+37.69807621135332
  31
 0.0
   0
 LINE
   5
-F7
+163
 330
 17
 100
@@ -6859,19 +9421,19 @@ AcDbLine
  10
 -137.43009000929464
  20
-111.96410161513774
+113.56410161513776
  30
 0.0
  11
--7.5262794416288274
+-7.526279441628827
  21
-36.96410161513776
+38.56410161513776
  31
 0.0
   0
 LINE
   5
-F8
+164
 330
 17
 100
@@ -6881,21 +9443,21 @@ Mast rod 8x6 _shown 150_
 100
 AcDbLine
  10
--11.026279441628825
+-11.026279441628827
  20
-30.901923788646684
+32.501923788646685
  30
 0.0
  11
--11.526279441628825
+-11.526279441628827
  21
-30.035898384862243
+31.635898384862248
  31
 0.0
   0
 LINE
   5
-F9
+165
 330
 17
 100
@@ -6905,21 +9467,21 @@ Mast rod 8x6 _shown 150_
 100
 AcDbLine
  10
--140.93009000929464
+-140.93009000929467
  20
-105.90192378864667
+107.5019237886467
  30
 0.0
  11
 -11.026279441628827
  21
-30.901923788646684
+32.501923788646685
  31
 0.0
   0
 LINE
   5
-FA
+166
 330
 17
 100
@@ -6929,21 +9491,21 @@ Mast rod 8x6 _shown 150_
 100
 AcDbLine
  10
--141.43009000929462
+-141.43009000929464
  20
-105.03589838486222
+106.63589838486224
  30
 0.0
  11
--140.93009000929462
+-140.93009000929464
  21
-105.90192378864666
+107.5019237886467
  31
 0.0
   0
 LINE
   5
-FB
+167
 330
 17
 100
@@ -6955,13 +9517,13 @@ AcDbLine
  10
 -11.526279441628827
  20
-30.035898384862247
+31.635898384862248
  30
 0.0
  11
 -141.43009000929464
  21
-105.03589838486224
+106.63589838486224
  31
 0.0
   0
@@ -7977,7 +10539,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-FF
+16B
   0
 DICTIONARYVAR
   5
@@ -7989,11 +10551,11 @@ DictionaryVariables
 280
 0
   1
-1.4.1 @ 2026-12-13T09:29:56.531962+00:00
+1.4.1 @ 2026-12-13T11:23:05.031828+00:00
   0
 DICTIONARYVAR
   5
-FF
+16B
 330
 2D
 100
@@ -8001,7 +10563,7 @@ DictionaryVariables
 280
 0
   1
-1.4.1 @ 2026-12-13T09:29:56.915468+00:00
+1.4.1 @ 2026-12-13T11:23:05.418350+00:00
   0
 ENDSEC
   0

@@ -1,29 +1,36 @@
 # Backlog – windsensor "Tern"
 
-Status: rev C4 modelled in build123d (`3D_design/tern_head.py`): rotor below the body, vane on top,
-rod at 30°, one ball-bearing unit for vane and rotor. Tick items off as they are done.
+Status: rev C5 modelled in build123d (`3D_design/tern_head.py`): rotor below the body, vane on top,
+rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves. Tick items off as they are done.
 
 ## Mechanics
 - [x] **Finish rev C3** – rotor hanging below the body, clear of the 30° rod; triangular vane, short tail, balanced
-- [x] Section drawing of the head (`3D_design/drawings/head_revC4_section.pdf/.dxf`)
+- [x] Section drawing of the head (`3D_design/drawings/head_revC5_section.pdf/.dxf`)
 - [x] **Rev C4: same bearing unit for vane and rotor** – shaft Ø4 × 30 glued in the hub, 2 × SMR74ZZ in the body,
       brass sleeve on the inner end, D4×2 diametric magnet on the shaft end; sensors on the E73 carrier
       (fixes C3: rotor not carried by its downward cone tip, 3.3 mm shaft seat, rotor–rod clearance now 3.8 mm)
 - [ ] Bearing friction: start-up torque of SMR74ZZ (shielded) vs. open SMR74 or igus xiros polymer bearings,
       against the cup torque at 1 m/s; decide grease/oil
 - [ ] Magnetic check: field of the D4×2 magnets at TMAG5273A2 (1.7 mm gap) and DRV5032 (1.9 mm gap);
-      effect of the steel bearings 2 mm from each magnet on the vane-angle accuracy
-- [ ] Body split: the carrier must go into the closed cavity – split the body (e.g. bottom cap with the rotor
-      bearing seat, or a side split) and decide the joint (glue, snap, screws)
+      effect of the steel bearings 2 mm and the A4 bolt head (slightly magnetic
+      when cold-formed) under each magnet on the vane-angle accuracy
+- [x] **Rev C5: body split** on the rod plane into two halves, 5 × M2×6 A4 bolts with nuts in hex pockets;
+      bearings, shafts, carrier (in a groove) and rod are laid into the open half, the rod is clamped
+- [x] **Rev C5: shafts = uncut hex bolts M4×25 ISO 4014 A4** – head inside the body (brass spacer, magnet on the
+      head), spacer + nyloc nut M4 on the thread outside, hub glued over nut and thread end; body 53.2 mm (+3.2 mm)
+- [ ] Bolt shank: check the real shank diameter of the bought M4×25 bolts against the 4 mm bearing bore
+      (rolled threads can have a reduced shank ~3.3 mm – then the bolt does not work as a shaft)
+- [ ] Nut preload: no axial play but free spin – test on the first build; epoxy type for the hub pocket
 - [ ] **Optimise for 3D printing** – print orientation per part, support-free overhangs (vane booms, cup shells,
       rotor flange), FDM allowances on holes/fits, material (ASA/PETG), test coupons
-- [ ] **Optimise assembly** – assembly order, press fits (bearings), glue points (shaft, brass sleeve, magnet),
+- [ ] **Optimise assembly** – assembly order, press fits (bearings), glue points (nut pocket, magnet),
       drip edges, cable routing through the rod, serviceability
 - [ ] Base housing and lid in build123d (solar cells, BQ25570, LiFePO4 14250), top-level "Tern" assembly
       (head + rod + base)
-- [ ] Retire `model.py` (rev A) and the ZWCAD drawing set (rev B), or regenerate the drawings from rev C4
-- [ ] Purchased-part sourcing: SMR74ZZ, shaft Ø4 h6 × 30, brass tube 5 × 0.45, magnets D4×2 diametric
-- [ ] **Test print + build** – print all parts, fit bearings, shafts, sleeves, magnets; spin-down and start-up
+- [ ] Retire `model.py` (rev A) and the ZWCAD drawing set (rev B), or regenerate the drawings from rev C5
+- [ ] Purchased-part sourcing: SMR74ZZ, M4×25 ISO 4014 A4, nyloc M4 A4, M2×6 + M2 nuts A4, brass tube 5 × 0.45,
+      magnets D4×2 diametric
+- [ ] **Test print + build** – print all parts, fit bearings, bolts, spacers, magnets; spin-down and start-up
       test of rotor and vane; balance the vane by trimming the brass
 
 ## Electronics
@@ -46,4 +53,5 @@ rod at 30°, one ball-bearing unit for vane and rotor. Tick items off as they ar
 ## Documentation
 - [ ] **Create bill of materials (BOM)** – printed parts, purchased parts with sources and prices, PCBs, rod,
       fasteners, consumables
-- [ ] Assembly and installation guide (photos), calibration procedure
+- [x] Assembly guide with rendered pictures (`assembly/README.md`)
+- [ ] Installation guide (photos of a real build), calibration procedure
