@@ -11,6 +11,8 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
       (fixes C3: rotor not carried by its downward cone tip, 3.3 mm shaft seat, rotor–rod clearance now 3.8 mm)
 - [x] **Bearings: igus xiros BB-684-B180-30-GL** (4 × 9 × 4, xirodur B180, glass balls) instead of SMR74ZZ – no rust;
       shafts M4×30 (16 mm shank), outer spacer 5.5 mm, body 59.2 mm (+6 mm)
+      Datasheet (igus, _local/datasheets): 4600 rpm max (rotor ~3700 rpm at 40 m/s), static 10 N, dynamic 11 N,
+      0.2 g, -40..+80 °C, shaft h6 / housing H7; check the M4 shank (often 3.9x) and the printed seat fit
 - [ ] Bearing friction: start-up torque of the xiros bearings against the cup torque at 1 m/s; igus price and stock
 - [ ] Magnetic check: field of the D4×2 magnets at TMAG5273A2 (1.7 mm gap) and DRV5032 (1.9 mm gap);
       effect of the steel bearings 2 mm and the A4 bolt head (slightly magnetic
