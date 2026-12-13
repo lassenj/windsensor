@@ -1,7 +1,6 @@
 # windsensor – Tern
 
-**Tern** is a slim, solar-powered BLE masthead wind sensor for DIY sailors:
-easy to 3D-print, easy to build, made from off-the-shelf parts.
+**Tern** is a slim, solar-powered BLE masthead wind sensor for DIY.
 (The name is a slender seabird – and sounds like the German *Törn*, a sailing trip.)
 
 <p>
