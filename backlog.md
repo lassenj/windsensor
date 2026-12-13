@@ -18,6 +18,8 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
       bearings, shafts, carrier (in a groove) and rod are laid into the open half, the rod is clamped
 - [x] **Rev C5: shafts = uncut hex bolts M4×25 ISO 4014 A4** – head inside the body (brass spacer, magnet on the
       head), spacer + nyloc nut M4 on the thread outside, hub glued over nut and thread end; body 53.2 mm (+3.2 mm)
+- [x] Sealing: 45° bevel 0.8 mm on the outer split edge of both halves -> V-groove round the seam for silicone
+- [ ] Water test of the sealed body (hose / immersion); vent membrane for the BME280 vent
 - [ ] Bolt shank: check the real shank diameter of the bought M4×25 bolts against the 4 mm bearing bore
       (rolled threads can have a reduced shank ~3.3 mm – then the bolt does not work as a shaft)
 - [ ] Nut preload: no axial play but free spin – test on the first build; epoxy type for the hub pocket
@@ -32,6 +34,7 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
       magnets D4×2 diametric
 - [ ] **Test print + build** – print all parts, fit bearings, bolts, spacers, magnets; spin-down and start-up
       test of rotor and vane; balance the vane by trimming the brass
+- [ ] add sealing edge  to the housing so we can fill with conventional silicone sealant. 
 
 ## Electronics
 - [ ] **Create PCB** – schematic and layout (KiCad): PCB-04 E73 carrier with TMAG5273 (top end, on axis)

@@ -21,7 +21,7 @@ photos of a real build will follow. Time: about 1 hour plus epoxy curing.
 | 1 | brass rod Ø8 × 13.6 | vane counterweight |
 | 1 | PCB-04 E73 carrier with TMAG5273 and DRV5032, 14.2 × 23.6 × 0.8 | |
 | 1 | carbon tube 8 × 6 | mast rod |
-| – | 2-part epoxy (slow), a little silicone, 2-core cable | |
+| – | 2-part epoxy (slow), neutral-cure silicone sealant, 2-core cable, PTFE vent sticker | |
 
 Tools: 7 mm wrench, small flat-nose pliers, 1.5 mm hex key, side cutter.
 
@@ -80,6 +80,12 @@ Keep the two units apart while the epoxy cures – the magnets pull them togethe
 3. Tighten crosswise, gently: the halves clamp the bearings and the rod. Don't crush the
    plastic.
 4. Spin both bolts by hand: they must turn freely and evenly.
+5. **Seal the seam.** Both halves have a 45° bevel on the outer edge, so the closed seam is
+   a V-groove (1.6 mm wide, 0.8 mm deep) all round: body, lugs, rod socket, top and bottom
+   faces. Fill it with neutral-cure silicone sealant (not acetic: it corrodes the
+   electronics), smooth it with a wet finger, and also run a bead round the rod where it
+   enters the socket. Leave the vent hole open (BME280); cover it from inside with a
+   breathable membrane (e.g. a PTFE vent sticker).
 
 ## 5 · Glue on vane and rotor
 

@@ -18,7 +18,8 @@
   the electronics, wind vane. The rotor hangs below the body, clear of the 30° rod.
 - **Body:** two printed halves, split along the rod plane and held by five M2 bolts. The
   bearings, shafts, carrier board and rod are laid into the open half, and the halves clamp
-  the rod.
+  the rod. A bevel on both halves makes the seam a V-groove that is filled with silicone
+  sealant.
 - **Bearings – one unit, used twice:** vane and rotor each sit on the same parts, mirrored
   (vane at the body top, rotor at the body bottom). The shaft is a plain M4 × 25 A4 hex bolt
   (ISO 4014), used as bought: its head is inside the body, its shank runs in two SMR74ZZ ball

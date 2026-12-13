@@ -10,7 +10,9 @@ horizontal. z = 0 is the top face of the body.
 
 Body: two halves split on the XZ plane (Y = 0), each printed split face down, held by 5 bolts M2x6
 (ISO 4762 A4) with nuts M2 (ISO 4032 A4) in hex pockets of the -Y half. Bearings, shafts, carrier PCB
-and rod are laid into the open -Y half; the rod is clamped between the halves.
+and rod are laid into the open -Y half; the rod is clamped between the halves. Both halves have a 45 deg
+bevel 0.8 mm on the outer edge of the split face: closed, the seam is a V-groove 1.6 x 0.8 all round,
+filled with silicone sealant (stepped in 0.2 mm = print layers, Y is the print direction).
 
 One bearing unit, used twice (vane: body top, pointing up; rotor: body bottom, pointing down):
   shaft = hex bolt M4x25 ISO 4014 / DIN 931 A4, used as bought (shank 11, thread 14)
@@ -87,6 +89,9 @@ CAR_TOP = -U_MAG_END - SENSOR_GAP       # -14.8
 CAR_BOT = CAR_TOP - CAR_LEN             # -38.4
 E73_W, E73_L, E73_T = 13.0, 18.0, 2.0
 E73_TOP = CAR_TOP - 3.4
+
+SEAL = 0.8                              # sealing bevel on the split edge, per half (V-groove 1.6 x 0.8)
+SEAL_STEP = 0.2                         # = layer height (the halves print with Y up)
 
 # split bolts M2x6 ISO 4762 + nut ISO 4032, along Y; lugs +-3 thick on the split plane
 LUG_T, LUG_R, LUG_X = 3.0, 3.2, 10.6
@@ -222,12 +227,33 @@ def bolt_positions():
     ]
 
 
+def seal_groove(outer):
+    """cutting tool: 45 deg bevel along the outer edge of the split plane, as 0.2 mm steps (print layers).
+    At height |y| = h the band within (SEAL - h) of the outline is removed; offsets done in shapely."""
+    from shapely.geometry import Polygon
+    S = section(outer, section_by=Plane.XZ).faces()[0]
+    pts = []
+    for e in S.outer_wire().order_edges():
+        k = 2 if e.geom_type.name == "LINE" else 48
+        pts += [(q.X, q.Z) for q in (e.position_at(i / k) for i in range(k))]
+    P = Polygon(pts).buffer(0)
+    tool, h = None, 0.0
+    while h < SEAL - 1e-6:
+        w = SEAL - h - SEAL_STEP / 2
+        inner = profile(list(P.buffer(-w, join_style=2).simplify(0.02).exterior.coords)[:-1])
+        sl = extrude(S, amount=h + SEAL_STEP, both=True) - extrude(inner, amount=h + SEAL_STEP + 0.1, both=True)
+        tool = sl if tool is None else tool + sl
+        h += SEAL_STEP
+    return tool
+
+
 def body():
     F = Z_ROTOR_FACE
     outer = rev_z([(0, 0), (6, 0), (6, -9), (8.5, -11.5), (8.5, F + 11.5), (6, F + 9), (6, F), (0, F)])
     outer += cyl(rod_pt(0), rod_pt(SOCK_END), SOCK_R)
     for c, a in bolt_positions():
         outer += lug(c, a)
+    seal = seal_groove(outer)
     cavity = rev_z([(0, -U_LIP2), (CHAMBER_R, -U_LIP2), (CHAMBER_R, -10.0), (7.3, -12.7), (7.3, F + 12.7),
                     (CHAMBER_R, F + 10.0), (CHAMBER_R, F + U_LIP2), (0, F + U_LIP2)])
     b = outer - cavity - bearing_seat(Z_VANE_FACE, -1) - bearing_seat(F, +1)
@@ -239,7 +265,7 @@ def body():
     for (x, z), _ in bolt_positions():
         b -= cyl((x, -LUG_T - 0.1, z), (x, LUG_T + 0.1, z), M2_HOLE)
         b -= hex_prism(M2_POCKET_RC, (x, -LUG_T - 0.1, z), (0, 1, 0), M2_POCKET_D + 0.1)
-    return b
+    return b - seal
 
 
 def body_halves(b):
