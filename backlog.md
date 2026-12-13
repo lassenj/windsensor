@@ -37,12 +37,13 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
 - [ ] add sealing edge  to the housing so we can fill with conventional silicone sealant. 
 
 ## Electronics
-- [ ] **Create PCB** – schematic and layout (KiCad): PCB-04 E73 carrier with TMAG5273 (top end, on axis)
-      and DRV5032 (bottom end, on axis), PCB-03 base (BQ25570, cell); BQ25570 resistor values; 2-core cable through the rod
+- [x] PCB plan rev C (`electronics/README.md`): all electronics in the head (PCB-04), base power only,
+      3-core cable, TMR switch for the rotor (DRV5032 too slow above ~13 m/s), SKiDL + KiCad 9, JLCPCB assembly
+- [ ] **Create PCB** – steps 2–6 of the plan: part checks (TMR switch, TMAG5273 A1/A2, E73 internals,
+      accelerometer, power budget), schematics, layout from the 3D model, fit check, order
 - [ ] **Test PCB** – bring-up, current consumption in sleep and while advertising, harvester start-up from an
       empty cell, sensor readings against a reference
 - [ ] RF test: BLE range from the masthead (halyard test, nRF dongle / nRF Connect), Coded PHY
-- [ ] Decide location of IMU (heel/pitch) and BME280
 
 ## Software
 - [ ] **Create software** – nRF52840 firmware (Zephyr / nRF Connect SDK): TMAG5273 angle, DRV5032 pulse count,
