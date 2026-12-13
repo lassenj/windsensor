@@ -36,7 +36,7 @@
   1758 mm², centroid 33 mm aft of the axis (the same area × lever arm as the earlier 1240 mm²
   triangle at 47 mm). Balanced by an M8 stainless counterweight – a bolt with its head cut off,
   cut to the length the model solves – in a holder on the opposite side.
-- **Rotor:** three cups on flat bars (2 mm thick, 6.4 mm high). Each cup is a "teardrop" half
+- **Rotor:** three cups on flat strips (10 mm wide, 2 mm high, low drag). Each cup is a "teardrop" half
   shell – a sphere band with a 45° roof and a flat floor – with the same volume as the earlier
   hemisphere (1155 mm³).
 - **Electronics – all in the head:** the head board PCB-04 (14.2 × 23.6 mm) carries the
@@ -53,7 +53,7 @@ section drawing (PDF/DXF), the pictures above and the assembly pictures. Current
 
 | | |
 |---|---|
-| printed parts (PETG) | body 3.2 g + 3.1 g (two halves), vane 5.9 g, rotor 5.6 g |
+| printed parts (PETG) | body 3.2 g + 3.1 g (two halves), vane 5.9 g, rotor 6.3 g |
 | body | 53.2 mm long (axis), Ø17, lugs ±3 mm on the split plane |
 | vane | counterweight M8 × 13.8 stainless (4.5 g), centre of mass 0.04 mm from the axis |
 | interference | none between any two parts |

@@ -81,7 +81,7 @@ ROD_R, ROD_ID_R, ROD_SHOWN = 4.0, 3.0, 150.0
 CUP_RAD, CUP_WALL = 34.0, 0.8
 CUP_VOL = 2 / 3 * math.pi * 8.2 ** 3    # 1155 mm3 per cup
 CUP_TOP = Z_ROTOR_FACE - 8.0            # -61.2: cup top as rev C4 (keeps the clearance to the rod)
-ARM_X0, ARM_T = 5.0, 2.0                # arm: flat bar 2 mm thick, 1/3 of the cup height, on the print bed
+ARM_X0, ARM_W, ARM_H = 5.0, 10.0, 2.0   # arm: flat strip 10 wide, 2 high, lying on the print bed (low drag)
 
 # vane: one plate (fin) from the tail to the hub, over the full hub height; prints upright on its flat bottom
 SKIRT_R = 7.5                           # vane rain skirt over the body top (body r 6)
@@ -410,8 +410,9 @@ def rotor():
     inner = teardrop(ri, CUP_RAD, zc, z_bed + CUP_WALL)
     cup = teardrop(ro, CUP_RAD, zc, z_bed) - inner
     cup -= box(CUP_RAD - ro - 1, -ro - 1, z_bed - 1, CUP_RAD + ro + 1, 0.0, CUP_TOP + 1)    # open towards -Y
-    arm_h = (CUP_TOP - z_bed) / 3
-    cup += box(ARM_X0, -ARM_T / 2, z_bed, CUP_RAD, ARM_T / 2, z_bed + arm_h) - inner
+    arm_h = ARM_H                                                   # ends half-way into the cup wall
+    cup += box(ARM_X0, -ARM_W / 2, z_bed, CUP_RAD, ARM_W / 2, z_bed + arm_h) - teardrop(ro - CUP_WALL / 2, CUP_RAD, zc,
+                                                                                         z_bed - 1)
     r = hub
     for a in (0, 120, 240):
         r += Rot(0, 0, a) * cup
@@ -667,7 +668,7 @@ def main():
     print(f"vane fin: tail x {x_tail}, area {fa:.0f} mm2 (rev C4 {ra:.0f}), centroid {fm / fa:+.1f} mm "
           f"(rev C4 {rm / ra:+.1f}), height {FIN_TOP - Z_VBED:.1f}")
     print(f"rotor cups: inner r {cri:.2f}, outer r {cro:.2f}, centre z {czc:.1f}, top {CUP_TOP:.1f}, print bed z "
-          f"{cbed:.1f}, arm {ARM_T} x {carm:.1f} mm; rotor height {Z_ROTOR_FACE - HUB_GAP - cbed:.1f} mm")
+          f"{cbed:.1f}, arm {ARM_W} wide x {carm:.1f} mm high; rotor height {Z_ROTOR_FACE - HUB_GAP - cbed:.1f} mm")
     print("printed parts (PETG):")
     for p in printed:
         print(f"  {p.label:44s} {p.volume:9.1f} mm3  {RHO_PRINT * p.volume:6.2f} g  solids {len(p.solids())}")

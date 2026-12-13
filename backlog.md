@@ -24,7 +24,7 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
       (rolled threads can have a reduced shank ~3.3 mm – then the bolt does not work as a shaft)
 - [ ] Nut preload: no axial play but free spin – test on the first build; epoxy type for the hub pocket
 - [x] Vane and rotor printable upright without support: vane one plate joined to the hub, flat bottom; rotor
-      flat bottom, teardrop cups (45° max), flat bars 2 × 6.4; counterweight M8 stainless (bolt, head cut off)
+      flat bottom, teardrop cups (45° max), arms flat strips 10 wide × 2 high; counterweight M8 stainless (bolt, head cut off)
 - [ ] **Optimise for 3D printing** – FDM allowances on holes/fits, material (ASA/PETG), test coupons
 - [ ] **Optimise assembly** – assembly order, press fits (bearings), glue points (nut pocket, magnet),
       drip edges, cable routing through the rod, serviceability
