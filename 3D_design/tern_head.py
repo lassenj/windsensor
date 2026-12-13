@@ -1,20 +1,20 @@
-﻿"""Tern masthead wind sensor - head, rev C3, modelled in build123d (OpenCascade B-rep).
+"""Tern masthead wind sensor - head, modelled in build123d (OpenCascade B-rep).
 
-    python tern_revC3.py            build, check, export STEP/STL, section drawing and preview
+    python tern_head.py            build, check, export STEP/STL, section drawing and preview
 
-Layout, bottom to top: cup rotor hanging below the body (clear of the 30 deg rod), body with the
-electronics in the middle, vane on top with a triangular fin close to the axis.
+Rev C4. Layout, bottom to top: cup rotor below the body (clear of the 30 deg rod), body with the
+electronics, vane on top with a triangular fin close to the axis.
 
 Coordinates in mm. Z = spindle axis (up), +X = forward, the rod runs aft-down (-X) at 30 deg below
 horizontal and meets the axis at z = -28. z = 0 is the top face of the body.
 
-  vane    : tube 4x2.5 z -3.5..14 pressed into the body top, washer 0..0.8, hub 0.8..18.4 on two
-            sleeves 4x5.5x4, ring magnet 10x5x3 at 1.6..4.6 above the TMAG5273 on PCB-01,
-            pivot pin + jewel at the top
-  rotor   : shaft D4 pressed into a boss under the body (z -35.7..-68.1, cone tip down); the hub hangs
-            on the tip (jewel in the hub floor), sleeve at the top, speed magnet D3x3 at x 5.2
-            under the DRV5032 board on the cavity floor
-  cups    : centre z -66 -> 3 mm below the rod at the worst radius
+One bearing unit, used twice (vane: body top, pointing up; rotor: body bottom, pointing down):
+  shaft D4 x 30 (1.4301), glued into the hub, turns with it
+  2 ball bearings SMR74ZZ 4x7x2.5 pressed into the body, 5 mm apart -> takes load up and down
+  the hub touches the outer bearing's inner ring; a brass sleeve 5x4.1x2 glued on the inner shaft end
+  holds the inner bearing's inner ring -> shaft captive both ways
+  magnet D4x2 diametric on the inner shaft end; the sensor sits on the axis in front of it:
+  TMAG5273 (vane angle) at the top and DRV5032 (rotor pulses) at the bottom of the E73 carrier PCB-04
 """
 import math
 from pathlib import Path
@@ -24,7 +24,7 @@ from build123d import (Axis, Box, Color, Compound, Location, Plane, Polyline, Po
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-REV = "revC3"
+REV = "revC4"
 
 RHO_PRINT = 1.27e-3   # g/mm3, PETG solid (ASA 1.07)
 RHO_BRASS = 8.47e-3   # g/mm3, CuZn39Pb3
@@ -32,28 +32,43 @@ RHO_BRASS = 8.47e-3   # g/mm3, CuZn39Pb3
 # ---------------------------------------------------------------- parameters (mm)
 ROD_ANG, JOINT_Z = 30.0, -28.0          # rod: deg below horizontal (aft), meets the axis at this z
 SOCK_R, SOCK_END = 5.5, 27.5            # rod socket on the body
-RODBORE_R, RODBORE_S0 = 4.05, 9.7       # rod bore (rod end at s 9.7)
+RODBORE_R, RODBORE_S0 = 4.05, 11.0      # rod bore (rod end at s 11, outside the cavity)
 RODPASS_R = 3.0                         # wire passage into the cavity
 ROD_R, ROD_ID_R, ROD_SHOWN = 4.0, 3.0, 150.0
 
-Z_ARM = -66.0                           # cup centre height
+# bearing unit, local coordinate u = depth into the body from its outer face
+SHAFT_R, SHAFT_L = 2.0, 30.0
+BRG_RO, BRG_W = 3.5, 2.5                # SMR74ZZ 4x7x2.5
+BRG_OUT_U, BRG_IN_U = 0.2, 5.2          # bearing start depths (outer, inner)
+SHOULDER_R = 3.0                        # bore shoulder behind the inner bearing
+COLLAR_RO, COLLAR_L = 2.5, 2.0          # brass sleeve 5x4.1x2
+MAG_R, MAG_L = 2.0, 2.0                 # magnet D4x2 diametric
+HUB_GAP = 0.5                           # hub face to body face
+U_SHAFT_END = BRG_IN_U + BRG_W + COLLAR_L          # 9.7: shaft end = collar end
+U_MAG_END = U_SHAFT_END + MAG_L                    # 11.7
+
+Z_VANE_FACE = 0.0                       # body top
+Z_ROTOR_FACE = -50.0                    # bottom face of the rotor bearing boss
+BODY_BOT = Z_ROTOR_FACE + BRG_IN_U + BRG_W         # -42.3: body bottom = boss top
+CAV_FLOOR = BODY_BOT + 1.0              # -41.3
+BOSS_R = 5.0
+
+Z_ARM = -67.0                           # cup centre height
 CUP_RAD, CUP_SR, CUP_WALL = 34.0, 9.0, 0.8
 ARM_R, ARM_X0 = 1.25, 5.0
-Z_HUB_TOP, Z_HUB_BOT = -40.0, -70.5
-X_SPEED = 5.2                           # speed magnet / DRV5032 position
 
 Z_BOOM, BOOM_R = 5.0, 1.5               # vane booms
 FIN = [(-6.0, Z_BOOM - 1.5), (-68.0, Z_BOOM - 1.5), (-68.0, Z_BOOM + 38.5)]   # triangle in XZ
 FIN_T = 1.2
 X_HOLDER, HOLDER_R, BRASS_R = 8.0, 5.0, 4.0
-Z_VANE_TOP = 18.4
+VANE_HUB_R, SKIRT_R = 4.5, 7.5          # vane hub; rain skirt over the body top (body r 6)
 
-CAR_W, CAR_T, CAR_TOP, CAR_BOT = 13.6, 0.8, -13.0, -33.9   # PCB-04 carrier, below the 45 deg step
-E73_W, E73_L, E73_T = 13.0, 18.0, 2.0
+CAR_W, CAR_T, CAR_TOP, CAR_BOT = 13.6, 0.8, -13.2, -36.8   # PCB-04 carrier (y -1.6..-0.8), TMAG/DRV on its front
+E73_W, E73_L, E73_T, E73_TOP = 13.0, 18.0, 2.0, -16.6
 
 # ---------------------------------------------------------------- helpers
 GREY, STEEL, MAGNET = Color(0.92, 0.92, 0.88), Color(0.65, 0.67, 0.70), Color(0.30, 0.30, 0.33)
-IGUS, PCB, BRASS, SAPPHIRE = Color(0.85, 0.75, 0.25), Color(0.10, 0.45, 0.20), Color(0.80, 0.65, 0.25), Color(0.6, 0.75, 0.95)
+PCB, BRASS, BEARING = Color(0.10, 0.45, 0.20), Color(0.80, 0.65, 0.25), Color(0.55, 0.57, 0.62)
 BLUE, ORANGE, BLACK, CHIP = Color(0.15, 0.40, 0.75), Color(0.95, 0.55, 0.10), Color(0.12, 0.12, 0.12), Color(0.2, 0.2, 0.22)
 
 
@@ -79,11 +94,11 @@ def cyl(p0, p1, r):
 
 
 def zcyl(r, z0, z1, x=0.0, y=0.0):
-    return cyl((x, y, z0), (x, y, z1), r)
+    return cyl((x, y, min(z0, z1)), (x, y, max(z0, z1)), r)
 
 
 def ring(ri, ro, z0, z1):
-    return rev_z(rect(ri, z0, ro, z1))
+    return rev_z(rect(ri, min(z0, z1), ro, max(z0, z1)))
 
 
 def box(x0, y0, z0, x1, y1, z1):
@@ -102,31 +117,66 @@ def part(shape, label, color):
     return shape
 
 
+# ---------------------------------------------------------------- bearing unit
+def zu(face, d, u):
+    """global z of depth u into the body; d = -1 for the top face (inward = down), +1 for the bottom face"""
+    return face + d * u
+
+
+def bearing_unit(face, d, who):
+    """purchased parts of one bearing unit"""
+    z = lambda u: zu(face, d, u)
+    return [
+        part(zcyl(SHAFT_R, z(U_SHAFT_END - SHAFT_L), z(U_SHAFT_END)), f"Shaft D4x{SHAFT_L:.0f} h6 1.4301 ({who})", STEEL),
+        part(ring(SHAFT_R, BRG_RO, z(BRG_OUT_U), z(BRG_OUT_U + BRG_W)), f"Ball bearing SMR74ZZ 4x7x2.5 outer ({who})", BEARING),
+        part(ring(SHAFT_R, BRG_RO, z(BRG_IN_U), z(BRG_IN_U + BRG_W)), f"Ball bearing SMR74ZZ 4x7x2.5 inner ({who})", BEARING),
+        part(ring(SHAFT_R, COLLAR_RO, z(BRG_IN_U + BRG_W), z(U_SHAFT_END)), f"Brass sleeve 5x4.1x2 glued ({who})", BRASS),
+        part(zcyl(MAG_R, z(U_SHAFT_END), z(U_MAG_END)), f"Magnet D4x2 diametric N35 ({who})", MAGNET),
+    ]
+
+
+def bearing_seat(face, d):
+    """cutting tool in the body: bearing bore and the shoulder hole behind it"""
+    z = lambda u: zu(face, d, u)
+    return zcyl(BRG_RO, z(-0.1), z(BRG_IN_U + BRG_W)) + zcyl(SHOULDER_R, z(BRG_IN_U + BRG_W - 0.1), z(BRG_IN_U + BRG_W + 1.1))
+
+
+def hub_seat(face, d, length):
+    """hub features common to both units: contact ring on the inner race, shaft bore (glued); returns (add, cut)"""
+    z = lambda u: zu(face, d, u)
+    add = ring(SHAFT_R, 2.55, z(BRG_OUT_U), z(-HUB_GAP))
+    cut = zcyl(SHAFT_R, z(BRG_OUT_U), z(U_SHAFT_END - SHAFT_L))
+    return add, cut
+
+
 # ---------------------------------------------------------------- printed parts
 def body():
-    outer = rev_z([(0, 0), (6, 0), (6, -9), (8.5, -11.5), (8.5, -36.5), (3.5, -36.5), (3.5, -39), (0, -39)])
+    outer = rev_z([(0, 0), (6, 0), (6, -9), (8.5, -11.5), (8.5, BODY_BOT), (BOSS_R, BODY_BOT), (BOSS_R, Z_ROTOR_FACE),
+                   (0, Z_ROTOR_FACE)])
     outer += cyl(rod_pt(0), rod_pt(SOCK_END), SOCK_R)
-    cavity = rev_z([(0, -4), (4.2, -4), (4.2, -5.65), (4.8, -5.65), (4.8, -10.5), (7.3, -13), (7.3, -35), (0, -35)])
-    b = outer - zcyl(2.0, -3.5, 0.5) - cavity                      # tube seat D4, PCB-01 stop ring, cavity
-    b -= zcyl(2.0, -39.5, -35.7)                                   # rotor-shaft seat D4 (blind)
+    sh = -(BRG_IN_U + BRG_W + 1.0)                                  # -8.7: below the vane shoulder
+    cavity = rev_z([(0, sh), (SHOULDER_R, sh), (7.3, sh - (7.3 - SHOULDER_R)), (7.3, CAV_FLOOR), (0, CAV_FLOOR)])
+    b = outer - cavity - bearing_seat(Z_VANE_FACE, -1) - bearing_seat(Z_ROTOR_FACE, +1)
     b -= cyl(rod_pt(RODBORE_S0), rod_pt(SOCK_END + 1), RODBORE_R)  # rod bore
     b -= cyl(rod_pt(-1), rod_pt(RODBORE_S0 + 0.5), RODPASS_R)      # wire passage
     b -= cyl((0, 5, -32), (0, 9.5, -32), 1.5)                      # vent
-    return part(b, "P-01 Body (rev C3)", GREY)
+    return part(b, f"P-01 Body ({REV})", GREY)
 
 
 def vane_without_counterweight():
-    hub = rev_z([(2.75, 0.8), (6, 0.8), (6, 5.6), (5, 6.6), (5, Z_VANE_TOP), (0, Z_VANE_TOP), (0, 16.9), (1.5, 16.9),
-                 (1.5, 15.4), (2.3, 15.4), (2.3, 13.6), (2.75, 13.6), (2.75, 4.6), (5.1, 4.6), (5.1, 1.6), (2.75, 1.6)])
-    boom = cyl((FIN[1][0], 0, Z_BOOM), (-5.0, 0, Z_BOOM), BOOM_R)
+    add, cut = hub_seat(Z_VANE_FACE, -1, SHAFT_L)
+    top = U_SHAFT_END - SHAFT_L                                     # shaft end in the hub (u < 0 -> z > 0)
+    hub = rev_z([(0, HUB_GAP), (SKIRT_R - 1.0, HUB_GAP), (SKIRT_R - 1.0, -2.0), (SKIRT_R, -2.0), (SKIRT_R, HUB_GAP + 1.2),
+                 (VANE_HUB_R, HUB_GAP + 2.7), (VANE_HUB_R, -top + 1.0), (0, -top + 1.0)])
+    boom = cyl((FIN[1][0], 0, Z_BOOM), (-VANE_HUB_R + 0.5, 0, Z_BOOM), BOOM_R)
     fin = extrude(profile(FIN), amount=FIN_T / 2, both=True)
-    return hub + boom + fin
+    return hub + add + boom + fin - cut
 
 
 def counterweight(L):
     """printed boom + holder for a brass D8 x L (holder minus bore), and the brass itself"""
     x0 = X_HOLDER
-    printed = cyl((5.0, 0, Z_BOOM), (x0 + 0.5, 0, Z_BOOM), BOOM_R)
+    printed = cyl((VANE_HUB_R - 0.5, 0, Z_BOOM), (x0 + 0.5, 0, Z_BOOM), BOOM_R)
     printed += cyl((x0, 0, Z_BOOM), (x0 + L + 1, 0, Z_BOOM), HOLDER_R)
     printed -= cyl((x0 + 1, 0, Z_BOOM), (x0 + L + 2, 0, Z_BOOM), BRASS_R + 0.1)
     brass = cyl((x0 + 1, 0, Z_BOOM), (x0 + 1 + L, 0, Z_BOOM), BRASS_R)
@@ -141,7 +191,7 @@ def vane():
     """vane + brass, brass length solved for static balance about the axis (centre of mass on Z)"""
     base = vane_without_counterweight()
     m_tail = moment_x(base, RHO_PRINT)
-    # printed hub/booms overlap the hub: evaluate the union each time (exact), bisection on L
+
     def total(L):
         p, b = counterweight(L)
         return moment_x(base + p, RHO_PRINT) + moment_x(b, RHO_BRASS)
@@ -152,45 +202,31 @@ def vane():
     L = round((lo + hi) / 2, 1)
     p, b = counterweight(L)
     v = base + p
-    return (part(v, "P-02 Vane (rev C3)", BLUE), part(b, f"Brass counterweight D8x{L} (vane)", BRASS), L, m_tail)
+    return (part(v, f"P-02 Vane ({REV})", BLUE), part(b, f"Brass counterweight D8x{L} (vane)", BRASS), L, m_tail)
 
 
 def rotor():
-    hub = rev_z([(2.75, Z_HUB_TOP), (7.5, Z_HUB_TOP), (7.5, -44), (4.5, -47), (4.5, -59), (6.5, -61), (6.5, Z_HUB_BOT),
-                 (0, Z_HUB_BOT), (0, -69.0), (1.5, -69.0), (1.5, -67.5), (2.3, -67.5), (2.3, -44), (2.75, -44)])
+    add, cut = hub_seat(Z_ROTOR_FACE, +1, SHAFT_L)
+    z_top = Z_ROTOR_FACE - HUB_GAP
+    z_bot = zu(Z_ROTOR_FACE, +1, U_SHAFT_END - SHAFT_L) - 1.0      # 1 mm below the shaft end
+    hub = rev_z([(0, z_top), (4.0, z_top), (4.0, Z_ARM + 6.0), (6.5, Z_ARM + 3.5), (6.5, z_bot), (0, z_bot)])
     cup = Pos(CUP_RAD, 0, Z_ARM) * Sphere(CUP_SR) - Pos(CUP_RAD, 0, Z_ARM) * Sphere(CUP_SR - CUP_WALL)
     cup -= box(CUP_RAD - CUP_SR - 1, -CUP_SR - 1, Z_ARM - CUP_SR - 1, CUP_RAD + CUP_SR + 1, 0.0, Z_ARM + CUP_SR + 1)
     cup += cyl((ARM_X0, 0, Z_ARM), (CUP_RAD - CUP_SR + 0.6, 0, Z_ARM), ARM_R)
-    r = hub
+    r = hub + add
     for a in (0, 120, 240):
         r += Rot(0, 0, a) * cup
-    r -= zcyl(1.55, Z_HUB_TOP - 3, Z_HUB_TOP + 1, x=X_SPEED)        # speed magnet pocket D3.1, glued from the top
-    r -= zcyl(0.5, Z_HUB_BOT - 1, -67.4, x=1.9)                      # drain hole beside the jewel
-    return part(r, "P-03 Rotor (rev C3)", ORANGE)
+    return part(r - cut, f"P-03 Rotor ({REV})", ORANGE)
 
 
 # ---------------------------------------------------------------- purchased parts and electronics
 def purchased(L_brass_part):
-    P = [
-        part(ring(1.25, 2.0, -3.5, 14.0), "Spindle tube 4x2.5x17.5 (1.4401)", STEEL),
-        part(rev_z([(0, 11.0), (1.25, 11.0), (1.25, 14.9), (0.05, 16.0), (0, 16.0)]), "Pivot pin 2.5x5 cone tip", STEEL),
-        part(rev_z([(0, 16.9), (0, 16.0), (0.9, 15.4), (1.5, 15.4), (1.5, 16.9)]), "Jewel 3x1.5 sapphire (vane)", SAPPHIRE),
-        part(ring(2.0, 2.75, 5.6, 9.6), "Sleeve iglidur 4x5.5x4 #1 (vane)", IGUS),
-        part(ring(2.0, 2.75, 9.6, 13.6), "Sleeve iglidur 4x5.5x4 #2 (vane)", IGUS),
-        part(ring(2.0, 2.75, Z_HUB_TOP - 4, Z_HUB_TOP), "Sleeve iglidur 4x5.5x4 #3 (rotor)", IGUS),
-        part(ring(2.1, 4.0, 0, 0.8), "Thrust washer iglidur 4.2/8x0.8", IGUS),
-        part(ring(2.5, 5.0, 1.6, 4.6), "Ring magnet 10x5x3 diametric (vane)", MAGNET),
-        part(zcyl(1.5, Z_HUB_TOP - 3, Z_HUB_TOP, x=X_SPEED), "Speed magnet D3x3 N52 axial (rotor)", MAGNET),
-        part(rev_z([(0, -35.7), (2.0, -35.7), (2.0, -66.0), (0.05, -68.1), (0, -68.1)]),
-             "Rotor shaft D4 cone tip down (1.4034 hardened)", STEEL),
-        part(rev_z([(0, -69.0), (1.5, -69.0), (1.5, -67.5), (0.9, -67.5), (0, -68.1)]), "Jewel 3x1.5 sapphire (rotor)", SAPPHIRE),
+    P = bearing_unit(Z_VANE_FACE, -1, "vane") + bearing_unit(Z_ROTOR_FACE, +1, "rotor") + [
         L_brass_part,
-        part(zcyl(4.6, -6.45, -5.65), "PCB-01 sensor disc D9.2x0.8", PCB),
-        part(box(-1.45, -0.8, -5.65, 1.45, 0.8, -4.2), "TMAG5273 SOT-23-6 (vane angle)", CHIP),
-        part(box(1.5, -2.5, -35.0, 6.6, 2.5, -34.2), "PCB-05 speed board 5.1x5x0.8", PCB),
-        part(box(X_SPEED - 0.7, -0.55, -34.2, X_SPEED + 0.7, 0.55, -33.8), "DRV5032 X2SON (rotor speed)", CHIP),
-        part(box(-CAR_W / 2, -1.6, CAR_BOT, CAR_W / 2, -1.6 + CAR_T, CAR_TOP), "PCB-04 E73 carrier", PCB),
-        part(box(-E73_W / 2, -0.8, CAR_TOP - E73_L, E73_W / 2, -0.8 + E73_T, CAR_TOP), "E73-2G4M08S1C (antenna end up)", Color(0.75, 0.75, 0.78)),
+        part(box(-CAR_W / 2, -1.6, CAR_BOT, CAR_W / 2, -1.6 + CAR_T, CAR_TOP), "PCB-04 E73 carrier with TMAG5273 + DRV5032", PCB),
+        part(box(-0.8, -0.8, CAR_TOP - 3.1, 0.8, 0.65, CAR_TOP - 0.2), "TMAG5273A2 SOT-23-6 (vane angle, X-Z axes)", CHIP),
+        part(box(-0.55, -0.8, CAR_BOT + 0.4, 0.55, -0.4, CAR_BOT + 1.8), "DRV5032 X2SON omnipolar (rotor, 2 pulses/rev)", CHIP),
+        part(box(-E73_W / 2, -0.8, E73_TOP - E73_L, E73_W / 2, -0.8 + E73_T, E73_TOP), "E73-2G4M08S1C (antenna end up)", Color(0.75, 0.75, 0.78)),
     ]
     rod = cyl(rod_pt(RODBORE_S0), rod_pt(RODBORE_S0 + ROD_SHOWN), ROD_R) - cyl(rod_pt(RODBORE_S0 - 1), rod_pt(RODBORE_S0 + ROD_SHOWN + 1), ROD_ID_R)
     return P, part(rod, f"Mast rod 8x6 (shown {ROD_SHOWN:.0f})", BLACK)

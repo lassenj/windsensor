@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461388.356261574
+2461388.4374537035
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461388.356261574
+2461388.4374537035
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-133
+100
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{CA322F7A-315C-4A9E-ACEB-27D1C7924FED}
+{DB5DE501-E2B5-4891-8930-3966265A5070}
   9
 $VERSIONGUID
   2
-{27742C0F-9659-45C9-90E4-E28F25075D0B}
+{F5D8E720-996E-4BE4-B658-2FEAFCC7215E}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1377,7 +1377,7 @@ AcDbSymbolTable
   0
 VPORT
   5
-12F
+FC
 330
 8
 100
@@ -1397,9 +1397,9 @@ AcDbViewportTableRecord
  21
 1.0
  12
--48.652128492187416
+-49.21504500464732
  22
-33.907050807568865
+34.23205080756887
  13
 0.0
  23
@@ -1425,7 +1425,7 @@ AcDbViewportTableRecord
  37
 0.0
  40
-154.81410161513773
+155.46410161513774
  41
 1.34
  42
@@ -1573,7 +1573,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-24
+21
   0
 LAYER
   5
@@ -1635,7 +1635,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-P-01 Body _rev C3_
+P-01 Body _revC4_
  70
 0
  62
@@ -1651,7 +1651,7 @@ Continuous
   0
 LAYER
   5
-5A
+5C
 330
 1
 100
@@ -1659,7 +1659,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
  70
 0
  62
@@ -1675,7 +1675,7 @@ Continuous
   0
 LAYER
   5
-8A
+82
 330
 1
 100
@@ -1683,7 +1683,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-P-03 Rotor _rev C3_
+P-03 Rotor _revC4_
  70
 0
  62
@@ -1699,7 +1699,7 @@ Continuous
   0
 LAYER
   5
-AE
+98
 330
 1
 100
@@ -1707,7 +1707,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Spindle tube 4x2.5x17.5 _1.4401_
+Shaft D4x30 h6 1.4301 _vane_
  70
 0
  62
@@ -1723,7 +1723,7 @@ Continuous
   0
 LAYER
   5
-B7
+9D
 330
 1
 100
@@ -1731,7 +1731,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Pivot pin 2.5x5 cone tip
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
  70
 0
  62
@@ -1747,7 +1747,7 @@ Continuous
   0
 LAYER
   5
-BE
+A6
 330
 1
 100
@@ -1755,7 +1755,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Jewel 3x1.5 sapphire _vane_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
  70
 0
  62
@@ -1771,7 +1771,7 @@ Continuous
   0
 LAYER
   5
-C6
+AF
 330
 1
 100
@@ -1779,7 +1779,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Sleeve iglidur 4x5.5x4 _1 _vane_
+Brass sleeve 5x4.1x2 glued _vane_
  70
 0
  62
@@ -1795,7 +1795,7 @@ Continuous
   0
 LAYER
   5
-CF
+B8
 330
 1
 100
@@ -1803,7 +1803,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Sleeve iglidur 4x5.5x4 _2 _vane_
+Magnet D4x2 diametric N35 _vane_
  70
 0
  62
@@ -1819,7 +1819,7 @@ Continuous
   0
 LAYER
   5
-D8
+BD
 330
 1
 100
@@ -1827,7 +1827,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Sleeve iglidur 4x5.5x4 _3 _rotor_
+Shaft D4x30 h6 1.4301 _rotor_
  70
 0
  62
@@ -1843,7 +1843,7 @@ Continuous
   0
 LAYER
   5
-E1
+C2
 330
 1
 100
@@ -1851,7 +1851,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Thrust washer iglidur 4.2_8x0.8
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
  70
 0
  62
@@ -1867,7 +1867,7 @@ Continuous
   0
 LAYER
   5
-EA
+CB
 330
 1
 100
@@ -1875,7 +1875,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Ring magnet 10x5x3 diametric _vane_
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
  70
 0
  62
@@ -1891,7 +1891,7 @@ Continuous
   0
 LAYER
   5
-F3
+D4
 330
 1
 100
@@ -1899,7 +1899,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Speed magnet D3x3 N52 axial _rotor_
+Brass sleeve 5x4.1x2 glued _rotor_
  70
 0
  62
@@ -1915,7 +1915,7 @@ Continuous
   0
 LAYER
   5
-F8
+DD
 330
 1
 100
@@ -1923,7 +1923,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-Rotor shaft D4 cone tip down _1.4034 hardened_
+Magnet D4x2 diametric N35 _rotor_
  70
 0
  62
@@ -1939,31 +1939,7 @@ Continuous
   0
 LAYER
   5
-FF
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-Jewel 3x1.5 sapphire _rotor_
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-107
+E2
 330
 1
 100
@@ -1987,7 +1963,7 @@ Continuous
   0
 LAYER
   5
-10C
+E7
 330
 1
 100
@@ -1995,7 +1971,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-PCB-01 sensor disc D9.2x0.8
+PCB-04 E73 carrier with TMAG5273 _ DRV5032
  70
 0
  62
@@ -2011,7 +1987,7 @@ Continuous
   0
 LAYER
   5
-111
+E8
 330
 1
 100
@@ -2019,7 +1995,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-TMAG5273 SOT-23-6 _vane angle_
+TMAG5273A2 SOT-23-6 _vane angle_ X-Z axes_
  70
 0
  62
@@ -2035,7 +2011,7 @@ Continuous
   0
 LAYER
   5
-116
+ED
 330
 1
 100
@@ -2043,7 +2019,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-PCB-05 speed board 5.1x5x0.8
+DRV5032 X2SON omnipolar _rotor_ 2 pulses_rev_
  70
 0
  62
@@ -2059,55 +2035,7 @@ Continuous
   0
 LAYER
   5
-11B
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-DRV5032 X2SON _rotor speed_
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-120
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-PCB-04 E73 carrier
- 70
-0
- 62
-7
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-121
+EE
 330
 1
 100
@@ -2131,7 +2059,7 @@ Continuous
   0
 LAYER
   5
-126
+F3
 330
 1
 100
@@ -2253,7 +2181,7 @@ ACAD
   0
 APPID
   5
-130
+FD
 330
 3
 100
@@ -2267,7 +2195,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-131
+FE
 330
 3
 100
@@ -2583,7 +2511,7 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
@@ -2607,7 +2535,7 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
@@ -2631,13 +2559,13 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
 8.5
  20
-36.5
+42.3
  30
 0.0
  11
@@ -2655,19 +2583,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
-3.5
+5.0
  20
-36.5
+42.3
  30
 0.0
  11
 8.5
  21
-36.5
+42.3
  31
 0.0
   0
@@ -2679,19 +2607,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
-3.5
+5.0
  20
-39.0
+50.0
  30
 0.0
  11
-3.5
+5.0
  21
-36.5
+42.3
  31
 0.0
   0
@@ -2703,19 +2631,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
-2.0
+3.5
  20
-39.0
+50.0
  30
 0.0
  11
-3.5
+5.0
  21
-39.0
+50.0
  31
 0.0
   0
@@ -2727,19 +2655,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
-2.0
+3.5
  20
-35.7
+42.3
  30
 0.0
  11
-2.0
+3.5
  21
-39.0
+50.0
  31
 0.0
   0
@@ -2751,19 +2679,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--2.0
+3.0
  20
-35.7
+42.3
  30
 0.0
  11
-2.0
+3.5
  21
-35.7
+42.3
  31
 0.0
   0
@@ -2775,19 +2703,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--2.0
+3.0
  20
-39.0
+41.3
  30
 0.0
  11
--2.0
+3.0
  21
-35.7
+42.3
  31
 0.0
   0
@@ -2799,19 +2727,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--3.5
+7.3
  20
-39.0
+41.3
  30
 0.0
  11
--2.0
+3.0
  21
-39.0
+41.3
  31
 0.0
   0
@@ -2823,19 +2751,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--3.5
+7.3
  20
-36.5
+13.0
  30
 0.0
  11
--3.5
+7.3
  21
-39.0
+41.3
  31
 0.0
   0
@@ -2847,19 +2775,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--3.7224318643354533
+3.0
  20
-36.5
+8.7
  30
 0.0
  11
--3.5
+7.3
  21
-36.5
+13.0
  31
 0.0
   0
@@ -2871,19 +2799,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--21.065698604072068
+3.0
  20
-46.513139720814415
+7.7
  30
 0.0
  11
--3.722431864335454
+3.0
  21
-36.5
+8.7
  31
 0.0
   0
@@ -2895,7 +2823,103 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
+100
+AcDbLine
+ 10
+3.5
+ 20
+7.7
+ 30
+0.0
+ 11
+3.0
+ 21
+7.7
+ 31
+0.0
+  0
+LINE
+  5
+3E
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC4_
+100
+AcDbLine
+ 10
+3.5
+ 20
+0.0
+ 30
+0.0
+ 11
+3.5
+ 21
+7.7
+ 31
+0.0
+  0
+LINE
+  5
+3F
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC4_
+100
+AcDbLine
+ 10
+6.0
+ 20
+0.0
+ 30
+0.0
+ 11
+3.5
+ 21
+0.0
+ 31
+0.0
+  0
+LINE
+  5
+40
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC4_
+100
+AcDbLine
+ 10
+-21.065698604072068
+ 20
+46.513139720814415
+ 30
+0.0
+ 11
+-8.500000000000002
+ 21
+39.258330249197705
+ 31
+0.0
+  0
+LINE
+  5
+41
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC4_
 100
 AcDbLine
  10
@@ -2913,121 +2937,25 @@ AcDbLine
   0
 LINE
   5
-3E
-330
-17
-100
-AcDbEntity
-  8
-P-01 Body _rev C3_
-100
-AcDbLine
- 10
--6.375446416709056
- 20
-36.35740288532698
- 30
-0.0
- 11
--21.79069860407207
- 21
-45.257402885326975
- 31
-0.0
-  0
-LINE
-  5
-3F
-330
-17
-100
-AcDbEntity
-  8
-P-01 Body _rev C3_
-100
-AcDbLine
- 10
--6.900446416709053
- 20
-35.44807621135332
- 30
-0.0
- 11
--6.375446416709053
- 21
-36.35740288532698
- 31
-0.0
-  0
-LINE
-  5
-40
-330
-17
-100
-AcDbEntity
-  8
-P-01 Body _rev C3_
-100
-AcDbLine
- 10
--6.124355652982139
- 20
-35.0
- 30
-0.0
- 11
--6.900446416709055
- 21
-35.44807621135332
- 31
-0.0
-  0
-LINE
-  5
-41
-330
-17
-100
-AcDbEntity
-  8
-P-01 Body _rev C3_
-100
-AcDbLine
- 10
-7.3
- 20
-35.0
- 30
-0.0
- 11
--6.124355652982139
- 21
-35.0
- 31
-0.0
-  0
-LINE
-  5
 42
 330
 17
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
-7.3
+-7.501279441628826
  20
-13.0
+37.007402885326975
  30
 0.0
  11
-7.3
+-21.790698604072077
  21
-35.0
+45.25740288532698
  31
 0.0
   0
@@ -3039,19 +2967,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
-4.8
+-8.026279441628827
  20
-10.5
+36.09807621135332
  30
 0.0
  11
-7.300000000000001
+-7.501279441628828
  21
-13.0
+37.00740288532698
  31
 0.0
   0
@@ -3063,19 +2991,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
-4.8
+-7.300000000000001
  20
-5.65
+35.67875858022202
  30
 0.0
  11
-4.8
+-8.026279441628825
  21
-10.5
+36.098076211353316
  31
 0.0
   0
@@ -3087,19 +3015,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
-4.2
+-7.3
  20
-5.65
+41.3
  30
 0.0
  11
-4.8
+-7.3
  21
-5.65
+35.67875858022202
  31
 0.0
   0
@@ -3111,19 +3039,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
-4.2
+-3.0
  20
-4.0
+41.3
  30
 0.0
  11
-4.2
+-7.3
  21
-5.65
+41.3
  31
 0.0
   0
@@ -3135,19 +3063,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--4.2
+-3.0
  20
-4.0
+42.3
  30
 0.0
  11
-4.2
+-3.0
  21
-4.0
+41.3
  31
 0.0
   0
@@ -3159,19 +3087,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--4.2
+-3.5
  20
-5.65
+42.3
  30
 0.0
  11
--4.2
+-3.0
  21
-4.0
+42.3
  31
 0.0
   0
@@ -3183,19 +3111,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--4.8
+-3.5
  20
-5.65
+50.0
  30
 0.0
  11
--4.2
+-3.5
  21
-5.65
+42.3
  31
 0.0
   0
@@ -3207,19 +3135,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--4.8
+-5.0
  20
-10.5
+50.0
  30
 0.0
  11
--4.8
+-3.5
  21
-5.65
+50.0
  31
 0.0
   0
@@ -3231,19 +3159,19 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--7.3
+-5.0
  20
-13.0
+42.3
  30
 0.0
  11
--4.8
+-5.0
  21
-10.5
+50.0
  31
 0.0
   0
@@ -3255,7 +3183,151 @@ LINE
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
+100
+AcDbLine
+ 10
+-8.5
+ 20
+42.3
+ 30
+0.0
+ 11
+-5.0
+ 21
+42.3
+ 31
+0.0
+  0
+LINE
+  5
+4D
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC4_
+100
+AcDbLine
+ 10
+-8.5
+ 20
+39.258330249197705
+ 30
+0.0
+ 11
+-8.5
+ 21
+42.3
+ 31
+0.0
+  0
+LINE
+  5
+4E
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC4_
+100
+AcDbLine
+ 10
+-3.5
+ 20
+7.7
+ 30
+0.0
+ 11
+-3.5
+ 21
+0.0
+ 31
+0.0
+  0
+LINE
+  5
+4F
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC4_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+7.7
+ 30
+0.0
+ 11
+-3.5
+ 21
+7.7
+ 31
+0.0
+  0
+LINE
+  5
+50
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC4_
+100
+AcDbLine
+ 10
+-3.0
+ 20
+8.7
+ 30
+0.0
+ 11
+-3.0
+ 21
+7.7
+ 31
+0.0
+  0
+LINE
+  5
+51
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC4_
+100
+AcDbLine
+ 10
+-7.3
+ 20
+13.0
+ 30
+0.0
+ 11
+-2.9999999999999996
+ 21
+8.7
+ 31
+0.0
+  0
+LINE
+  5
+52
+330
+17
+100
+AcDbEntity
+  8
+P-01 Body _revC4_
 100
 AcDbLine
  10
@@ -3273,85 +3345,85 @@ AcDbLine
   0
 LINE
   5
-4D
+53
 330
 17
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--9.900446416709055
+-11.026279441628825
  20
-30.251923788646685
+30.901923788646684
  30
 0.0
  11
--7.3000000000000025
+-7.300000000000002
  21
-28.750555349946517
+28.750555349946513
  31
 0.0
   0
 LINE
   5
-4E
+54
 330
 17
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--10.425446416709054
+-11.551279441628829
  20
-29.342597114673023
+29.992597114673025
  30
 0.0
  11
--9.900446416709052
+-11.026279441628828
  21
-30.251923788646685
+30.901923788646688
  31
 0.0
   0
 LINE
   5
-4F
+55
 330
 17
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--25.84069860407206
+-25.840698604072067
  20
-38.242597114673025
+38.24259711467303
  30
 0.0
  11
--10.425446416709054
+-11.551279441628827
  21
-29.342597114673026
+29.992597114673025
  31
 0.0
   0
 LINE
   5
-50
+56
 330
 17
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
@@ -3369,13 +3441,13 @@ AcDbLine
   0
 LINE
   5
-51
+57
 330
 17
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
@@ -3393,13 +3465,13 @@ AcDbLine
   0
 LINE
   5
-52
+58
 330
 17
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
@@ -3417,13 +3489,13 @@ AcDbLine
   0
 LINE
   5
-53
+59
 330
 17
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
@@ -3441,13 +3513,13 @@ AcDbLine
   0
 LINE
   5
-54
+5A
 330
 17
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
@@ -3465,17 +3537,17 @@ AcDbLine
   0
 LINE
   5
-55
+5B
 330
 17
 100
 AcDbEntity
   8
-P-01 Body _rev C3_
+P-01 Body _revC4_
 100
 AcDbLine
  10
--2.0
+-3.5
  20
 0.0
  30
@@ -3484,150 +3556,6 @@ AcDbLine
 -6.0
  21
 0.0
- 31
-0.0
-  0
-LINE
-  5
-56
-330
-17
-100
-AcDbEntity
-  8
-P-01 Body _rev C3_
-100
-AcDbLine
- 10
--2.0
- 20
-3.5
- 30
-0.0
- 11
--2.0
- 21
-0.0
- 31
-0.0
-  0
-LINE
-  5
-57
-330
-17
-100
-AcDbEntity
-  8
-P-01 Body _rev C3_
-100
-AcDbLine
- 10
-2.0
- 20
-3.5
- 30
-0.0
- 11
--2.0
- 21
-3.5
- 31
-0.0
-  0
-LINE
-  5
-58
-330
-17
-100
-AcDbEntity
-  8
-P-01 Body _rev C3_
-100
-AcDbLine
- 10
-2.0
- 20
-0.0
- 30
-0.0
- 11
-2.0
- 21
-3.5
- 31
-0.0
-  0
-LINE
-  5
-59
-330
-17
-100
-AcDbEntity
-  8
-P-01 Body _rev C3_
-100
-AcDbLine
- 10
-6.0
- 20
-0.0
- 30
-0.0
- 11
-2.0
- 21
-0.0
- 31
-0.0
-  0
-LINE
-  5
-5B
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _rev C3_
-100
-AcDbLine
- 10
-5.1
- 20
--1.6
- 30
-0.0
- 11
-2.75
- 21
--1.6
- 31
-0.0
-  0
-LINE
-  5
-5C
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _rev C3_
-100
-AcDbLine
- 10
-5.1
- 20
--3.4999999999999987
- 30
-0.0
- 11
-5.1
- 21
--1.6
  31
 0.0
   0
@@ -3639,19 +3567,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-5.0
+2.55
  20
--3.5
+-0.5
  30
 0.0
  11
-5.1
+6.5
  21
--3.5
+-0.5
  31
 0.0
   0
@@ -3663,19 +3591,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-5.0
+6.5
  20
--4.6
+-0.5
  30
 0.0
  11
-5.0
+6.5
  21
--3.5
+2.0
  31
 0.0
   0
@@ -3687,19 +3615,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-2.75
+6.5
  20
--4.6
+2.0
  30
 0.0
  11
-5.000000000000001
+7.5
  21
--4.6
+2.0
  31
 0.0
   0
@@ -3711,19 +3639,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-2.75
+7.5
  20
--13.6
+2.0
  30
 0.0
  11
-2.75
+7.5
  21
--4.6
+-1.7000000000000002
  31
 0.0
   0
@@ -3735,19 +3663,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-2.3
+7.5
  20
--13.6
+-1.7
  30
 0.0
  11
-2.75
+4.5
  21
--13.6
+-3.2
  31
 0.0
   0
@@ -3759,19 +3687,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-2.3
+4.5
  20
--15.4
+-3.2
  30
 0.0
  11
-2.3
+4.5
  21
--13.6
+-3.500000000000001
  31
 0.0
   0
@@ -3783,19 +3711,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-1.5
+4.5
  20
--15.4
+-3.5
  30
 0.0
  11
-2.3
+8.0
  21
--15.4
+-3.5
  31
 0.0
   0
@@ -3807,19 +3735,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-1.5
+8.0
  20
--16.9
+-3.5
  30
 0.0
  11
-1.5
+8.0
  21
--15.4
+0.0
  31
 0.0
   0
@@ -3831,19 +3759,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--1.5
+8.0
  20
--16.9
+0.0
  30
 0.0
  11
-1.5
+22.6
  21
--16.9
+0.0
  31
 0.0
   0
@@ -3855,19 +3783,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--1.5
+22.6
  20
--15.4
+0.0
  30
 0.0
  11
--1.5
+22.6
  21
--16.9
+-0.9000000000000004
  31
 0.0
   0
@@ -3879,19 +3807,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--2.3
+22.6
  20
--15.4
+-0.9000000000000004
  30
 0.0
  11
--1.5
+9.0
  21
--15.4
+-0.9000000000000004
  31
 0.0
   0
@@ -3903,19 +3831,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--2.3
+9.0
  20
--13.6
+-0.9000000000000004
  30
 0.0
  11
--2.3
+9.0
  21
--15.4
+-9.1
  31
 0.0
   0
@@ -3927,19 +3855,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--2.75
+9.0
  20
--13.6
+-9.1
  30
 0.0
  11
--2.3
+22.6
  21
--13.6
+-9.1
  31
 0.0
   0
@@ -3951,19 +3879,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--2.75
+22.6
  20
--4.6
+-9.1
  30
 0.0
  11
--2.75
+22.6
  21
--13.6
+-10.0
  31
 0.0
   0
@@ -3975,19 +3903,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--5.0
+22.6
  20
--4.6
+-10.0
  30
 0.0
  11
--2.75
+8.0
  21
--4.6
+-10.0
  31
 0.0
   0
@@ -3999,19 +3927,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--5.0
+8.0
  20
--3.5
+-10.0
  30
 0.0
  11
--5.0
+8.0
  21
--4.6
+-6.5
  31
 0.0
   0
@@ -4023,19 +3951,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--5.100000000000001
+8.0
  20
--3.5
+-6.5
  30
 0.0
  11
--5.0
+4.5
  21
--3.5
+-6.5
  31
 0.0
   0
@@ -4047,19 +3975,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--5.1
+4.5
  20
--1.6
+-6.5
  30
 0.0
  11
--5.1
+4.5
  21
--3.499999999999998
+-21.3
  31
 0.0
   0
@@ -4071,19 +3999,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--2.75
+4.5
  20
--1.6
+-21.3
  30
 0.0
  11
--5.1
+-4.5
  21
--1.6
+-21.3
  31
 0.0
   0
@@ -4095,19 +4023,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--2.75
+-4.5
  20
--0.8
+-21.3
  30
 0.0
  11
--2.75
+-4.5
  21
--1.6
+-6.5
  31
 0.0
   0
@@ -4119,19 +4047,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--6.0
+-4.5
  20
--0.8
+-6.5
  30
 0.0
  11
--2.75
+-10.650000000000006
  21
--0.8
+-6.5
  31
 0.0
   0
@@ -4143,79 +4071,7 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
-100
-AcDbLine
- 10
--6.0
- 20
--3.5
- 30
-0.0
- 11
--6.0
- 21
--0.8
- 31
-0.0
-  0
-LINE
-  5
-73
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _rev C3_
-100
-AcDbLine
- 10
--68.0
- 20
--3.5
- 30
-0.0
- 11
--6.0
- 21
--3.5
- 31
-0.0
-  0
-LINE
-  5
-74
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _rev C3_
-100
-AcDbLine
- 10
--68.0
- 20
--43.5
- 30
-0.0
- 11
--68.0
- 21
--3.5
- 31
-0.0
-  0
-LINE
-  5
-75
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
@@ -4233,25 +4089,97 @@ AcDbLine
   0
 LINE
   5
+73
+330
+17
+100
+AcDbEntity
+  8
+P-02 Vane _revC4_
+100
+AcDbLine
+ 10
+-68.0
+ 20
+-43.5
+ 30
+0.0
+ 11
+-68.0
+ 21
+-3.5
+ 31
+0.0
+  0
+LINE
+  5
+74
+330
+17
+100
+AcDbEntity
+  8
+P-02 Vane _revC4_
+100
+AcDbLine
+ 10
+-68.0
+ 20
+-3.5
+ 30
+0.0
+ 11
+-4.5
+ 21
+-3.5
+ 31
+0.0
+  0
+LINE
+  5
+75
+330
+17
+100
+AcDbEntity
+  8
+P-02 Vane _revC4_
+100
+AcDbLine
+ 10
+-4.5
+ 20
+-3.5
+ 30
+0.0
+ 11
+-4.5
+ 21
+-3.2
+ 31
+0.0
+  0
+LINE
+  5
 76
 330
 17
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--5.100000000000001
+-4.5
  20
--6.5
+-3.2000000000000006
  30
 0.0
  11
--10.650000000000006
+-7.499999999999999
  21
--6.5
+-1.700000000000001
  31
 0.0
   0
@@ -4263,19 +4191,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--5.0
+-7.5
  20
--6.600000000000001
+-1.7000000000000002
  30
 0.0
  11
--5.1000000000000005
+-7.5
  21
--6.500000000000001
+2.0
  31
 0.0
   0
@@ -4287,19 +4215,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
--5.0
+-7.5
  20
--18.4
+2.0
  30
 0.0
  11
--5.0
+-6.5
  21
--6.6
+2.0
  31
 0.0
   0
@@ -4311,19 +4239,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-5.0
+-6.5
  20
--18.4
+2.0
  30
 0.0
  11
--5.0
+-6.5
  21
--18.4
+-0.5
  31
 0.0
   0
@@ -4335,19 +4263,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-5.0
+-6.5
  20
--6.6
+-0.5
  30
 0.0
  11
-5.0
+-2.55
  21
--18.4
+-0.5
  31
 0.0
   0
@@ -4359,19 +4287,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-5.099999999999999
+-2.55
  20
--6.500000000000001
+-0.49999999999999994
  30
 0.0
  11
-5.0
+-2.55
  21
--6.6
+0.2
  31
 0.0
   0
@@ -4383,19 +4311,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-8.0
+-2.55
  20
--6.5
+0.2
  30
 0.0
  11
-5.099999999999999
+-2.0
  21
--6.5
+0.2
  31
 0.0
   0
@@ -4407,19 +4335,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-8.0
+-2.0
  20
--10.0
+0.19999999999999996
  30
 0.0
  11
-8.0
+-2.0
  21
--6.5
+-20.3
  31
 0.0
   0
@@ -4431,19 +4359,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-22.6
+-2.0
  20
--10.0
+-20.3
  30
 0.0
  11
-8.0
+2.0
  21
--10.0
+-20.3
  31
 0.0
   0
@@ -4455,19 +4383,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-22.6
+2.0
  20
--9.1
+-20.3
  30
 0.0
  11
-22.6
+2.0
  21
--10.0
+0.20000000000000004
  31
 0.0
   0
@@ -4479,19 +4407,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-9.0
+2.0
  20
--9.1
+0.2
  30
 0.0
  11
-22.6
+2.55
  21
--9.1
+0.2
  31
 0.0
   0
@@ -4503,43 +4431,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-02 Vane _revC4_
 100
 AcDbLine
  10
-9.0
+2.55
  20
--0.9000000000000004
+0.2
  30
 0.0
  11
-9.0
+2.55
  21
--9.1
- 31
-0.0
-  0
-LINE
-  5
-82
-330
-17
-100
-AcDbEntity
-  8
-P-02 Vane _rev C3_
-100
-AcDbLine
- 10
-22.6
- 20
--0.9000000000000004
- 30
-0.0
- 11
-9.0
- 21
--0.9000000000000004
+-0.49999999999999994
  31
 0.0
   0
@@ -4551,19 +4455,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-22.6
+4.0
  20
-0.0
+61.0
  30
 0.0
  11
-22.6
+4.0
  21
--0.9000000000000004
+50.5
  31
 0.0
   0
@@ -4575,19 +4479,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-8.0
+4.0
  20
-0.0
+50.5
  30
 0.0
  11
-22.6
+2.55
  21
-0.0
+50.5
  31
 0.0
   0
@@ -4599,19 +4503,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-8.0
+2.55
  20
--3.5
+50.5
  30
 0.0
  11
-8.0
+2.55
  21
-0.0
+49.8
  31
 0.0
   0
@@ -4623,19 +4527,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-6.0
+2.55
  20
--3.5
+49.8
  30
 0.0
  11
-8.0
+2.0
  21
--3.5
+49.8
  31
 0.0
   0
@@ -4647,19 +4551,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-6.0
+2.0
  20
--0.8
+49.79999999999999
  30
 0.0
  11
-6.0
+2.0
  21
--3.5
+70.3
  31
 0.0
   0
@@ -4671,19 +4575,19 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-2.75
+2.0
  20
--0.8
+70.3
  30
 0.0
  11
-6.0
+-2.0
  21
--0.8
+70.3
  31
 0.0
   0
@@ -4695,19 +4599,43 @@ LINE
 100
 AcDbEntity
   8
-P-02 Vane _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-2.75
+-2.0
  20
--1.6
+70.3
  30
 0.0
  11
-2.75
+-2.0
  21
--0.8
+49.8
+ 31
+0.0
+  0
+LINE
+  5
+8A
+330
+17
+100
+AcDbEntity
+  8
+P-03 Rotor _revC4_
+100
+AcDbLine
+ 10
+-2.0
+ 20
+49.8
+ 30
+0.0
+ 11
+-2.55
+ 21
+49.8
  31
 0.0
   0
@@ -4719,19 +4647,19 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-7.5
+-2.55
  20
-44.0
+49.8
  30
 0.0
  11
-7.5
+-2.55
  21
-40.0
+50.5
  31
 0.0
   0
@@ -4743,19 +4671,19 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-7.5
+-2.55
  20
-40.0
+50.5
  30
 0.0
  11
-6.75
+-4.0
  21
-40.0
+50.5
  31
 0.0
   0
@@ -4767,19 +4695,19 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-6.75
+-4.0
  20
-40.0
+50.5
  30
 0.0
  11
-6.75
+-4.0
  21
-43.0
+61.0
  31
 0.0
   0
@@ -4791,19 +4719,19 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-6.75
+-3.999999999999999
  20
-43.0
+61.0
  30
 0.0
  11
-3.6500000000000004
+-6.499999999999999
  21
-43.0
+63.5
  31
 0.0
   0
@@ -4815,19 +4743,19 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-3.6500000000000004
+-6.5
  20
-43.0
+63.5
  30
 0.0
  11
-3.6500000000000004
+-6.5
  21
-40.0
+71.3
  31
 0.0
   0
@@ -4839,19 +4767,19 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-3.6500000000000004
+-6.5
  20
-40.0
+71.3
  30
 0.0
  11
-2.75
+6.5
  21
-40.0
+71.3
  31
 0.0
   0
@@ -4863,19 +4791,19 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-2.75
+6.5
  20
-40.0
+71.3
  30
 0.0
  11
-2.75
+6.5
  21
-44.0
+68.25
  31
 0.0
   0
@@ -4887,23 +4815,23 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbLine
  10
-2.75
+6.5
  20
-44.0
+68.25
  30
 0.0
  11
-2.3
+25.087228265012058
  21
-44.0
+68.25
  31
 0.0
   0
-LINE
+ARC
   5
 93
 330
@@ -4911,157 +4839,13 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
-100
-AcDbLine
- 10
-2.3
- 20
-44.0
- 30
-0.0
- 11
-2.3
- 21
-67.4
- 31
-0.0
-  0
-LINE
-  5
-94
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _rev C3_
-100
-AcDbLine
- 10
-2.3
- 20
-67.4
- 30
-0.0
- 11
-2.4
- 21
-67.4
- 31
-0.0
-  0
-LINE
-  5
-95
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _rev C3_
-100
-AcDbLine
- 10
-2.4
- 20
-67.4
- 30
-0.0
- 11
-2.4
- 21
-70.5
- 31
-0.0
-  0
-LINE
-  5
-96
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _rev C3_
-100
-AcDbLine
- 10
-2.4
- 20
-70.5
- 30
-0.0
- 11
-6.5
- 21
-70.5
- 31
-0.0
-  0
-LINE
-  5
-97
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _rev C3_
-100
-AcDbLine
- 10
-6.5
- 20
-70.5
- 30
-0.0
- 11
-6.5
- 21
-67.25
- 31
-0.0
-  0
-LINE
-  5
-98
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _rev C3_
-100
-AcDbLine
- 10
-6.5
- 20
-67.25
- 30
-0.0
- 11
-25.087228265012058
- 21
-67.25
- 31
-0.0
-  0
-ARC
-  5
-99
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _rev C3_
+P-03 Rotor _revC4_
 100
 AcDbCircle
  10
 34.0
  20
-66.0
+67.0
  30
 0.0
  40
@@ -5075,25 +4859,141 @@ AcDbArc
   0
 LINE
   5
+94
+330
+17
+100
+AcDbEntity
+  8
+P-03 Rotor _revC4_
+100
+AcDbLine
+ 10
+25.08722826501205
+ 20
+65.75
+ 30
+0.0
+ 11
+6.5
+ 21
+65.75
+ 31
+0.0
+  0
+LINE
+  5
+95
+330
+17
+100
+AcDbEntity
+  8
+P-03 Rotor _revC4_
+100
+AcDbLine
+ 10
+6.5
+ 20
+65.75
+ 30
+0.0
+ 11
+6.5
+ 21
+63.5
+ 31
+0.0
+  0
+LINE
+  5
+96
+330
+17
+100
+AcDbEntity
+  8
+P-03 Rotor _revC4_
+100
+AcDbLine
+ 10
+6.5
+ 20
+63.5
+ 30
+0.0
+ 11
+4.0
+ 21
+61.0
+ 31
+0.0
+  0
+CIRCLE
+  5
+97
+330
+17
+100
+AcDbEntity
+  8
+P-03 Rotor _revC4_
+100
+AcDbCircle
+ 10
+34.0
+ 20
+67.0
+ 30
+0.0
+ 40
+8.200000000000003
+  0
+LINE
+  5
+99
+330
+17
+100
+AcDbEntity
+  8
+Shaft D4x30 h6 1.4301 _vane_
+100
+AcDbLine
+ 10
+2.0
+ 20
+9.7
+ 30
+0.0
+ 11
+2.0
+ 21
+-20.3
+ 31
+0.0
+  0
+LINE
+  5
 9A
 330
 17
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Shaft D4x30 h6 1.4301 _vane_
 100
 AcDbLine
  10
-25.08722826501205
+-2.0
  20
-64.75
+9.7
  30
 0.0
  11
-6.5
+2.0
  21
-64.75
+9.7
  31
 0.0
   0
@@ -5105,19 +5005,19 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Shaft D4x30 h6 1.4301 _vane_
 100
 AcDbLine
  10
-6.5
+-2.0
  20
-64.75
+-20.3
  30
 0.0
  11
-6.5
+-2.0
  21
-61.0
+9.7
  31
 0.0
   0
@@ -5129,43 +5029,19 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Shaft D4x30 h6 1.4301 _vane_
 100
 AcDbLine
  10
-6.5
+2.0
  20
-61.0
+-20.3
  30
 0.0
  11
-4.5
+-2.0
  21
-59.0
- 31
-0.0
-  0
-LINE
-  5
-9D
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _rev C3_
-100
-AcDbLine
- 10
-4.5
- 20
-59.0
- 30
-0.0
- 11
-4.5
- 21
-47.0
+-20.3
  31
 0.0
   0
@@ -5177,23 +5053,23 @@ LINE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
-4.5
+2.0
  20
-47.0
+2.7
  30
 0.0
  11
-7.5
+3.5
  21
-44.0
+2.7
  31
 0.0
   0
-CIRCLE
+LINE
   5
 9F
 330
@@ -5201,17 +5077,21 @@ CIRCLE
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
-AcDbCircle
+AcDbLine
  10
-34.0
+2.0
  20
-66.0
+0.2
  30
 0.0
- 40
-8.200000000000003
+ 11
+2.0
+ 21
+2.7
+ 31
+0.0
   0
 LINE
   5
@@ -5221,19 +5101,19 @@ A0
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
--2.75
+3.5
  20
-44.0
+0.2
  30
 0.0
  11
--2.75
+2.0
  21
-40.0
+0.2
  31
 0.0
   0
@@ -5245,19 +5125,19 @@ A1
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
--2.3
+3.5
  20
-44.0
+2.7
  30
 0.0
  11
--2.75
+3.5
  21
-44.0
+0.20000000000000018
  31
 0.0
   0
@@ -5269,19 +5149,19 @@ A2
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
--2.3
+-3.5
  20
-67.5
+2.7
  30
 0.0
  11
--2.3
+-2.0
  21
-44.0
+2.7
  31
 0.0
   0
@@ -5293,19 +5173,19 @@ A3
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
--1.5
+-3.5
  20
-67.5
+0.20000000000000018
  30
 0.0
  11
--2.3
+-3.5
  21
-67.5
+2.7
  31
 0.0
   0
@@ -5317,19 +5197,19 @@ A4
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
--1.5
+-2.0
  20
-69.0
+0.2
  30
 0.0
  11
--1.5
+-3.5
  21
-67.5
+0.2
  31
 0.0
   0
@@ -5341,43 +5221,19 @@ A5
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 outer _vane_
 100
 AcDbLine
  10
-1.4
+-2.0
  20
-69.0
+2.7
  30
 0.0
  11
--1.5
+-2.0
  21
-69.0
- 31
-0.0
-  0
-LINE
-  5
-A6
-330
-17
-100
-AcDbEntity
-  8
-P-03 Rotor _rev C3_
-100
-AcDbLine
- 10
-1.4
- 20
-70.5
- 30
-0.0
- 11
-1.4
- 21
-69.0
+0.2
  31
 0.0
   0
@@ -5389,19 +5245,19 @@ A7
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
--6.5
+2.0
  20
-70.5
+7.7
  30
 0.0
  11
-1.4
+3.5
  21
-70.5
+7.7
  31
 0.0
   0
@@ -5413,19 +5269,19 @@ A8
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
--6.5
+2.0
  20
-61.0
+5.2
  30
 0.0
  11
--6.5
+2.0
  21
-70.5
+7.7
  31
 0.0
   0
@@ -5437,19 +5293,19 @@ A9
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
--4.499999999999999
+3.5
  20
-59.0
+5.2
  30
 0.0
  11
--6.499999999999999
+2.0
  21
-61.0
+5.2
  31
 0.0
   0
@@ -5461,19 +5317,19 @@ AA
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
--4.5
+3.5
  20
-47.0
+7.7
  30
 0.0
  11
--4.5
+3.5
  21
-59.0
+5.2
  31
 0.0
   0
@@ -5485,19 +5341,19 @@ AB
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
--7.499999999999998
+-3.5
  20
-44.0
+7.7
  30
 0.0
  11
--4.499999999999999
+-2.0
  21
-47.0
+7.7
  31
 0.0
   0
@@ -5509,19 +5365,19 @@ AC
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
--7.5
+-3.5
  20
-40.0
+5.2
  30
 0.0
  11
--7.5
+-3.5
  21
-44.0
+7.7
  31
 0.0
   0
@@ -5533,43 +5389,43 @@ AD
 100
 AcDbEntity
   8
-P-03 Rotor _rev C3_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
--2.75
+-2.0
  20
-40.0
+5.2
  30
 0.0
  11
--7.5
+-3.5
  21
-40.0
+5.2
  31
 0.0
   0
 LINE
   5
-AF
+AE
 330
 17
 100
 AcDbEntity
   8
-Spindle tube 4x2.5x17.5 _1.4401_
+Ball bearing SMR74ZZ 4x7x2.5 inner _vane_
 100
 AcDbLine
  10
-1.25
+-2.0
  20
-3.5
+7.7
  30
 0.0
  11
-2.0
+-2.0
  21
-3.5
+5.2
  31
 0.0
   0
@@ -5581,19 +5437,19 @@ B0
 100
 AcDbEntity
   8
-Spindle tube 4x2.5x17.5 _1.4401_
+Brass sleeve 5x4.1x2 glued _vane_
 100
 AcDbLine
  10
-1.25
+2.0
  20
--14.0
+9.7
  30
 0.0
  11
-1.25
+2.5
  21
-3.5
+9.7
  31
 0.0
   0
@@ -5605,19 +5461,19 @@ B1
 100
 AcDbEntity
   8
-Spindle tube 4x2.5x17.5 _1.4401_
+Brass sleeve 5x4.1x2 glued _vane_
 100
 AcDbLine
  10
 2.0
  20
--14.0
+7.7
  30
 0.0
  11
-1.25
+2.0
  21
--14.0
+9.7
  31
 0.0
   0
@@ -5629,19 +5485,19 @@ B2
 100
 AcDbEntity
   8
-Spindle tube 4x2.5x17.5 _1.4401_
+Brass sleeve 5x4.1x2 glued _vane_
 100
 AcDbLine
  10
-2.0
+2.5
  20
-3.5
+7.7
  30
 0.0
  11
 2.0
  21
--14.0
+7.7
  31
 0.0
   0
@@ -5653,19 +5509,19 @@ B3
 100
 AcDbEntity
   8
-Spindle tube 4x2.5x17.5 _1.4401_
+Brass sleeve 5x4.1x2 glued _vane_
 100
 AcDbLine
  10
--2.0
+2.5
  20
-3.5
+9.7
  30
 0.0
  11
--1.25
+2.5
  21
-3.5
+7.7
  31
 0.0
   0
@@ -5677,19 +5533,19 @@ B4
 100
 AcDbEntity
   8
-Spindle tube 4x2.5x17.5 _1.4401_
+Brass sleeve 5x4.1x2 glued _vane_
 100
 AcDbLine
  10
--2.0
+-2.5
  20
--14.0
+9.7
  30
 0.0
  11
 -2.0
  21
-3.5
+9.7
  31
 0.0
   0
@@ -5701,19 +5557,19 @@ B5
 100
 AcDbEntity
   8
-Spindle tube 4x2.5x17.5 _1.4401_
+Brass sleeve 5x4.1x2 glued _vane_
 100
 AcDbLine
  10
--1.25
+-2.5
  20
--14.0
+7.7
  30
 0.0
  11
--2.0
+-2.5
  21
--14.0
+9.7
  31
 0.0
   0
@@ -5725,43 +5581,43 @@ B6
 100
 AcDbEntity
   8
-Spindle tube 4x2.5x17.5 _1.4401_
+Brass sleeve 5x4.1x2 glued _vane_
 100
 AcDbLine
  10
--1.25
+-2.0
  20
-3.5
+7.7
  30
 0.0
  11
--1.25
+-2.5
  21
--14.0
+7.7
  31
 0.0
   0
 LINE
   5
-B8
+B7
 330
 17
 100
 AcDbEntity
   8
-Pivot pin 2.5x5 cone tip
+Brass sleeve 5x4.1x2 glued _vane_
 100
 AcDbLine
  10
--1.25
+-2.0
  20
--11.0
+9.7
  30
 0.0
  11
-1.25
+-2.0
  21
--11.0
+7.7
  31
 0.0
   0
@@ -5773,19 +5629,19 @@ B9
 100
 AcDbEntity
   8
-Pivot pin 2.5x5 cone tip
+Magnet D4x2 diametric N35 _vane_
 100
 AcDbLine
  10
--1.25
+2.0
  20
--14.9
+11.7
  30
 0.0
  11
--1.25
+2.0
  21
--11.0
+9.7
  31
 0.0
   0
@@ -5797,19 +5653,19 @@ BA
 100
 AcDbEntity
   8
-Pivot pin 2.5x5 cone tip
+Magnet D4x2 diametric N35 _vane_
 100
 AcDbLine
  10
--0.0500000000000005
+-2.0
  20
--16.0
+11.7
  30
 0.0
  11
--1.2500000000000002
+2.0
  21
--14.9
+11.7
  31
 0.0
   0
@@ -5821,19 +5677,19 @@ BB
 100
 AcDbEntity
   8
-Pivot pin 2.5x5 cone tip
+Magnet D4x2 diametric N35 _vane_
 100
 AcDbLine
  10
-0.05
+-2.0
  20
--16.0
+9.7
  30
 0.0
  11
--0.05
+-2.0
  21
--16.0
+11.7
  31
 0.0
   0
@@ -5845,43 +5701,43 @@ BC
 100
 AcDbEntity
   8
-Pivot pin 2.5x5 cone tip
+Magnet D4x2 diametric N35 _vane_
 100
 AcDbLine
  10
-1.25
+2.0
  20
--14.9
+9.7
  30
 0.0
  11
-0.04999999999999982
+-2.0
  21
--16.0
+9.7
  31
 0.0
   0
 LINE
   5
-BD
+BE
 330
 17
 100
 AcDbEntity
   8
-Pivot pin 2.5x5 cone tip
+Shaft D4x30 h6 1.4301 _rotor_
 100
 AcDbLine
  10
-1.25
+2.0
  20
--11.0
+70.3
  30
 0.0
  11
-1.25
+2.0
  21
--14.9
+40.3
  31
 0.0
   0
@@ -5893,19 +5749,19 @@ BF
 100
 AcDbEntity
   8
-Jewel 3x1.5 sapphire _vane_
+Shaft D4x30 h6 1.4301 _rotor_
 100
 AcDbLine
  10
--0.9
+-2.0
  20
--15.4
+70.3
  30
 0.0
  11
-0.0
+2.0
  21
--16.0
+70.3
  31
 0.0
   0
@@ -5917,19 +5773,19 @@ C0
 100
 AcDbEntity
   8
-Jewel 3x1.5 sapphire _vane_
+Shaft D4x30 h6 1.4301 _rotor_
 100
 AcDbLine
  10
--1.5
+-2.0
  20
--15.4
+40.3
  30
 0.0
  11
--0.9
+-2.0
  21
--15.4
+70.3
  31
 0.0
   0
@@ -5941,43 +5797,19 @@ C1
 100
 AcDbEntity
   8
-Jewel 3x1.5 sapphire _vane_
+Shaft D4x30 h6 1.4301 _rotor_
 100
 AcDbLine
  10
--1.5
+2.0
  20
--16.9
+40.3
  30
 0.0
  11
--1.5
+-2.0
  21
--15.4
- 31
-0.0
-  0
-LINE
-  5
-C2
-330
-17
-100
-AcDbEntity
-  8
-Jewel 3x1.5 sapphire _vane_
-100
-AcDbLine
- 10
-1.5
- 20
--16.9
- 30
-0.0
- 11
--1.5
- 21
--16.9
+40.3
  31
 0.0
   0
@@ -5989,19 +5821,19 @@ C3
 100
 AcDbEntity
   8
-Jewel 3x1.5 sapphire _vane_
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
 100
 AcDbLine
  10
-1.5
+2.0
  20
--15.4
+49.8
  30
 0.0
  11
-1.5
+3.5
  21
--16.9
+49.8
  31
 0.0
   0
@@ -6013,19 +5845,19 @@ C4
 100
 AcDbEntity
   8
-Jewel 3x1.5 sapphire _vane_
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
 100
 AcDbLine
  10
-0.9
+2.0
  20
--15.4
+47.3
  30
 0.0
  11
-1.5
+2.0
  21
--15.4
+49.8
  31
 0.0
   0
@@ -6037,19 +5869,43 @@ C5
 100
 AcDbEntity
   8
-Jewel 3x1.5 sapphire _vane_
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
 100
 AcDbLine
  10
-0.0
+3.5
  20
--16.0
+47.3
  30
 0.0
  11
-0.9000000000000001
+2.0
  21
--15.4
+47.3
+ 31
+0.0
+  0
+LINE
+  5
+C6
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
+100
+AcDbLine
+ 10
+3.5
+ 20
+49.8
+ 30
+0.0
+ 11
+3.5
+ 21
+47.3
  31
 0.0
   0
@@ -6061,19 +5917,19 @@ C7
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _1 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
 100
 AcDbLine
  10
-2.0
+-3.5
  20
--5.6
+49.8
  30
 0.0
  11
-2.75
+-2.0
  21
--5.6
+49.8
  31
 0.0
   0
@@ -6085,19 +5941,19 @@ C8
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _1 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
 100
 AcDbLine
  10
-2.0
+-3.5
  20
--9.6
+47.3
  30
 0.0
  11
-2.0
+-3.5
  21
--5.6
+49.8
  31
 0.0
   0
@@ -6109,19 +5965,19 @@ C9
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _1 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
 100
 AcDbLine
  10
-2.75
+-2.0
  20
--9.6
+47.3
  30
 0.0
  11
-2.0
+-3.5
  21
--9.6
+47.3
  31
 0.0
   0
@@ -6133,43 +5989,19 @@ CA
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _1 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 outer _rotor_
 100
 AcDbLine
  10
-2.75
+-2.0
  20
--5.6
- 30
-0.0
- 11
-2.75
- 21
--9.6
- 31
-0.0
-  0
-LINE
-  5
-CB
-330
-17
-100
-AcDbEntity
-  8
-Sleeve iglidur 4x5.5x4 _1 _vane_
-100
-AcDbLine
- 10
--2.75
- 20
--5.6
+49.8
  30
 0.0
  11
 -2.0
  21
--5.6
+47.3
  31
 0.0
   0
@@ -6181,19 +6013,19 @@ CC
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _1 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
 100
 AcDbLine
  10
--2.75
+2.0
  20
--9.6
+44.8
  30
 0.0
  11
--2.75
+3.5
  21
--5.6
+44.8
  31
 0.0
   0
@@ -6205,19 +6037,19 @@ CD
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _1 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
 100
 AcDbLine
  10
--2.0
+2.0
  20
--9.6
+42.3
  30
 0.0
  11
--2.75
+2.0
  21
--9.6
+44.8
  31
 0.0
   0
@@ -6229,19 +6061,43 @@ CE
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _1 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
 100
 AcDbLine
  10
--2.0
+3.5
  20
--5.6
+42.3
  30
 0.0
  11
--2.0
+2.0
  21
--9.6
+42.3
+ 31
+0.0
+  0
+LINE
+  5
+CF
+330
+17
+100
+AcDbEntity
+  8
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
+100
+AcDbLine
+ 10
+3.5
+ 20
+44.8
+ 30
+0.0
+ 11
+3.5
+ 21
+42.3
  31
 0.0
   0
@@ -6253,19 +6109,19 @@ D0
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _2 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
 100
 AcDbLine
  10
-2.0
+-3.5
  20
--9.6
+44.8
  30
 0.0
  11
-2.75
+-2.0
  21
--9.6
+44.8
  31
 0.0
   0
@@ -6277,19 +6133,19 @@ D1
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _2 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
 100
 AcDbLine
  10
-2.0
+-3.5
  20
--13.6
+42.3
  30
 0.0
  11
-2.0
+-3.5
  21
--9.6
+44.8
  31
 0.0
   0
@@ -6301,19 +6157,19 @@ D2
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _2 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
 100
 AcDbLine
  10
-2.75
+-2.0
  20
--13.6
+42.3
  30
 0.0
  11
-2.0
+-3.5
  21
--13.6
+42.3
  31
 0.0
   0
@@ -6325,43 +6181,19 @@ D3
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _2 _vane_
+Ball bearing SMR74ZZ 4x7x2.5 inner _rotor_
 100
 AcDbLine
  10
-2.75
+-2.0
  20
--9.6
- 30
-0.0
- 11
-2.75
- 21
--13.6
- 31
-0.0
-  0
-LINE
-  5
-D4
-330
-17
-100
-AcDbEntity
-  8
-Sleeve iglidur 4x5.5x4 _2 _vane_
-100
-AcDbLine
- 10
--2.75
- 20
--9.6
+44.8
  30
 0.0
  11
 -2.0
  21
--9.6
+42.3
  31
 0.0
   0
@@ -6373,19 +6205,19 @@ D5
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _2 _vane_
+Brass sleeve 5x4.1x2 glued _rotor_
 100
 AcDbLine
  10
--2.75
+2.0
  20
--13.6
+42.3
  30
 0.0
  11
--2.75
+2.5
  21
--9.6
+42.3
  31
 0.0
   0
@@ -6397,19 +6229,19 @@ D6
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _2 _vane_
+Brass sleeve 5x4.1x2 glued _rotor_
 100
 AcDbLine
  10
--2.0
+2.0
  20
--13.6
+40.3
  30
 0.0
  11
--2.75
+2.0
  21
--13.6
+42.3
  31
 0.0
   0
@@ -6421,19 +6253,43 @@ D7
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _2 _vane_
+Brass sleeve 5x4.1x2 glued _rotor_
 100
 AcDbLine
  10
--2.0
+2.5
  20
--9.6
+40.3
  30
 0.0
  11
--2.0
+2.0
  21
--13.6
+40.3
+ 31
+0.0
+  0
+LINE
+  5
+D8
+330
+17
+100
+AcDbEntity
+  8
+Brass sleeve 5x4.1x2 glued _rotor_
+100
+AcDbLine
+ 10
+2.5
+ 20
+42.3
+ 30
+0.0
+ 11
+2.5
+ 21
+40.3
  31
 0.0
   0
@@ -6445,19 +6301,19 @@ D9
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _3 _rotor_
+Brass sleeve 5x4.1x2 glued _rotor_
 100
 AcDbLine
  10
-2.0
+-2.5
  20
-44.0
+42.3
  30
 0.0
  11
-2.75
+-2.0
  21
-44.0
+42.3
  31
 0.0
   0
@@ -6469,19 +6325,19 @@ DA
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _3 _rotor_
+Brass sleeve 5x4.1x2 glued _rotor_
 100
 AcDbLine
  10
-2.0
+-2.5
  20
-40.0
+40.3
  30
 0.0
  11
-2.0
+-2.5
  21
-44.0
+42.3
  31
 0.0
   0
@@ -6493,19 +6349,19 @@ DB
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _3 _rotor_
+Brass sleeve 5x4.1x2 glued _rotor_
 100
 AcDbLine
  10
-2.75
+-2.0
  20
-40.0
+40.3
  30
 0.0
  11
-2.0
+-2.5
  21
-40.0
+40.3
  31
 0.0
   0
@@ -6517,43 +6373,19 @@ DC
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _3 _rotor_
+Brass sleeve 5x4.1x2 glued _rotor_
 100
 AcDbLine
  10
-2.75
+-2.0
  20
-44.0
- 30
-0.0
- 11
-2.75
- 21
-40.0
- 31
-0.0
-  0
-LINE
-  5
-DD
-330
-17
-100
-AcDbEntity
-  8
-Sleeve iglidur 4x5.5x4 _3 _rotor_
-100
-AcDbLine
- 10
--2.75
- 20
-44.0
+42.3
  30
 0.0
  11
 -2.0
  21
-44.0
+40.3
  31
 0.0
   0
@@ -6565,19 +6397,19 @@ DE
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _3 _rotor_
+Magnet D4x2 diametric N35 _rotor_
 100
 AcDbLine
  10
--2.75
+2.0
  20
-40.0
+40.3
  30
 0.0
  11
--2.75
+2.0
  21
-44.0
+38.3
  31
 0.0
   0
@@ -6589,19 +6421,19 @@ DF
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _3 _rotor_
+Magnet D4x2 diametric N35 _rotor_
 100
 AcDbLine
  10
 -2.0
  20
-40.0
+40.3
  30
 0.0
  11
--2.75
+2.0
  21
-40.0
+40.3
  31
 0.0
   0
@@ -6613,43 +6445,43 @@ E0
 100
 AcDbEntity
   8
-Sleeve iglidur 4x5.5x4 _3 _rotor_
+Magnet D4x2 diametric N35 _rotor_
 100
 AcDbLine
  10
 -2.0
  20
-44.0
+38.3
  30
 0.0
  11
 -2.0
  21
-40.0
+40.3
  31
 0.0
   0
 LINE
   5
-E2
+E1
 330
 17
 100
 AcDbEntity
   8
-Thrust washer iglidur 4.2_8x0.8
+Magnet D4x2 diametric N35 _rotor_
 100
 AcDbLine
  10
-2.1
+2.0
  20
-0.0
+38.3
  30
 0.0
  11
-4.0
+-2.0
  21
-0.0
+38.3
  31
 0.0
   0
@@ -6661,19 +6493,19 @@ E3
 100
 AcDbEntity
   8
-Thrust washer iglidur 4.2_8x0.8
+Brass counterweight D8x13.6 _vane_
 100
 AcDbLine
  10
-2.1
+22.6
  20
--0.8
+-1.0
  30
 0.0
  11
-2.1
+22.6
  21
-0.0
+-9.0
  31
 0.0
   0
@@ -6685,19 +6517,19 @@ E4
 100
 AcDbEntity
   8
-Thrust washer iglidur 4.2_8x0.8
+Brass counterweight D8x13.6 _vane_
 100
 AcDbLine
  10
-4.0
+9.0
  20
--0.8
+-1.0
  30
 0.0
  11
-2.1
+22.6
  21
--0.8
+-1.0
  31
 0.0
   0
@@ -6709,19 +6541,19 @@ E5
 100
 AcDbEntity
   8
-Thrust washer iglidur 4.2_8x0.8
+Brass counterweight D8x13.6 _vane_
 100
 AcDbLine
  10
-4.0
+9.0
  20
-0.0
+-9.0
  30
 0.0
  11
-4.0
+9.0
  21
--0.8
+-1.0
  31
 0.0
   0
@@ -6733,67 +6565,19 @@ E6
 100
 AcDbEntity
   8
-Thrust washer iglidur 4.2_8x0.8
+Brass counterweight D8x13.6 _vane_
 100
 AcDbLine
  10
--4.0
+22.6
  20
-0.0
+-9.0
  30
 0.0
  11
--2.1
+9.0
  21
-0.0
- 31
-0.0
-  0
-LINE
-  5
-E7
-330
-17
-100
-AcDbEntity
-  8
-Thrust washer iglidur 4.2_8x0.8
-100
-AcDbLine
- 10
--4.0
- 20
--0.8
- 30
-0.0
- 11
--4.0
- 21
-0.0
- 31
-0.0
-  0
-LINE
-  5
-E8
-330
-17
-100
-AcDbEntity
-  8
-Thrust washer iglidur 4.2_8x0.8
-100
-AcDbLine
- 10
--2.1
- 20
--0.8
- 30
-0.0
- 11
--4.0
- 21
--0.8
+-9.0
  31
 0.0
   0
@@ -6805,19 +6589,43 @@ E9
 100
 AcDbEntity
   8
-Thrust washer iglidur 4.2_8x0.8
+TMAG5273A2 SOT-23-6 _vane angle_ X-Z axes_
 100
 AcDbLine
  10
--2.1
+0.8000000000000002
  20
-0.0
+13.399999999999999
  30
 0.0
  11
--2.1
- 21
 -0.8
+ 21
+13.399999999999999
+ 31
+0.0
+  0
+LINE
+  5
+EA
+330
+17
+100
+AcDbEntity
+  8
+TMAG5273A2 SOT-23-6 _vane angle_ X-Z axes_
+100
+AcDbLine
+ 10
+0.8
+ 20
+16.3
+ 30
+0.0
+ 11
+0.8
+ 21
+13.399999999999999
  31
 0.0
   0
@@ -6829,19 +6637,19 @@ EB
 100
 AcDbEntity
   8
-Ring magnet 10x5x3 diametric _vane_
+TMAG5273A2 SOT-23-6 _vane angle_ X-Z axes_
 100
 AcDbLine
  10
-2.5
+-0.8
  20
--1.6
+16.3
  30
 0.0
  11
-5.0
+0.8000000000000002
  21
--1.6
+16.3
  31
 0.0
   0
@@ -6853,67 +6661,19 @@ EC
 100
 AcDbEntity
   8
-Ring magnet 10x5x3 diametric _vane_
+TMAG5273A2 SOT-23-6 _vane angle_ X-Z axes_
 100
 AcDbLine
  10
-2.5
+-0.8
  20
--4.6
+13.399999999999999
  30
 0.0
  11
-2.5
+-0.8
  21
--1.6
- 31
-0.0
-  0
-LINE
-  5
-ED
-330
-17
-100
-AcDbEntity
-  8
-Ring magnet 10x5x3 diametric _vane_
-100
-AcDbLine
- 10
-5.0
- 20
--4.6
- 30
-0.0
- 11
-2.5
- 21
--4.6
- 31
-0.0
-  0
-LINE
-  5
-EE
-330
-17
-100
-AcDbEntity
-  8
-Ring magnet 10x5x3 diametric _vane_
-100
-AcDbLine
- 10
-5.0
- 20
--1.6
- 30
-0.0
- 11
-5.0
- 21
--4.6
+16.3
  31
 0.0
   0
@@ -6925,19 +6685,19 @@ EF
 100
 AcDbEntity
   8
-Ring magnet 10x5x3 diametric _vane_
+E73-2G4M08S1C _antenna end up_
 100
 AcDbLine
  10
--5.0
+6.5
  20
--1.6
+16.6
  30
 0.0
  11
--2.5
+-6.5
  21
--1.6
+16.6
  31
 0.0
   0
@@ -6949,19 +6709,19 @@ F0
 100
 AcDbEntity
   8
-Ring magnet 10x5x3 diametric _vane_
+E73-2G4M08S1C _antenna end up_
 100
 AcDbLine
  10
--5.0
+6.5
  20
--4.6
+34.6
  30
 0.0
  11
--5.0
+6.5
  21
--1.6
+16.6
  31
 0.0
   0
@@ -6973,19 +6733,19 @@ F1
 100
 AcDbEntity
   8
-Ring magnet 10x5x3 diametric _vane_
+E73-2G4M08S1C _antenna end up_
 100
 AcDbLine
  10
--2.5
+-6.5
  20
--4.6
+34.6
  30
 0.0
  11
--5.0
+6.5
  21
--4.6
+34.6
  31
 0.0
   0
@@ -6997,19 +6757,19 @@ F2
 100
 AcDbEntity
   8
-Ring magnet 10x5x3 diametric _vane_
+E73-2G4M08S1C _antenna end up_
 100
 AcDbLine
  10
--2.5
+-6.5
  20
--1.6
+16.6
  30
 0.0
  11
--2.5
+-6.5
  21
--4.6
+34.6
  31
 0.0
   0
@@ -7021,19 +6781,19 @@ F4
 100
 AcDbEntity
   8
-Speed magnet D3x3 N52 axial _rotor_
+Mast rod 8x6 _shown 150_
 100
 AcDbLine
  10
-6.7
+-137.93009000929462
  20
-43.0
+111.09807621135329
  30
 0.0
  11
-6.7
+-137.43009000929462
  21
-40.0
+111.96410161513774
  31
 0.0
   0
@@ -7045,19 +6805,19 @@ F5
 100
 AcDbEntity
   8
-Speed magnet D3x3 N52 axial _rotor_
+Mast rod 8x6 _shown 150_
 100
 AcDbLine
  10
-3.7
+-8.026279441628827
  20
-43.0
+36.098076211353316
  30
 0.0
  11
-6.699999999999999
+-137.93009000929464
  21
-43.0
+111.0980762113533
  31
 0.0
   0
@@ -7069,19 +6829,19 @@ F6
 100
 AcDbEntity
   8
-Speed magnet D3x3 N52 axial _rotor_
+Mast rod 8x6 _shown 150_
 100
 AcDbLine
  10
-3.7
+-7.526279441628827
  20
-40.0
+36.96410161513775
  30
 0.0
  11
-3.7
+-8.026279441628827
  21
-43.0
+36.098076211353316
  31
 0.0
   0
@@ -7093,19 +6853,43 @@ F7
 100
 AcDbEntity
   8
-Speed magnet D3x3 N52 axial _rotor_
+Mast rod 8x6 _shown 150_
 100
 AcDbLine
  10
-6.699999999999999
+-137.43009000929464
  20
-40.0
+111.96410161513774
  30
 0.0
  11
-3.7
+-7.5262794416288274
  21
-40.0
+36.96410161513776
+ 31
+0.0
+  0
+LINE
+  5
+F8
+330
+17
+100
+AcDbEntity
+  8
+Mast rod 8x6 _shown 150_
+100
+AcDbLine
+ 10
+-11.026279441628825
+ 20
+30.901923788646684
+ 30
+0.0
+ 11
+-11.526279441628825
+ 21
+30.035898384862243
  31
 0.0
   0
@@ -7117,19 +6901,19 @@ F9
 100
 AcDbEntity
   8
-Rotor shaft D4 cone tip down _1.4034 hardened_
+Mast rod 8x6 _shown 150_
 100
 AcDbLine
  10
-2.0
+-140.93009000929464
  20
-66.0
+105.90192378864667
  30
 0.0
  11
-2.0
+-11.026279441628827
  21
-35.7
+30.901923788646684
  31
 0.0
   0
@@ -7141,19 +6925,19 @@ FA
 100
 AcDbEntity
   8
-Rotor shaft D4 cone tip down _1.4034 hardened_
+Mast rod 8x6 _shown 150_
 100
 AcDbLine
  10
-0.04999999999999982
+-141.43009000929462
  20
-68.1
+105.03589838486222
  30
 0.0
  11
-2.0
+-140.93009000929462
  21
-66.0
+105.90192378864666
  31
 0.0
   0
@@ -7165,1027 +6949,19 @@ FB
 100
 AcDbEntity
   8
-Rotor shaft D4 cone tip down _1.4034 hardened_
-100
-AcDbLine
- 10
--0.05
- 20
-68.1
- 30
-0.0
- 11
-0.05
- 21
-68.1
- 31
-0.0
-  0
-LINE
-  5
-FC
-330
-17
-100
-AcDbEntity
-  8
-Rotor shaft D4 cone tip down _1.4034 hardened_
-100
-AcDbLine
- 10
--1.9999999999999993
- 20
-66.0
- 30
-0.0
- 11
--0.04999999999999902
- 21
-68.1
- 31
-0.0
-  0
-LINE
-  5
-FD
-330
-17
-100
-AcDbEntity
-  8
-Rotor shaft D4 cone tip down _1.4034 hardened_
-100
-AcDbLine
- 10
--2.0
- 20
-35.7
- 30
-0.0
- 11
--2.0
- 21
-66.0
- 31
-0.0
-  0
-LINE
-  5
-FE
-330
-17
-100
-AcDbEntity
-  8
-Rotor shaft D4 cone tip down _1.4034 hardened_
-100
-AcDbLine
- 10
-2.0
- 20
-35.7
- 30
-0.0
- 11
--2.0
- 21
-35.7
- 31
-0.0
-  0
-LINE
-  5
-100
-330
-17
-100
-AcDbEntity
-  8
-Jewel 3x1.5 sapphire _rotor_
-100
-AcDbLine
- 10
--1.5
- 20
-69.0
- 30
-0.0
- 11
-1.5
- 21
-69.0
- 31
-0.0
-  0
-LINE
-  5
-101
-330
-17
-100
-AcDbEntity
-  8
-Jewel 3x1.5 sapphire _rotor_
-100
-AcDbLine
- 10
--1.5
- 20
-67.5
- 30
-0.0
- 11
--1.5
- 21
-69.0
- 31
-0.0
-  0
-LINE
-  5
-102
-330
-17
-100
-AcDbEntity
-  8
-Jewel 3x1.5 sapphire _rotor_
-100
-AcDbLine
- 10
--0.9
- 20
-67.5
- 30
-0.0
- 11
--1.5
- 21
-67.5
- 31
-0.0
-  0
-LINE
-  5
-103
-330
-17
-100
-AcDbEntity
-  8
-Jewel 3x1.5 sapphire _rotor_
-100
-AcDbLine
- 10
-0.0
- 20
-68.1
- 30
-0.0
- 11
--0.8999999999999999
- 21
-67.5
- 31
-0.0
-  0
-LINE
-  5
-104
-330
-17
-100
-AcDbEntity
-  8
-Jewel 3x1.5 sapphire _rotor_
-100
-AcDbLine
- 10
-0.9
- 20
-67.5
- 30
-0.0
- 11
--1.1102230246251565e-16
- 21
-68.1
- 31
-0.0
-  0
-LINE
-  5
-105
-330
-17
-100
-AcDbEntity
-  8
-Jewel 3x1.5 sapphire _rotor_
-100
-AcDbLine
- 10
-1.5
- 20
-67.5
- 30
-0.0
- 11
-0.9
- 21
-67.5
- 31
-0.0
-  0
-LINE
-  5
-106
-330
-17
-100
-AcDbEntity
-  8
-Jewel 3x1.5 sapphire _rotor_
-100
-AcDbLine
- 10
-1.5
- 20
-69.0
- 30
-0.0
- 11
-1.5
- 21
-67.5
- 31
-0.0
-  0
-LINE
-  5
-108
-330
-17
-100
-AcDbEntity
-  8
-Brass counterweight D8x13.6 _vane_
-100
-AcDbLine
- 10
-22.6
- 20
--1.0
- 30
-0.0
- 11
-22.6
- 21
--9.0
- 31
-0.0
-  0
-LINE
-  5
-109
-330
-17
-100
-AcDbEntity
-  8
-Brass counterweight D8x13.6 _vane_
-100
-AcDbLine
- 10
-9.0
- 20
--1.0
- 30
-0.0
- 11
-22.6
- 21
--1.0
- 31
-0.0
-  0
-LINE
-  5
-10A
-330
-17
-100
-AcDbEntity
-  8
-Brass counterweight D8x13.6 _vane_
-100
-AcDbLine
- 10
-9.0
- 20
--9.0
- 30
-0.0
- 11
-9.0
- 21
--1.0
- 31
-0.0
-  0
-LINE
-  5
-10B
-330
-17
-100
-AcDbEntity
-  8
-Brass counterweight D8x13.6 _vane_
-100
-AcDbLine
- 10
-22.6
- 20
--9.0
- 30
-0.0
- 11
-9.0
- 21
--9.0
- 31
-0.0
-  0
-LINE
-  5
-10D
-330
-17
-100
-AcDbEntity
-  8
-PCB-01 sensor disc D9.2x0.8
-100
-AcDbLine
- 10
-4.6
- 20
-6.45
- 30
-0.0
- 11
-4.6
- 21
-5.65
- 31
-0.0
-  0
-LINE
-  5
-10E
-330
-17
-100
-AcDbEntity
-  8
-PCB-01 sensor disc D9.2x0.8
-100
-AcDbLine
- 10
--4.6
- 20
-6.45
- 30
-0.0
- 11
-4.6
- 21
-6.45
- 31
-0.0
-  0
-LINE
-  5
-10F
-330
-17
-100
-AcDbEntity
-  8
-PCB-01 sensor disc D9.2x0.8
-100
-AcDbLine
- 10
--4.6
- 20
-5.65
- 30
-0.0
- 11
--4.6
- 21
-6.45
- 31
-0.0
-  0
-LINE
-  5
-110
-330
-17
-100
-AcDbEntity
-  8
-PCB-01 sensor disc D9.2x0.8
-100
-AcDbLine
- 10
-4.6
- 20
-5.65
- 30
-0.0
- 11
--4.6
- 21
-5.65
- 31
-0.0
-  0
-LINE
-  5
-112
-330
-17
-100
-AcDbEntity
-  8
-TMAG5273 SOT-23-6 _vane angle_
-100
-AcDbLine
- 10
-1.4499999999999997
- 20
-4.2
- 30
-0.0
- 11
--1.45
- 21
-4.2
- 31
-0.0
-  0
-LINE
-  5
-113
-330
-17
-100
-AcDbEntity
-  8
-TMAG5273 SOT-23-6 _vane angle_
-100
-AcDbLine
- 10
-1.45
- 20
-5.65
- 30
-0.0
- 11
-1.45
- 21
-4.2
- 31
-0.0
-  0
-LINE
-  5
-114
-330
-17
-100
-AcDbEntity
-  8
-TMAG5273 SOT-23-6 _vane angle_
-100
-AcDbLine
- 10
--1.45
- 20
-5.65
- 30
-0.0
- 11
-1.4499999999999997
- 21
-5.65
- 31
-0.0
-  0
-LINE
-  5
-115
-330
-17
-100
-AcDbEntity
-  8
-TMAG5273 SOT-23-6 _vane angle_
-100
-AcDbLine
- 10
--1.45
- 20
-4.2
- 30
-0.0
- 11
--1.45
- 21
-5.65
- 31
-0.0
-  0
-LINE
-  5
-117
-330
-17
-100
-AcDbEntity
-  8
-PCB-05 speed board 5.1x5x0.8
-100
-AcDbLine
- 10
-6.6
- 20
-34.2
- 30
-0.0
- 11
-1.5
- 21
-34.2
- 31
-0.0
-  0
-LINE
-  5
-118
-330
-17
-100
-AcDbEntity
-  8
-PCB-05 speed board 5.1x5x0.8
-100
-AcDbLine
- 10
-6.6
- 20
-35.0
- 30
-0.0
- 11
-6.6
- 21
-34.2
- 31
-0.0
-  0
-LINE
-  5
-119
-330
-17
-100
-AcDbEntity
-  8
-PCB-05 speed board 5.1x5x0.8
-100
-AcDbLine
- 10
-1.5
- 20
-35.0
- 30
-0.0
- 11
-6.6
- 21
-35.0
- 31
-0.0
-  0
-LINE
-  5
-11A
-330
-17
-100
-AcDbEntity
-  8
-PCB-05 speed board 5.1x5x0.8
-100
-AcDbLine
- 10
-1.5
- 20
-34.2
- 30
-0.0
- 11
-1.5
- 21
-35.0
- 31
-0.0
-  0
-LINE
-  5
-11C
-330
-17
-100
-AcDbEntity
-  8
-DRV5032 X2SON _rotor speed_
-100
-AcDbLine
- 10
-5.9
- 20
-33.8
- 30
-0.0
- 11
-4.5
- 21
-33.8
- 31
-0.0
-  0
-LINE
-  5
-11D
-330
-17
-100
-AcDbEntity
-  8
-DRV5032 X2SON _rotor speed_
-100
-AcDbLine
- 10
-5.9
- 20
-34.2
- 30
-0.0
- 11
-5.9
- 21
-33.8
- 31
-0.0
-  0
-LINE
-  5
-11E
-330
-17
-100
-AcDbEntity
-  8
-DRV5032 X2SON _rotor speed_
-100
-AcDbLine
- 10
-4.5
- 20
-34.2
- 30
-0.0
- 11
-5.9
- 21
-34.2
- 31
-0.0
-  0
-LINE
-  5
-11F
-330
-17
-100
-AcDbEntity
-  8
-DRV5032 X2SON _rotor speed_
-100
-AcDbLine
- 10
-4.5
- 20
-33.8
- 30
-0.0
- 11
-4.5
- 21
-34.2
- 31
-0.0
-  0
-LINE
-  5
-122
-330
-17
-100
-AcDbEntity
-  8
-E73-2G4M08S1C _antenna end up_
-100
-AcDbLine
- 10
-6.5
- 20
-13.0
- 30
-0.0
- 11
--6.5
- 21
-13.0
- 31
-0.0
-  0
-LINE
-  5
-123
-330
-17
-100
-AcDbEntity
-  8
-E73-2G4M08S1C _antenna end up_
-100
-AcDbLine
- 10
-6.5
- 20
-31.0
- 30
-0.0
- 11
-6.5
- 21
-13.0
- 31
-0.0
-  0
-LINE
-  5
-124
-330
-17
-100
-AcDbEntity
-  8
-E73-2G4M08S1C _antenna end up_
-100
-AcDbLine
- 10
--6.5
- 20
-31.0
- 30
-0.0
- 11
-6.5
- 21
-31.0
- 31
-0.0
-  0
-LINE
-  5
-125
-330
-17
-100
-AcDbEntity
-  8
-E73-2G4M08S1C _antenna end up_
-100
-AcDbLine
- 10
--6.5
- 20
-13.0
- 30
-0.0
- 11
--6.5
- 21
-31.0
- 31
-0.0
-  0
-LINE
-  5
-127
-330
-17
-100
-AcDbEntity
-  8
 Mast rod 8x6 _shown 150_
 100
 AcDbLine
  10
--136.80425698437486
+-11.526279441628827
  20
-110.44807621135331
+30.035898384862247
  30
 0.0
  11
--136.30425698437486
+-141.43009000929464
  21
-111.31410161513773
- 31
-0.0
-  0
-LINE
-  5
-128
-330
-17
-100
-AcDbEntity
-  8
-Mast rod 8x6 _shown 150_
-100
-AcDbLine
- 10
--6.9004464167090545
- 20
-35.44807621135332
- 30
-0.0
- 11
--136.80425698437486
- 21
-110.44807621135331
- 31
-0.0
-  0
-LINE
-  5
-129
-330
-17
-100
-AcDbEntity
-  8
-Mast rod 8x6 _shown 150_
-100
-AcDbLine
- 10
--6.400446416709057
- 20
-36.31410161513776
- 30
-0.0
- 11
--6.900446416709056
- 21
-35.44807621135332
- 31
-0.0
-  0
-LINE
-  5
-12A
-330
-17
-100
-AcDbEntity
-  8
-Mast rod 8x6 _shown 150_
-100
-AcDbLine
- 10
--136.30425698437486
- 20
-111.31410161513773
- 30
-0.0
- 11
--6.400446416709056
- 21
-36.31410161513776
- 31
-0.0
-  0
-LINE
-  5
-12B
-330
-17
-100
-AcDbEntity
-  8
-Mast rod 8x6 _shown 150_
-100
-AcDbLine
- 10
--9.900446416709055
- 20
-30.251923788646685
- 30
-0.0
- 11
--10.400446416709055
- 21
-29.385898384862244
- 31
-0.0
-  0
-LINE
-  5
-12C
-330
-17
-100
-AcDbEntity
-  8
-Mast rod 8x6 _shown 150_
-100
-AcDbLine
- 10
--139.80425698437486
- 20
-105.25192378864668
- 30
-0.0
- 11
--9.900446416709055
- 21
-30.251923788646685
- 31
-0.0
-  0
-LINE
-  5
-12D
-330
-17
-100
-AcDbEntity
-  8
-Mast rod 8x6 _shown 150_
-100
-AcDbLine
- 10
--140.30425698437486
- 20
-104.38589838486222
- 30
-0.0
- 11
--139.80425698437486
- 21
-105.25192378864668
- 31
-0.0
-  0
-LINE
-  5
-12E
-330
-17
-100
-AcDbEntity
-  8
-Mast rod 8x6 _shown 150_
-100
-AcDbLine
- 10
--10.400446416709055
- 20
-29.385898384862248
- 30
-0.0
- 11
--140.30425698437486
- 21
-104.38589838486222
+105.03589838486224
  31
 0.0
   0
@@ -9201,7 +7977,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-132
+FF
   0
 DICTIONARYVAR
   5
@@ -9213,11 +7989,11 @@ DictionaryVariables
 280
 0
   1
-1.4.1 @ 2026-12-13T07:33:01.496819+00:00
+1.4.1 @ 2026-12-13T09:29:56.531962+00:00
   0
 DICTIONARYVAR
   5
-132
+FF
 330
 2D
 100
@@ -9225,7 +8001,7 @@ DictionaryVariables
 280
 0
   1
-1.4.1 @ 2026-12-13T07:33:01.877468+00:00
+1.4.1 @ 2026-12-13T09:29:56.915468+00:00
   0
 ENDSEC
   0
