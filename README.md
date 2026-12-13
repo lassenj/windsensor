@@ -75,7 +75,7 @@ both sensors on the E73 carrier.
   in the 3D model.
 - **PCB-03 layout** (base, 16 × 16 mm for now) is done the same way, DRC clean.
 - The base housing, ordering the boards and the firmware are next.
-- **Cost estimate:** about 71 USD per sensor when building five, about 203 USD for a single
+- **Cost estimate:** about 74 USD per sensor when building five, about 217 USD for a single
   one (PCB orders, set-up fees and shipping are fixed) – see [`bom/`](bom/).
 
 <img src="docs/images/pcb04_revC1_front_back.png" alt="PCB-04 head board, front and back" height="300">

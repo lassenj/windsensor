@@ -95,7 +95,21 @@ Steps:
      sides with a via at every GND pad and in the exposed pad. The six wire pads (1.5 mm) are on the back,
      labelled: SUN+/− top left, HEAD+/− (rod cable) top right, CELL+/− bottom right (seen from the back).
      Tracks 0.2 mm.
-6. [ ] Order (JLCPCB: PCB-04 0.8 mm, PCB-03 1.6 mm, one-sided assembly each), bring-up
+6. [ ] Order (JLCPCB: PCB-04 0.8 mm, PCB-03 1.6 mm, one-sided assembly each), bring-up.
+   Order files ready (2026-12-13), made by [`tools/jlc_fab.py`](tools/jlc_fab.py) in `PCB-0*/fab/`:
+   `*_gerbers.zip` (copper, mask, paste, silk, outline, drill), `*_bom_jlc.csv` and `*_cpl_jlc.csv` (placement).
+   - PCB-04: JLCPCB fits the **back** (10 parts: LIS2DW12, BME280, passives). By hand: E73 and TMAG5273
+     (front, from LCSC) and the TMR latch U3 (back; LCSC doesn't stock it – DigiKey/Mouser). Board 0.8 mm.
+   - PCB-03: JLCPCB fits the **front** (13 parts). Board 1.6 mm.
+   - LCSC numbers set for the ICs (E73 C356849, TMAG5273A1 C3716049, LIS2DW12 C189624, BME280 C92489,
+     BQ25504 C2876746), 100 nF (C1525) and the inductor (Taiyo Yuden CBC3225T220MR, 22 µH, 620 mA, C90320).
+     The other passives are left for JLCPCB's BOM tool to match by value; check its choices, and that the
+     10 nF CREF (PCB-03 C5) is C0G.
+   - In JLCPCB's placement preview, check the rotation of every IC (their reel orientation can differ from
+     KiCad's).
+   - **Before ordering:** check the TMR latch's pin-out (assumed 1 VCC, 2 OUT, 3 GND, as MDT's TMR13xx) and
+     sensing direction (assumed along the board's x) against the datasheet of the part actually bought; the
+     datasheets couldn't be fetched here.
 
 Risks:
 - **Antenna near metal:** the E73 antenna is 5–8 mm from the M4 bolt, nut and bearings of the vane unit; the
@@ -117,6 +131,7 @@ Rev B board set (PCB-01 sensor disc, PCB-02 Hall strip, PCB-03 main, 5-core cabl
 | `tools/kilayout.py` | shared layout steps: place, route, GND fill, DRC with schematic parity, clean-up |
 | `tools/kisch.py` | small KiCad schematic writer used by the scripts |
 | `tools/kipcb.py` | small 2-layer grid router used by the layouts |
+| `tools/jlc_fab.py` → `PCB-0*/fab/` | JLCPCB order files: Gerbers + drill (zip), assembly BOM, placement |
 | `tools/board_png.py`, `tools/drc_summary.py` | board picture from a KiCad PDF plot; short DRC report |
 | `calc/` | magnet field and power budget |
 
@@ -128,6 +143,8 @@ python PCB-04_head/pcb04_head.py
 python PCB-03_base/pcb03_base.py
 "%KICAD_DIR%/bin/python.exe" PCB-04_head/layout.py
 "%KICAD_DIR%/bin/python.exe" PCB-03_base/layout.py
+python tools/jlc_fab.py PCB-04_head
+python tools/jlc_fab.py PCB-03_base
 ```
 
 `kicad-cli` needs a writable documents folder; if it crashes on start, set `KICAD_DOCUMENTS_HOME` to any folder.

@@ -38,12 +38,12 @@ def build():
             {"VIN_DC": "VSOLAR", "LBST": "LBST", "VSTOR": "VSTOR", "VBAT": "VCELL", "VRDIV": "VRDIV",
              "VBAT_OV": "OV", "VBAT_UV": "UV", "VOC_SAMP": "VOC", "VREF_SAMP": "VREF", "OT_PROG": "GND",
              "OK_HYST": "GND", "OK_PROG": "GND", "1": "GND", "13": "GND", "AVSS": "GND", "PAD": "GND"},
-            nc=["VBAT_OK"], fields={"MPN": "BQ25504RGTR"})
+            nc=["VBAT_OK"], fields={"MPN": "BQ25504RGTR", "LCSC": "C2876746"})
     s.place(L, "L1", "22u", (101.6, 76.2), {"1": "VSOLAR", "2": "LBST"}, "Inductor_SMD:L_1210_3225Metric",
-            fields={"Note": "22 uH, Isat >= 300 mA (230 mA peak), low DCR"})
+            fields={"MPN": "CBC3225T220MR", "LCSC": "C90320", "Note": "22 uH, 620 mA rated (>= 300 mA needed, 230 mA peak), 351 mOhm"})
     s.place(C, "C1", "4u7", (86.36, 111.76), {"1": "VSOLAR", "2": "GND"}, C0603, fields={"Note": "CIN at VIN_DC"})
     s.place(C, "C2", "4u7", (198.12, 81.28), {"1": "VSTOR", "2": "GND"}, C0603, fields={"Note": "CSTOR"})
-    s.place(C, "C3", "100n", (208.28, 81.28), {"1": "VSTOR", "2": "GND"}, C0402)
+    s.place(C, "C3", "100n", (208.28, 81.28), {"1": "VSTOR", "2": "GND"}, C0402, fields={"MPN": "CL05B104KO5NNNC", "LCSC": "C1525"})
     s.place(C, "C4", "10n", (218.44, 81.28), {"1": "VSTOR", "2": "GND"}, C0402, fields={"Note": "CBYP, at pins 15/13"})
     s.place(C, "C5", "10n", (86.36, 132.08), {"1": "VREF", "2": "GND"}, C0402, fields={"Note": "CREF, C0G low leakage"})
     for ref, val, a, b in [("R1", ROC2, "VSOLAR", "VOC"), ("R2", ROC1, "VOC", "GND"), ("R3", ROV2, "VRDIV", "OV"),

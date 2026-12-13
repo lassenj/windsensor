@@ -25,12 +25,12 @@ How the columns are meant:
 | mast | 12.00 | 24.00 | 4.80 |
 | base | 9.00 | 45.00 | 9.00 |
 | consumables | 20.00 | 20.00 | 4.00 |
-| PCB-04 parts | 19.94 | 70.42 | 14.09 |
+| PCB-04 parts | 18.32 | 70.12 | 14.03 |
 | PCB-03 parts | 7.43 | 18.58 | 3.72 |
-| PCB-04 fab | 22.68 | 22.68 | 4.54 |
-| PCB-03 fab | 25.68 | 25.68 | 5.14 |
-| shipping | 25.00 | 25.00 | 5.00 |
-| **Total (USD)** | **203** | **356** | **71** |
+| PCB-04 fab | 19.68 | 19.68 | 3.94 |
+| PCB-03 fab | 34.68 | 34.68 | 6.94 |
+| shipping | 35.00 | 35.00 | 7.00 |
+| **Total (USD)** | **217** | **372** | **74** |
 
 | Group | Qty | Part | LCSC | Unit | Per sensor | Note |
 |---|---:|---|---|---:|---:|---|
@@ -50,17 +50,17 @@ How the columns are meant:
 | base | 1 | mast-top mount, screws (not designed yet) |  | 2.00 | 2.00 |  |
 | consumables | 1 | epoxy (slow), neutral-cure silicone, PTFE vent sticker |  | 1.00 | 4.00 | epoxy ~6, silicone ~6, vent stickers ~8 |
 | PCB-04 parts | 1 | 10u C_0603_1608Metric |  | 0.02 | 0.02 | C1; JLCPCB assembly |
-| PCB-04 parts | 5 | 100n C_0402_1005Metric |  | 0.01 | 0.03 | C2 C5 C6 C7 C8; JLCPCB assembly |
+| PCB-04 parts | 5 | 100n C_0402_1005Metric | C1525 | 0.01 | 0.03 | C2 C5 C6 C7 C8; JLCPCB assembly |
 | PCB-04 parts | 2 | 4k7 R_0402_1005Metric |  | 0.01 | 0.01 | R1 R2; JLCPCB assembly |
 | PCB-04 parts | 1 | E73-2G4M08S1C E73-2G4M08S1C | C356849 | 7.59 | 7.59 | U1; hand-soldered (buy from LCSC) |
 | PCB-04 parts | 1 | TMAG5273A1QDBVR SOT-23-6 | C3716049 | 0.64 | 0.64 | U2; hand-soldered (buy from LCSC) |
-| PCB-04 parts | 1 | TMR1215S SOT-23-3 |  | 1.50 | 1.50 | U3; JLCPCB assembly |
-| PCB-04 parts | 1 | LIS2DW12 LGA-12_2x2mm_P0.5mm |  | 1.00 | 1.00 | U4; JLCPCB assembly |
+| PCB-04 parts | 1 | TMR1215S SOT-23-3 |  | 1.50 | 1.50 | U3; hand-soldered (buy from LCSC) |
+| PCB-04 parts | 1 | LIS2DW12 LGA-12_2x2mm_P0.5mm | C189624 | 0.94 | 0.94 | U4; JLCPCB assembly |
 | PCB-04 parts | 1 | BME280 Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering | C92489 | 3.30 | 3.30 | U5; JLCPCB assembly |
 | PCB-03 parts | 2 | 4u7 C_0603_1608Metric |  | 0.01 | 0.02 | C1 C2; JLCPCB assembly |
-| PCB-03 parts | 1 | 100n C_0402_1005Metric |  | 0.01 | 0.01 | C3; JLCPCB assembly |
+| PCB-03 parts | 1 | 100n C_0402_1005Metric | C1525 | 0.01 | 0.01 | C3; JLCPCB assembly |
 | PCB-03 parts | 2 | 10n C_0402_1005Metric |  | 0.01 | 0.01 | C4 C5; JLCPCB assembly |
-| PCB-03 parts | 1 | 22u L_1210_3225Metric |  | 0.30 | 0.30 | L1; JLCPCB assembly |
+| PCB-03 parts | 1 | 22u L_1210_3225Metric | C90320 | 0.30 | 0.30 | L1; JLCPCB assembly |
 | PCB-03 parts | 1 | 4.3M R_0402_1005Metric |  | 0.01 | 0.01 | R1; JLCPCB assembly |
 | PCB-03 parts | 1 | 15M R_0402_1005Metric |  | 0.01 | 0.01 | R2; JLCPCB assembly |
 | PCB-03 parts | 2 | 4.64M R_0402_1005Metric |  | 0.01 | 0.02 | R3 R6; JLCPCB assembly |
@@ -69,31 +69,36 @@ How the columns are meant:
 | PCB-04 fab | 1 | PCB 2 layers, 0.8 mm, 5 pcs |  | 4.00 | 0.80 | small board; 0.8 mm may add a little |
 | PCB-04 fab | 1 | Economic assembly set-up (one side: the back) |  | 8.18 | 1.64 | TMAG5273 and E73 on the front: by hand |
 | PCB-04 fab | 1 | stencil |  | 1.50 | 0.30 |  |
-| PCB-04 fab | 1 | extended-part loading fee, 3 parts (TMR, LIS2DW12, BME280) |  | 9.00 | 1.80 | 1.50-3 USD each depending on JLCPCB's current rate |
+| PCB-04 fab | 1 | extended-part loading fee, 2 parts (LIS2DW12, BME280) |  | 6.00 | 1.20 | 1.50-3 USD each depending on JLCPCB's current rate |
 | PCB-03 fab | 1 | PCB 2 layers, 1.6 mm, 16 x 16 mm, 5 pcs |  | 4.00 | 0.80 |  |
 | PCB-03 fab | 1 | Economic assembly set-up |  | 8.18 | 1.64 |  |
 | PCB-03 fab | 1 | stencil |  | 1.50 | 0.30 |  |
-| PCB-03 fab | 1 | extended-part loading fee, ~4 parts (BQ25504, inductor, M-ohm resistors) |  | 12.00 | 2.40 |  |
+| PCB-03 fab | 1 | extended-part loading fee, ~7 parts (BQ25504, inductor, 4 M-ohm values, C0G 10n) |  | 21.00 | 4.20 |  |
 | shipping | 1 | JLCPCB (boards) + LCSC (E73, TMAG5273), economy |  | 25.00 | 5.00 | very variable |
+| shipping | 1 | DigiKey/Mouser (TMR latch), small order |  | 10.00 | 2.00 | or add it to a larger order |
 <!-- BOM:END -->
 
 ## Where the money goes
 - **Bearings** (4 stainless SMR74ZZ, ~11 USD per sensor) and the **E73 module** (~7.60 USD) are the two biggest
   single items. Cheaper stainless bearings from marketplaces exist (1–1.50 USD), but quality varies; the bearing
   friction decides the low-wind start-up (backlog).
-- **Fixed costs dominate a single build:** PCB orders, set-up and loading fees and shipping are ~73 USD whether
+- **Fixed costs dominate a single build:** PCB orders, set-up and loading fees and shipping are ~89 USD whether
   you build one sensor or five.
 - **BQ25504** stock at LCSC goes up and down (0–few hundred, 3.30–7.30 USD); check before ordering. Mouser/DigiKey
   carry it too.
 
 ## Assembly split
-- JLCPCB (Economic assembly, one side): the back of PCB-04 (TMR latch, LIS2DW12, BME280, passives) and PCB-03.
+- JLCPCB (Economic assembly, one side): the back of PCB-04 (LIS2DW12, BME280, passives) and the front of PCB-03.
+  Order files: `electronics/PCB-0*/fab/` (see the electronics README, step 6).
 - By hand: the **TMAG5273** (SOT-23-6) and the **E73** (castellated edge pads) on the front of PCB-04 – both bought
-  from LCSC. This keeps PCB-04 a one-sided assembly order; JLCPCB can also fit the front side (Standard assembly,
-  higher set-up fee).
+  from LCSC – and the **TMR latch** (SOT-23-3) on the back of PCB-04: LCSC doesn't stock it, it comes from
+  DigiKey/Mouser (TMR1215S or LF11215TMR).
 
 ## Still to fill in
-- LCSC numbers for the TMR latch, LIS2DW12 and the passives; choose the BQ25504 inductor (22 µH, ≥ 300 mA).
+- LCSC numbers for the plain passives (10 µF, 4.7 µF, 10 nF, 4.7 kΩ, the 4.3–15 MΩ 1 % dividers): left empty on
+  purpose – JLCPCB's BOM tool proposes parts by value and footprint; check each. The 4.3/4.64/5.36/15 MΩ 1 % 0402
+  values are rare; if JLCPCB has none, use the nearest stocked values and recompute the thresholds in
+  `pcb03_base.py`.
 - Real prices for the cell, solar cells, carbon tube and the base once it is designed.
 
 Sources (2026-12-13): [E73 at LCSC](https://www.lcsc.com/product-image/C356849.html),

@@ -22,6 +22,7 @@ LIB = {s.lib_id: s for s in make_lib.SYMBOLS}
 R, C = k.load_lib_symbol("Device", "R"), k.load_lib_symbol("Device", "C")
 TP = k.load_lib_symbol("Connector", "TestPoint")
 R0402, C0402, C0603 = "Resistor_SMD:R_0402_1005Metric", "Capacitor_SMD:C_0402_1005Metric", "Capacitor_SMD:C_0603_1608Metric"
+C100N = {"MPN": "CL05B104KO5NNNC", "LCSC": "C1525"}   # 100 nF 16 V X7R 0402, JLCPCB basic part
 
 # nRF52840 pin use (E73 edge pads), chosen for the layout: SDA and SCL on the two pads next to the antenna end,
 # straight below the TMAG5273 tracks in the board-edge strips. P0.10 is NFC2: firmware sets UICR NFCPINS to GPIO.
@@ -40,27 +41,27 @@ def build():
     s.place(LIB["tern:E73-2G4M08S1C"], "U1", "E73-2G4M08S1C", (81.28, 101.6), u1_conn, nc=u1_nc,
             fields={"MPN": "E73-2G4M08S1C", "LCSC": "C356849"})
     s.place(C, "C1", "10u", (40.64, 60.96), {"1": "VBAT", "2": "GND"}, C0603, fields={"Note": "bulk, at U1 VDD"})
-    s.place(C, "C2", "100n", (50.8, 60.96), {"1": "VBAT", "2": "GND"}, C0402, fields={"Note": "at U1 VDD"})
+    s.place(C, "C2", "100n", (50.8, 60.96), {"1": "VBAT", "2": "GND"}, C0402, fields={"Note": "at U1 VDD", **C100N})
     # ---------------- vane angle: TMAG5273A1 at the top edge, on the axis
     s.place(k.load_lib_symbol("Sensor_Magnetic", "TMAG5273x1QDBV"), "U2", "TMAG5273A1QDBVR", (180.34, 60.96),
             {"VCC": "VBAT", "GND": "GND", "TEST": "GND", "SCL": "SCL", "SDA": "SDA"}, nc=["~{INT}"],
-            fields={"MPN": "TMAG5273A1QDBVR", "Note": "Hall elements on the axis, 1.15 mm below the board top edge; polled, INT not used"})
-    s.place(C, "C5", "100n", (200.66, 60.96), {"1": "VBAT", "2": "GND"}, C0402)
+            fields={"MPN": "TMAG5273A1QDBVR", "LCSC": "C3716049", "Note": "Hall elements on the axis, 1.15 mm below the board top edge; polled, INT not used"})
+    s.place(C, "C5", "100n", (200.66, 60.96), {"1": "VBAT", "2": "GND"}, C0402, fields=C100N)
     # ---------------- rotor: TMR bipolar latch at the bottom edge, on the axis
     s.place(LIB["tern:TMR_Latch_SOT23"], "U3", "TMR1215S", (180.34, 160.02), {"VCC": "VBAT", "GND": "GND", "OUT": "ROTOR"},
             fields={"MPN": "TMR1215S (MDT) or LF11215TMR (Littelfuse) - check pin-out",
                     "Note": "on the axis, 1 mm above the board bottom edge; sensing axis = board X"})
-    s.place(C, "C6", "100n", (200.66, 160.02), {"1": "VBAT", "2": "GND"}, C0402)
+    s.place(C, "C6", "100n", (200.66, 160.02), {"1": "VBAT", "2": "GND"}, C0402, fields=C100N)
     # ---------------- accelerometer (heel, pitch) and air sensor, back side
     s.place(LIB["tern:LIS2DW12"], "U4", "LIS2DW12", (180.34, 106.68),
             {"VDD": "VBAT", "VDD_IO": "VBAT", "CS": "VBAT", "SDO/SA0": "VBAT", "RES": "GND", "6": "GND", "8": "GND",
              "SDA": "SDA", "SCL": "SCL", "INT1": "ACC_INT"}, nc=["INT2", "NC"],
-            fields={"MPN": "LIS2DW12TR", "Note": "I2C 0x19 (SA0 high)"})
-    s.place(C, "C7", "100n", (205.74, 101.6), {"1": "VBAT", "2": "GND"}, C0402)
+            fields={"MPN": "LIS2DW12TR", "LCSC": "C189624", "Note": "I2C 0x19 (SA0 high)"})
+    s.place(C, "C7", "100n", (205.74, 101.6), {"1": "VBAT", "2": "GND"}, C0402, fields=C100N)
     s.place(k.load_lib_symbol("Sensor", "BME280"), "U5", "BME280", (264.16, 106.68),
             {"VDD": "VBAT", "VDDIO": "VBAT", "1": "GND", "7": "GND", "CSB": "VBAT", "SDO": "GND", "SDI": "SDA", "SCK": "SCL"},
-            fields={"MPN": "BME280", "Note": "I2C 0x76 (SDO low); near the vent"})
-    s.place(C, "C8", "100n", (287.02, 101.6), {"1": "VBAT", "2": "GND"}, C0402)
+            fields={"MPN": "BME280", "LCSC": "C92489", "Note": "I2C 0x76 (SDO low); near the vent"})
+    s.place(C, "C8", "100n", (287.02, 101.6), {"1": "VBAT", "2": "GND"}, C0402, fields=C100N)
     # ---------------- I2C pull-ups
     s.place(R, "R1", "4k7", (139.7, 58.42), {"1": "VBAT", "2": "SDA"}, R0402)
     s.place(R, "R2", "4k7", (149.86, 58.42), {"1": "VBAT", "2": "SCL"}, R0402)

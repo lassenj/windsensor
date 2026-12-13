@@ -22,11 +22,11 @@ JLC_MIN_ASSEMBLED = 2           # JLCPCB assembles at least 2 of them
 ELEC_PRICE = {
     "E73-2G4M08S1C": (7.59, "C356849", "lcsc_e73", False),
     "TMAG5273A1QDBVR": (0.64, "C3716049", "lcsc_tmag", False),
-    "TMR1215S": (1.50, "", "est", True),
-    "LIS2DW12": (1.00, "", "est", True),
+    "TMR1215S": (1.50, "", "est", False),     # not at LCSC: DigiKey/Mouser (TMR1215S or LF11215TMR), by hand
+    "LIS2DW12": (0.94, "C189624", "lcsc_lis", True),
     "BME280": (3.30, "C92489", "lcsc_bme", True),
     "BQ25504RGTR": (3.32, "C2876746", "lcsc_bq", True),
-    "22u": (0.30, "", "est", True),
+    "22u": (0.30, "C90320", "est", True),      # Taiyo Yuden CBC3225T220MR
     "10u": (0.02, "", "est", True), "4u7": (0.01, "", "est", True), "100n": (0.005, "", "est", True),
     "10n": (0.005, "", "est", True), "4k7": (0.005, "", "est", True),
 }
@@ -60,19 +60,22 @@ FAB = [
     ("PCB-04", "PCB 2 layers, 0.8 mm, 5 pcs", 4.00, "est", "small board; 0.8 mm may add a little"),
     ("PCB-04", "Economic assembly set-up (one side: the back)", 8.18, "jlc_pcba", "TMAG5273 and E73 on the front: by hand"),
     ("PCB-04", "stencil", 1.50, "est", ""),
-    ("PCB-04", "extended-part loading fee, 3 parts (TMR, LIS2DW12, BME280)", 3 * 3.00, "jlc_pcba",
+    ("PCB-04", "extended-part loading fee, 2 parts (LIS2DW12, BME280)", 2 * 3.00, "jlc_pcba",
      "1.50-3 USD each depending on JLCPCB's current rate"),
     ("PCB-03", "PCB 2 layers, 1.6 mm, 16 x 16 mm, 5 pcs", 4.00, "est", ""),
     ("PCB-03", "Economic assembly set-up", 8.18, "jlc_pcba", ""),
     ("PCB-03", "stencil", 1.50, "est", ""),
-    ("PCB-03", "extended-part loading fee, ~4 parts (BQ25504, inductor, M-ohm resistors)", 4 * 3.00, "jlc_pcba", ""),
+    ("PCB-03", "extended-part loading fee, ~7 parts (BQ25504, inductor, 4 M-ohm values, C0G 10n)", 7 * 3.00,
+     "jlc_pcba", ""),
     ("shipping", "JLCPCB (boards) + LCSC (E73, TMAG5273), economy", 25.00, "est", "very variable"),
+    ("shipping", "DigiKey/Mouser (TMR latch), small order", 10.00, "est", "or add it to a larger order"),
 ]
 
 SOURCES = {
     "lcsc_e73": "https://www.lcsc.com/product-image/C356849.html",
     "lcsc_tmag": "https://www.lcsc.com/product-detail/C3716049.html",
     "lcsc_bme": "https://jlcpcb.com/partdetail/BoschSensortec-BME280/C92489",
+    "lcsc_lis": "https://www.lcsc.com/product-detail/C189624.html",
     "lcsc_bq": "https://jlcpcb.com/partdetail/TexasInstruments-BQ25504RGTR/C2876746",
     "wych": "https://wychbearings.co.uk/smf74zz_ezo_miniature_bearing_shielded.html",
     "jlc_pcba": "https://jlcpcb.com/help/article/pcb-assembly-price",

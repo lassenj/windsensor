@@ -15,17 +15,17 @@ base,1,"solar cells for the base lid, ~0.3-0.5 W",,,3.0,3.0,15.0,3.0,est.,size d
 base,1,"mast-top mount, screws (not designed yet)",,,2.0,2.0,10.0,2.0,est.,
 consumables,1,"epoxy (slow), neutral-cure silicone, PTFE vent sticker",,,1.0,20.0,20.0,4.0,est.,"epoxy ~6, silicone ~6, vent stickers ~8"
 PCB-04 parts,1,10u C_0603_1608Metric,,,0.02,0.04,0.1,0.02,est.,C1; JLCPCB assembly
-PCB-04 parts,5,100n C_0402_1005Metric,,,0.005,0.05,0.12,0.03,est.,C2 C5 C6 C7 C8; JLCPCB assembly
+PCB-04 parts,5,100n C_0402_1005Metric,CL05B104KO5NNNC,C1525,0.005,0.05,0.12,0.03,est.,C2 C5 C6 C7 C8; JLCPCB assembly
 PCB-04 parts,2,4k7 R_0402_1005Metric,,,0.005,0.02,0.05,0.01,est.,R1 R2; JLCPCB assembly
 PCB-04 parts,1,E73-2G4M08S1C E73-2G4M08S1C,E73-2G4M08S1C,C356849,7.59,7.59,37.95,7.59,https://www.lcsc.com/product-image/C356849.html,U1; hand-soldered (buy from LCSC)
 PCB-04 parts,1,TMAG5273A1QDBVR SOT-23-6,TMAG5273A1QDBVR,C3716049,0.64,0.64,3.2,0.64,https://www.lcsc.com/product-detail/C3716049.html,U2; hand-soldered (buy from LCSC)
-PCB-04 parts,1,TMR1215S SOT-23-3,TMR1215S (MDT) or LF11215TMR (Littelfuse) - check pin-out,,1.5,3.0,7.5,1.5,est.,U3; JLCPCB assembly
-PCB-04 parts,1,LIS2DW12 LGA-12_2x2mm_P0.5mm,LIS2DW12TR,,1.0,2.0,5.0,1.0,est.,U4; JLCPCB assembly
+PCB-04 parts,1,TMR1215S SOT-23-3,TMR1215S (MDT) or LF11215TMR (Littelfuse) - check pin-out,,1.5,1.5,7.5,1.5,est.,U3; hand-soldered (buy from LCSC)
+PCB-04 parts,1,LIS2DW12 LGA-12_2x2mm_P0.5mm,LIS2DW12TR,C189624,0.94,1.88,4.7,0.94,https://www.lcsc.com/product-detail/C189624.html,U4; JLCPCB assembly
 PCB-04 parts,1,BME280 Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering,BME280,C92489,3.3,6.6,16.5,3.3,https://jlcpcb.com/partdetail/BoschSensortec-BME280/C92489,U5; JLCPCB assembly
 PCB-03 parts,2,4u7 C_0603_1608Metric,,,0.01,0.04,0.1,0.02,est.,C1 C2; JLCPCB assembly
-PCB-03 parts,1,100n C_0402_1005Metric,,,0.005,0.01,0.03,0.01,est.,C3; JLCPCB assembly
+PCB-03 parts,1,100n C_0402_1005Metric,CL05B104KO5NNNC,C1525,0.005,0.01,0.03,0.01,est.,C3; JLCPCB assembly
 PCB-03 parts,2,10n C_0402_1005Metric,,,0.005,0.02,0.05,0.01,est.,C4 C5; JLCPCB assembly
-PCB-03 parts,1,22u L_1210_3225Metric,,,0.3,0.6,1.5,0.3,est.,L1; JLCPCB assembly
+PCB-03 parts,1,22u L_1210_3225Metric,CBC3225T220MR,C90320,0.3,0.6,1.5,0.3,est.,L1; JLCPCB assembly
 PCB-03 parts,1,4.3M R_0402_1005Metric,,,0.01,0.02,0.05,0.01,est.,R1; JLCPCB assembly
 PCB-03 parts,1,15M R_0402_1005Metric,,,0.01,0.02,0.05,0.01,est.,R2; JLCPCB assembly
 PCB-03 parts,2,4.64M R_0402_1005Metric,,,0.01,0.04,0.1,0.02,est.,R3 R6; JLCPCB assembly
@@ -34,9 +34,10 @@ PCB-03 parts,1,BQ25504RGTR VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm,BQ25504RGTR,C2
 PCB-04 fab,1,"PCB 2 layers, 0.8 mm, 5 pcs",,,4.0,4.0,4.0,0.8,est.,small board; 0.8 mm may add a little
 PCB-04 fab,1,Economic assembly set-up (one side: the back),,,8.18,8.18,8.18,1.64,https://jlcpcb.com/help/article/pcb-assembly-price,TMAG5273 and E73 on the front: by hand
 PCB-04 fab,1,stencil,,,1.5,1.5,1.5,0.3,est.,
-PCB-04 fab,1,"extended-part loading fee, 3 parts (TMR, LIS2DW12, BME280)",,,9.0,9.0,9.0,1.8,https://jlcpcb.com/help/article/pcb-assembly-price,1.50-3 USD each depending on JLCPCB's current rate
+PCB-04 fab,1,"extended-part loading fee, 2 parts (LIS2DW12, BME280)",,,6.0,6.0,6.0,1.2,https://jlcpcb.com/help/article/pcb-assembly-price,1.50-3 USD each depending on JLCPCB's current rate
 PCB-03 fab,1,"PCB 2 layers, 1.6 mm, 16 x 16 mm, 5 pcs",,,4.0,4.0,4.0,0.8,est.,
 PCB-03 fab,1,Economic assembly set-up,,,8.18,8.18,8.18,1.64,https://jlcpcb.com/help/article/pcb-assembly-price,
 PCB-03 fab,1,stencil,,,1.5,1.5,1.5,0.3,est.,
-PCB-03 fab,1,"extended-part loading fee, ~4 parts (BQ25504, inductor, M-ohm resistors)",,,12.0,12.0,12.0,2.4,https://jlcpcb.com/help/article/pcb-assembly-price,
+PCB-03 fab,1,"extended-part loading fee, ~7 parts (BQ25504, inductor, 4 M-ohm values, C0G 10n)",,,21.0,21.0,21.0,4.2,https://jlcpcb.com/help/article/pcb-assembly-price,
 shipping,1,"JLCPCB (boards) + LCSC (E73, TMAG5273), economy",,,25.0,25.0,25.0,5.0,est.,very variable
+shipping,1,"DigiKey/Mouser (TMR latch), small order",,,10.0,10.0,10.0,2.0,est.,or add it to a larger order

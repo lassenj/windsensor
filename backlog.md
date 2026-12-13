@@ -46,8 +46,10 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
 - [x] Layout PCB-04 head (KiCad 10, placed and routed by script, DRC clean)
 - [x] Fit check of PCB-04 in the 3D model (board STEP + E73 3.0 mm): no interference
 - [x] Layout PCB-03 base (16 × 16 provisional, DRC clean)
-- [ ] **Create PCB** – step 6 of the plan: order; PCB-03 size and pad positions once the base housing exists;
-      LCSC part numbers; TMR latch pin-out and sensing direction from its datasheet; inductor for the BQ25504
+- [x] JLCPCB order files for both boards (`tools/jlc_fab.py`: Gerbers, BOM, CPL); LCSC numbers for the ICs,
+      100 nF and the inductor (Taiyo Yuden CBC3225T220MR, C90320)
+- [ ] **Create PCB** – step 6 of the plan: order; before that: TMR latch pin-out and sensing direction from its
+      datasheet (not readable here), PCB-03 size and pad positions once the base housing exists
 - [ ] **Test PCB** – bring-up, current consumption in sleep and while advertising, harvester start-up from an
       empty cell, sensor readings against a reference
 - [ ] RF test: BLE range from the masthead (halyard test, nRF dongle / nRF Connect), Coded PHY
@@ -62,7 +64,7 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
       (NMEA 0183/2000, SignalK, Wi-Fi); housing, power from the boat supply
 
 ## Documentation
-- [x] Bill of materials and cost estimate (`bom/`): ~71 USD per sensor in a batch of 5, ~203 USD for a single one
-- [ ] BOM: LCSC numbers for TMR latch, LIS2DW12, passives, BQ25504 inductor; real prices for cell, solar, base
+- [x] Bill of materials and cost estimate (`bom/`): ~74 USD per sensor in a batch of 5, ~217 USD for a single one
+- [ ] BOM: real prices for cell, solar, base; plain passives are matched by JLCPCB's BOM tool
 - [x] Assembly guide with rendered pictures (`assembly/README.md`)
 - [ ] Installation guide (photos of a real build), calibration procedure
