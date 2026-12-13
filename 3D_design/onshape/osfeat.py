@@ -54,8 +54,7 @@ class Studio:
                              "yCenter": c[1] * MM, "xDir": 1.0, "yDir": 0.0, "clockwise": False},
                 "isConstruction": False}
 
-    def sketch(self, name, plane="Front", polys=(), circles=(), lines=(), construction=()):
-        """polys: closed point lists (mm); circles: (centre, r); lines/construction: (p, q)."""
+    def _entities(self, polys=(), circles=(), lines=(), construction=()):
         ents, k = [], 0
         for poly in polys:
             for i in range(len(poly)):
@@ -67,6 +66,11 @@ class Studio:
             ents.append(self._line(f"l{i}", p, q))
         for i, (p, q) in enumerate(construction):
             ents.append(self._line(f"x{i}", p, q, True))
+        return ents
+
+    def sketch(self, name, plane="Front", polys=(), circles=(), lines=(), construction=()):
+        """polys: closed point lists (mm); circles: (centre, r); lines/construction: (p, q)."""
+        ents = self._entities(polys, circles, lines, construction)
         f = {"btType": "BTMSketch-151", "featureType": "newSketch", "name": name, "suppressed": False,
              "parameters": [{"btType": "BTMParameterQueryList-148", "parameterId": "sketchPlane",
                              "queries": [{"btType": "BTMIndividualQuery-138", "deterministicIds": [PLANE[plane]]}]}],
@@ -96,7 +100,7 @@ class Studio:
                  {"btType": "BTMParameterBoolean-144", "value": True, "parameterId": "fullRevolve"}]}
         return self.add(f)
 
-    def extrude(self, name, sketch_id, depth_mm, op="REMOVE", symmetric=False, opposite=False):
+    def extrude(self, name, sketch_id, depth_mm, op="REMOVE", symmetric=False, opposite=False, start_offset=None):
         f = {"btType": "BTMFeature-134", "featureType": "extrude", "name": name, "suppressed": False, "namespace": "",
              "parameters": [
                  {"btType": "BTMParameterEnum-145", "enumName": "ExtendedToolBodyType", "value": "SOLID", "parameterId": "bodyType"},
@@ -107,7 +111,65 @@ class Studio:
                  {"btType": "BTMParameterQuantity-147", "expression": f"{depth_mm} mm", "parameterId": "depth"},
                  {"btType": "BTMParameterBoolean-144", "value": symmetric, "parameterId": "symmetric"},
                  {"btType": "BTMParameterBoolean-144", "value": opposite, "parameterId": "oppositeDirection"}]}
+        if start_offset:   # offset the start plane along the extrude direction
+            f["parameters"] += [
+                {"btType": "BTMParameterBoolean-144", "value": True, "parameterId": "startOffset"},
+                {"btType": "BTMParameterEnum-145", "enumName": "StartOffsetType", "value": "BLIND", "parameterId": "startOffsetBound"},
+                {"btType": "BTMParameterQuantity-147", "expression": f"{start_offset} mm", "parameterId": "startOffsetDistance"},
+                {"btType": "BTMParameterBoolean-144", "value": opposite, "parameterId": "startOffsetOppositeDirection"}]
         return self.add(f)
+
+    # ---------- in-place edits (keep feature and part identity) ----------
+    def feature(self, name_or_id):
+        for f in self.features():
+            if name_or_id in (f["featureId"], f["name"]):
+                return f
+        raise KeyError(name_or_id)
+
+    def update(self, f):
+        r = o.call("POST", f"{self.base}/features/featureid/{f['featureId']}",
+                   {"btType": "BTFeatureDefinitionCall-1406", "feature": f})
+        st = r.get("featureState", {}).get("featureStatus")
+        print(f"  ~ {f['name']:<36} {st}")
+        if st not in ("OK", "INFO"):
+            raise RuntimeError(f"update {f['name']} -> {st}")
+        return r
+
+    def update_sketch(self, name_or_id, new_name=None, **geom):
+        f = self.feature(name_or_id)
+        f["entities"] = self._entities(**geom)
+        f["constraints"] = []
+        if new_name:
+            f["name"] = new_name
+        return self.update(f)
+
+    def set_params(self, name_or_id, new_name=None, **values):
+        """values: parameterId -> 'expr mm' string, bool or enum string; adds missing booleans/quantities"""
+        f = self.feature(name_or_id)
+        have = {p["parameterId"]: p for p in f["parameters"]}
+        for k, v in values.items():
+            if k in have:
+                p = have[k]
+                if isinstance(v, bool): p["value"] = v
+                elif p["btType"].startswith("BTMParameterQuantity"): p["expression"] = v
+                else: p["value"] = v
+            elif isinstance(v, bool):
+                f["parameters"].append({"btType": "BTMParameterBoolean-144", "parameterId": k, "value": v})
+            else:
+                f["parameters"].append({"btType": "BTMParameterQuantity-147", "parameterId": k, "expression": v})
+        if new_name:
+            f["name"] = new_name
+        return self.update(f)
+
+    def body_info(self, feature_id):
+        """volume (mm3), centroid (mm) and bbox (mm) of the body created by feature_id"""
+        r = self.eval('function(context is Context, queries) { var b = qCreatedBy(makeId("%s"), EntityType.BODY);'
+                      ' var c = evApproximateCentroid(context, {"entities": b}); var x = evBox3d(context, {"topology": b});'
+                      ' return [evVolume(context, {"entities": b}) / (millimeter ^ 3), c[0] / millimeter, c[1] / millimeter, c[2] / millimeter,'
+                      ' x.minCorner[0] / millimeter, x.minCorner[1] / millimeter, x.minCorner[2] / millimeter,'
+                      ' x.maxCorner[0] / millimeter, x.maxCorner[1] / millimeter, x.maxCorner[2] / millimeter]; }' % feature_id)
+        v = [x["value"] for x in r["value"]]
+        return v[0], v[1:4], (v[4:7], v[7:10])
 
     def check(self):
         r = self.eval("function(context is Context, queries) { var b = qAllModifiableSolidBodies(); "

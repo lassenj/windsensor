@@ -1,4 +1,8 @@
-# Onshape model (rev C)
+# Onshape model (rev C1/C2 – archive)
+
+> Not maintained. From rev C3 the head is modelled in [`../tern_revC3.py`](../tern_revC3.py)
+> (build123d). The Onshape document was left half-way between C2 and C3 when the API quota
+> ran out; `build_revC2.py` and `build_revC3.py` are kept as a record of the API approach.
 
 Public document: [windsensor Tern](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246)
 

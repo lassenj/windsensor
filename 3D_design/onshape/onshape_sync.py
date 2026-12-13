@@ -10,7 +10,7 @@ usage:
   python onshape_sync.py features                (re)insert the features listed in onshape.json into the Part Studio
   python onshape_sync.py status                  feature states of the Part Studio
 """
-import json, os, sys
+import json, os, sys, time
 from pathlib import Path
 import httpx
 
@@ -38,7 +38,13 @@ CLIENT = httpx.Client(base_url=BASE, auth=keys(), timeout=120,
 
 
 def call(method, path, body=None, **params):
-    r = CLIENT.request(method, path, json=body, params=params or None)
+    for attempt in range(8):            # Onshape rate limit: wait and retry
+        r = CLIENT.request(method, path, json=body, params=params or None)
+        if r.status_code != 429:
+            break
+        wait = min(int(r.headers.get("Retry-After", "10") or 10), 60)
+        print(f"  (rate limited, waiting {wait} s)", file=sys.stderr)
+        time.sleep(wait)
     if r.status_code >= 400:
         sys.exit(f"{method} {path} -> {r.status_code}: {r.text[:1500]}")
     return r.json() if r.content else {}

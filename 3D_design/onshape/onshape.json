@@ -31,5 +31,8 @@
   },
   "assemblies": {
     "Head assembly": "60e0c968429d326fff6bca03"
+  },
+  "revC2": {
+    "brass_length": 14.6
   }
 }

@@ -4,18 +4,27 @@
 easy to 3D-print, easy to build, made from off-the-shelf parts.
 (The name is a slender seabird – and sounds like the German *Törn*, a sailing trip.)
 
-![Tern head rev C1](docs/images/head_revC1_iso.png)
+<p>
+<img src="docs/images/head_revC3_iso.png" alt="Tern head rev C3" height="420">
+<img src="docs/images/head_revC3_section.png" alt="Tern head rev C3, section" height="420">
+</p>
 
-**3D view:** [head rev C1 in GitHub's STL viewer](3D_design/stl/tern_head_assembly_revC1.stl) ·
-**3D model (Onshape, public):** [windsensor Tern](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246) – rev C, work in progress.
+**3D view:** [head rev C3 in GitHub's STL viewer](3D_design/stl/tern_head_assembly_revC3.stl) ·
+**model:** [`3D_design/tern_revC3.py`](3D_design/tern_revC3.py) (build123d, Python) ·
+**section:** [PDF, 1:1 on A4](3D_design/drawings/head_revC3_section.pdf)
 
 ## How it works
-- **Head** on a carbon rod (8 × 6) at the masthead: cup anemometer and wind vane on one
-  stainless spindle tube, running in iglidur sleeves with a sapphire jewel pivot at the top.
+- **Head** on a carbon rod (8 × 6) at the masthead, from bottom to top: cup rotor, body with
+  the electronics, wind vane. The rotor hangs below the body, clear of the 30° rod.
+- **Bearings:** the vane runs on a stainless spindle tube pressed into the body top (two
+  iglidur sleeves, sapphire jewel on a pivot pin at the top). The rotor hangs on the cone tip
+  of a hardened Ø4 shaft pressed into the body bottom (jewel in the hub floor, sleeve at the top).
 - **Wind direction:** a diametric ring magnet in the vane hub above a TMAG5273 3D Hall sensor
-  (I²C) in the body.
-- **Wind speed:** a Ø2 × 2 magnet in the cup hub passes a DRV5032 Hall switch on a small
-  strip PCB inside the spindle tube.
+  (I²C) on PCB-01 in the body top.
+- **Wind speed:** a Ø3 × 3 magnet in the top of the rotor hub passes a DRV5032 Hall switch on
+  a small board on the cavity floor.
+- **Vane:** triangular fin (1240 mm², centroid 47 mm aft of the axis), balanced by a brass
+  Ø8 counterweight whose length the model solves.
 - **Base** at the mast top: BQ25570 solar harvester, LiFePO4 14250 cell, flexible solar
   cells on the lid. Rev A/B also had the radio in the base; from rev C the **E73 nRF52840
   module sits in the head** (PCB-04 carrier, antenna end up), clear of the aluminium mast top.
@@ -23,17 +32,29 @@ easy to 3D-print, easy to build, made from off-the-shelf parts.
   base board. In rev C the BME280 moves into the head as well (vent in the body); the IMU
   location is still open.
 
-## Status – 3D model rev C (Onshape)
-- **Rev C1** (this repo): E73 module in the head; Ø17 body with a 30° rod socket; vane below
-  the cup rotor, as in rev B. Exports in [`3D_design/stl/`](3D_design/stl/) and
-  [`3D_design/step/`](3D_design/step/).
-- **Rev C2** (next): vane on top, cup rotor below. The fin is then out of the cup wake and the
-  tail can be shorter. The TMAG5273 moves onto a sensor strip inside a 5 × 4 spindle tube.
+## Status – 3D model rev C3 (2026-12-13)
+The head is modelled in code with [build123d](https://github.com/gumyr/build123d) (OpenCascade):
+`python 3D_design/tern_revC3.py` builds all parts, checks them and writes STEP, STL, the
+section drawing (PDF/DXF) and the pictures above. Current results:
+
+| | |
+|---|---|
+| printed parts (PETG) | body 4.4 g, vane 4.1 g, rotor 5.3 g |
+| vane | brass Ø8 × 13.6 (5.8 g), centre of mass 0.04 mm from the axis |
+| interference | none between any two parts |
+| clearance (full turn) | rotor–rod 2.6 mm, rotor–body 1.0 mm, vane–body 0.8 mm |
+
+Next steps: [`backlog.md`](backlog.md).
+
+Earlier revisions: C1 (vane below the rotor) was modelled in
+[Onshape](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246);
+its exports stay in [`3D_design/stl/`](3D_design/stl/) and [`3D_design/step/`](3D_design/step/).
+The Onshape document is no longer maintained and is left half-way between C2 and C3.
 
 ## Repository
 | Folder | Content |
 |---|---|
-| [`3D_design/`](3D_design/) | parametric model (`model.py`), STEP files, the scripts that generate the ZWCAD drawing set; rev C model in [Onshape](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246) |
+| [`3D_design/`](3D_design/) | rev C3 model (`tern_revC3.py`), STEP/STL exports, section drawing, the scripts that generate the ZWCAD drawing set (rev B), Onshape scripts (rev C1/C2, archive) |
 | [`electronics/`](electronics/) | block diagram, cable pin-out, PCB-01/02/03 nets and placement; ECAD projects to come |
 | [`software/`](software/) | firmware (to come) |
 | [`docs/`](docs/) | drawing PDFs, clearance table, images |
@@ -60,8 +81,8 @@ Open points:
 
 ## Printing
 Printed parts in ASA (UV-stable) or PETG. Every hole on the drawings gives the function
-size and the FDM print size. The vane part (P-02) prints without support. Pause at
-z 4.3 to drop in the ring magnet.
+size and the FDM print size (rev B). Rev C3 vane: pause at z 4.6 to drop in the ring
+magnet. Print orientation and supports for rev C3 are still open (see the backlog).
 
 ## Licence
 Hardware: CERN-OHL-P-2.0 · Software: MIT – see [LICENSE](LICENSE).

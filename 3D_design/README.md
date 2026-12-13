@@ -1,16 +1,28 @@
 # 3D design
 
-Rev C (E73 nRF52840 module moved into the sensor head) is modelled in Onshape: [windsensor Tern](https://cad.onshape.com/documents/d537baeb9c5f2f2ad3964226/w/0bbbae7386d6a837981e5246),
-built through the REST API – see [`onshape/`](onshape/).
+Rev C3 (rotor below the body, vane on top) is modelled in code: [`tern_revC3.py`](tern_revC3.py),
+using [build123d](https://github.com/gumyr/build123d) (OpenCascade B-rep, exact STEP).
 
-**3D view:** [complete head rev C1](stl/tern_head_assembly_revC1.stl) (opens in GitHub's STL viewer).
+```
+pip install build123d
+python tern_revC3.py
+```
+
+The script builds the printed and purchased parts in one coordinate system (z = 0 at the body
+top, Z = spindle axis, rod towards −X), solves the brass counterweight for static balance of
+the vane, checks every pair of parts for interference and the moving parts for clearance over a
+full turn, and writes STEP, STL, the section drawing and the pictures. A full run takes about 10 s.
+
+**3D view:** [complete head rev C3](stl/tern_head_assembly_revC3.stl) (opens in GitHub's STL viewer).
 
 | Path | Content |
 |---|---|
-| `model.py` | parametric CadQuery model; dict `P` is the source of truth for all dimensions (**still rev A**) |
-| `onshape/` | scripts and ids for the Onshape model (rev C) |
-| `step/` | `tern_head_assembly_revC1.step` (Onshape, rev C1); `windsensor_head/base.step` from `model.py` (rev A) |
-| `stl/` | rev C1: `tern_P-01_body`, `tern_P-02_vane`, `tern_P-03_rotor` (print files, mm) and `tern_head_assembly` (all parts incl. purchased, for viewing) |
+| `tern_revC3.py` | rev C3 model (build123d); all dimensions are constants at the top or in the part functions |
+| `model.py` | parametric CadQuery model (**rev A**, superseded) |
+| `onshape/` | scripts and ids for the Onshape model (rev C1/C2, archive) |
+| `step/` | `tern_head_assembly_revC3.step` (all parts, named and coloured); rev C1 from Onshape; `windsensor_head/base.step` from `model.py` (rev A) |
+| `stl/` | rev C3 and C1: `tern_P-01_body`, `tern_P-02_vane`, `tern_P-03_rotor` (print files, mm) and `tern_head_assembly` (all parts incl. purchased, for viewing) |
+| `drawings/head_revC3_section.*` | section Y = 0 through the head, PDF 1:1 on A4 and DXF (one layer per part) |
 | `drawings/` | ZWCAD drawing set rev B (`windsensor_rev_B.dwg`, not in the repository – generate it as below): geometry 1:1 in model space, one paper-space layout per sheet (A2/A3) |
 | `cad_tools/` | Python and AutoLISP scripts that generate the drawing set |
 
