@@ -13,7 +13,7 @@ ITEMS = [  # name, average current in uA, source / assumption
     ("TMAG5273 angle, 2 Hz (conversion + I2C)", 2 * 0.5, "assumed 0.5 uC per sample"),
     ("TMR latch TMR1215S / LF11215TMR", 1.5, "datasheet 1.5 uA"),
     ("rotor edge wake-ups at 6 m/s (2 edges/rev, 30 nC each)", 2 * rev(6) * 0.030, "assumed 3 mA x 10 us"),
-    ("BME280, forced mode once a minute", 0.2, "datasheet 3.6 uA at 1 Hz -> /60 + sleep 0.1 uA"),
+    ("BMP390, forced mode once a minute", 1.45, "datasheet 3.2 uA at 1 Hz -> /60 + sleep 1.4 uA"),
     ("LIS2DW12, 1.6 Hz low-power mode 1", 1.0, "datasheet 0.38 uA; up to 2.9 uA measured (ST community)"),
     ("BQ25504 harvester quiescent", 0.33, "datasheet (BQ25570: 0.49 uA)"),
 ]

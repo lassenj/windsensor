@@ -1,6 +1,7 @@
 Comment,Designator,Footprint,LCSC Part #
 10u,C1,C_0603_1608Metric,
 100n,"C2,C5,C6,C7,C8",C_0402_1005Metric,C1525
+4u7,C9,C_0402_1005Metric,
 4k7,"R1,R2",R_0402_1005Metric,
 LIS2DW12,U4,LGA-12_2x2mm_P0.5mm,C189624
-BME280,U5,Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering,C92489
+BMP390,U5,Bosch_LGA-10_2x2mm_P0.5mm,C5124834

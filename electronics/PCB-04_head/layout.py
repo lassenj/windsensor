@@ -7,7 +7,7 @@ Board 14.2 x 23.6 x 0.8 mm (3D_design/tern_head.py: CAR_W, CAR_LEN, CAR_T). Boar
 top edge on the axis, x to the right seen from the front, y down; top = vane end, bottom = rotor end.
 In the 3D model the front faces +Y, so board x = model -X (the rod side is the board's right), board y = CAR_TOP - z.
 Front: E73 module (antenna end up, 3.4 mm below the top edge), TMAG5273 above it with its Hall elements on the axis.
-Back: TMR latch on the axis at the bottom edge, accelerometer, BME280, passives, SWD pads, GND fill; cable pads at
+Back: TMR latch on the axis at the bottom edge, accelerometer, BMP390, passives, SWD pads, GND fill; cable pads at
 the bottom right, next to where the rod enters. VBAT rail down the left edge, GND rail down the right edge.
 The four TMAG5273 wires pass the antenna in the 0.6 mm strips between module and board edge (both layers),
 all other connections are found by tools/kipcb.py; KiCad's DRC checks the result.
@@ -32,7 +32,7 @@ PLACE = {
     "C5": (0.0, 1.25, 0, "B"),
     "R1": (-3.4, 8.4, 0, "B"),
     "R2": (3.1, 8.6, 0, "B"),
-    "U5": (-1.6, 11.6, 90, "B"),
+    "U5": (-1.6, 11.6, 0, "B"),          # BMP390, LGA-10 2 x 2
     "C8": (-1.6, 9.4, 0, "B"),
     "U4": (1.2, 15.4, 270, "B"),
     "C7": (1.2, 13.4, 0, "B"),
@@ -45,8 +45,12 @@ PLACE = {
     "C6": (2.6, 21.9, 90, "B"),
     "TP1": (5.6, 22.6, 0, "B"),          # cable pads on the rod side (board right = model -X)
     "TP2": (5.6, 20.0, 0, "B"),
+    "TP6": (5.95, 17.6, 0, "B"),         # USB VBUS pad next to its via (development only)
+    "TP7": (-3.4, 22.6, 0, "B"),         # USB D-, D+ at the bottom edge, left
+    "TP8": (-5.6, 22.6, 0, "B"),
+    "C9": (5.9, 13.3, 90, "B"),          # VBUS decoupling
 }
-ORDER = ["SDA", "SCL", "ACC_INT", "ROTOR", "SWCLK", "SWDIO", "NRESET", "VBAT", "GND"]
+ORDER = ["SDA", "SCL", "ACC_INT", "ROTOR", "SWCLK", "SWDIO", "NRESET", "USB_DP", "USB_DM", "VBUS", "VBAT", "GND"]
 AUTO_ORIENT = {"C1": "VBAT", "C2": "VBAT", "C5": "VBAT", "C6": "VBAT", "C7": "VBAT", "C8": "VBAT",
                "R1": "VBAT", "R2": "VBAT"}
 
@@ -77,10 +81,27 @@ class Layout(kilayout.Layout):
         self.track("VBAT", "B", [P("U4", "2"), P("U4", "3")])        # CS, SA0
         self.track("VBAT", "B", [P("U4", "9"), P("U4", "10")])       # VDD, VDD_IO
         self.track("GND", "B", [P("U4", "6"), P("U4", "7"), P("U4", "8")])
+        # BMP390: SDO (5, high: address 0x77) to CSB (6); GND 8 to 9 (neighbouring pads)
+        (x5, y5), (x6, y6) = P("U5", "5"), P("U5", "6")
+        self.track("VBAT", "B", [(x5, y5), (x5 + (y6 - y5), y6) if abs(x6 - x5) > abs(y6 - y5) else (x6, y5 + (x6 - x5)), (x6, y6)])
+        # GND 9-8, then up to the GND pad of C8 (in the GND fill); GND 3 (corner pad) out sideways to a GND via
+        x8, y8 = P("U5", "8")
+        gx, gy = P("C8", "2")
+        self.track("GND", "B", [P("U5", "9"), (x8, y8), (x8, round(gy + abs(x8 - gx), 3)), (gx, gy)])
+        x3, y3 = P("U5", "3")
+        sx = -1 if x3 < x8 else 1
+        v3 = (round(x3 + sx * 1.0, 3), y3)
+        self.track("GND", "B", [(x3, y3), v3])
+        self.via("GND", v3)
         # E73 edge pads in use: short stub inwards to a via (tented, under the module)
         for num in ("1", "43", "5", "7", "39", "37", "26"):
             x, y = P("U1", num)
             v = (round(x - 1.275 if x > 0 else x + 1.275, 3), y)
+            self.track(self.pin_net[("U1", num)], "F", [(x, y), v])
+            self.via(self.pin_net[("U1", num)], v)
+        for num in ("27", "29", "31"):                   # USB: shorter stubs (vias clear of the SWD pads on the back)
+            x, y = P("U1", num)
+            v = (round(x - 1.02, 3), y)
             self.track(self.pin_net[("U1", num)], "F", [(x, y), v])
             self.via(self.pin_net[("U1", num)], v)
         for num in ("19", "21", "23"):                   # (ROTOR, pad 17: left to the router)

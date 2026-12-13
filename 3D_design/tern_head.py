@@ -16,10 +16,10 @@ bevel 0.8 mm on the outer edge of the split face: closed, the seam is a V-groove
 filled with silicone sealant (stepped in 0.2 mm = print layers, Y is the print direction).
 
 One bearing unit, used twice (vane: body top, pointing up; rotor: body bottom, pointing down):
-  shaft = hex bolt M4x25 ISO 4014 / DIN 931 A4, used as bought (shank 11, thread 14)
+  shaft = hex bolt M4x30 ISO 4014 / DIN 931 A4, used as bought (shank 16, thread 14)
   head inside the body, brass spacer 5x4.1x1 under the head on the inner bearing's inner ring
-  2 ball bearings SMR74ZZ 4x7x2.5 in the body, 2 mm shoulder between them, lips on both sides
-  thread out of the body: brass spacer 5x4.1x3.5 on the outer bearing's inner ring, nyloc nut M4
+  2 polymer ball bearings igus xiros BB-684-B180-30-GL 4x9x4 (glass balls) in the body, 2 mm shoulder between them, lips on both sides
+  thread out of the body: brass spacer 5x4.1x5.5 on the outer bearing's inner ring, nyloc nut M4
   (ISO 10511 / DIN 985 A4) -> both inner rings clamped; set in the open body half, thread end held with pliers
   hub (vane / rotor) = housing: hex pocket open towards the body slides over the nut, blind bore over the
   thread end, filled with epoxy -> the hub is glued onto nut and bolt, closed on top
@@ -43,24 +43,24 @@ RHO_STEEL = 7.95e-3   # g/mm3, stainless A2/A4
 # ---------------------------------------------------------------- parameters (mm)
 # bearing unit, local coordinate u = depth into the body from its outer face (negative = into the hub)
 SHAFT_R = 2.0
-BOLT_L, BOLT_B = 25.0, 14.0             # M4x25 ISO 4014: length under head, thread length
+BOLT_L, BOLT_B = 30.0, 14.0             # M4x30 ISO 4014: length under head, thread length
 HEAD_K, HEX_E = 2.8, 7.66               # hex head M4: height, across corners (s 7)
 NUT_M = 5.0                             # nyloc M4 ISO 10511 height (s 7)
-BRG_RO, BRG_W = 3.5, 2.5                # SMR74ZZ 4x7x2.5
+BRG_RO, BRG_W = 4.5, 4.0                # igus xiros BB-684-B180-30-GL 4x9x4 (B180 rings and cage, glass balls)
 LIP, LIP_R = 0.5, 3.0                   # lip in front of the outer bearing (touches the outer ring only)
 BRG_OUT_U = LIP                         # 0.5
-BRG_IN_U = BRG_OUT_U + BRG_W + 2.0      # 5.0 (2 mm shoulder between the bearings)
-U_LIP2 = BRG_IN_U + BRG_W + 0.6         # 8.1: inner lip ends, head chamber starts
+BRG_IN_U = BRG_OUT_U + BRG_W + 2.0      # 6.5 (2 mm shoulder between the bearings)
+U_LIP2 = BRG_IN_U + BRG_W + 0.6         # 11.1: inner lip ends, head chamber starts
 SPACER_RO, SPACER_L = 2.5, 1.0          # brass tube 5x4.1, 1 mm slice
-U_HEAD = BRG_IN_U + BRG_W + SPACER_L    # 8.5: bearing face of the bolt head
-U_HEAD_END = U_HEAD + HEAD_K            # 11.3
+U_HEAD = BRG_IN_U + BRG_W + SPACER_L    # 11.5: bearing face of the bolt head
+U_HEAD_END = U_HEAD + HEAD_K            # 14.3
 MAG_R, MAG_L = 2.0, 2.0                 # magnet D4x2 diametric, glued on the head
-U_MAG_END = U_HEAD_END + MAG_L          # 13.3
-U_THREAD = U_HEAD - (BOLT_L - BOLT_B)   # -2.5: thread starts (shank 11)
-U_BOLT_END = U_HEAD - BOLT_L            # -16.5
-U_NUT = -3.0                            # nut face (0.5 mm past the thread start)
-U_NUT_END = U_NUT - NUT_M               # -8.0: nut top = bottom of the hub pocket
-SPACER2_L = BRG_OUT_U - U_NUT           # 3.5: outer spacer, outer bearing inner ring to nut
+U_MAG_END = U_HEAD_END + MAG_L          # 16.3
+U_THREAD = U_HEAD - (BOLT_L - BOLT_B)   # -4.5: thread starts (shank 16)
+U_BOLT_END = U_HEAD - BOLT_L            # -18.5
+U_NUT = U_THREAD - 0.5                  # -5.0: nut face (0.5 mm past the thread start)
+U_NUT_END = U_NUT - NUT_M               # -10.0: nut top = bottom of the hub pocket
+SPACER2_L = BRG_OUT_U - U_NUT           # 5.5: outer spacer, outer bearing inner ring to nut
 HUB_GAP = 0.5                           # hub face to body face
 HUB_R = 5.6                             # hub round the nut pocket
 POCKET_RC = 7.3 / math.sqrt(3)          # hex pocket s 7.3, corner radius 4.21
@@ -68,7 +68,7 @@ CHAMBER_R = 4.6                         # body chamber round the turning head
 
 SENSOR_GAP, CAR_LEN = 1.5, 23.6         # magnet face to carrier edge; carrier length (E73 + sensors)
 Z_VANE_FACE = 0.0                       # body top
-Z_ROTOR_FACE = -(2 * U_MAG_END + 2 * SENSOR_GAP + CAR_LEN)   # -53.2: bottom face of the body
+Z_ROTOR_FACE = -(2 * U_MAG_END + 2 * SENSOR_GAP + CAR_LEN)   # -59.2: bottom face of the body
 
 ROD_ANG, JOINT_Z = 30.0, Z_ROTOR_FACE / 2 - 3.0               # rod: deg below horizontal, meets the axis here
 SOCK_R, SOCK_END = 5.5, 27.5            # rod socket on the body
@@ -80,7 +80,7 @@ ROD_R, ROD_ID_R, ROD_SHOWN = 4.0, 3.0, 150.0
 # so the rotor prints upright without support; inner volume = the rev C4 hemisphere cup (r 8.2)
 CUP_RAD, CUP_WALL = 34.0, 0.8
 CUP_VOL = 2 / 3 * math.pi * 8.2 ** 3    # 1155 mm3 per cup
-CUP_TOP = Z_ROTOR_FACE - 8.0            # -61.2: cup top as rev C4 (keeps the clearance to the rod)
+CUP_TOP = Z_ROTOR_FACE - 8.0            # -67.2: cup top as rev C4 (keeps the clearance to the rod)
 ARM_X0, ARM_W, ARM_H = 5.0, 10.0, 2.0   # arm: flat strip 10 wide, 2 high, lying on the print bed (low drag)
 
 # vane: one plate (fin) from the tail to the hub, over the full hub height; prints upright on its flat bottom
@@ -95,7 +95,7 @@ CW_D, CW_D2 = 8.0, 7.188                # counterweight: M8 thread (stainless bo
                                         # for its mass
 
 CAR_W, CAR_T = 14.2, 0.8                # PCB-04 carrier, y -1.6..-0.8, in a groove of the -Y half
-CAR_TOP = -U_MAG_END - SENSOR_GAP       # -14.8
+CAR_TOP = -U_MAG_END - SENSOR_GAP       # -17.8
 CAR_BOT = CAR_TOP - CAR_LEN             # -38.4
 E73_W, E73_L, E73_T = 13.0, 18.0, 3.0        # Ebyte drawing: 13 x 18 x 3.0
 E73_TOP = CAR_TOP - 3.4
@@ -185,11 +185,11 @@ def bearing_unit(face, d, who):
     bolt = head + zcyl(SHAFT_R, z(U_HEAD), z(U_BOLT_END))
     nut = hex_prism(HEX_E / 2, (0, 0, z(U_NUT)), (0, 0, -d), NUT_M) - zcyl(SHAFT_R, z(U_NUT + 1), z(U_NUT - NUT_M - 1))
     return {
-        "bolt": part(bolt, f"Hex bolt M4x25 ISO 4014 A4 = shaft ({who})", STEEL),
-        "brg_out": part(ring(SHAFT_R, BRG_RO, z(BRG_OUT_U), z(BRG_OUT_U + BRG_W)), f"Ball bearing SMR74ZZ 4x7x2.5 outer ({who})", BEARING),
-        "brg_in": part(ring(SHAFT_R, BRG_RO, z(BRG_IN_U), z(BRG_IN_U + BRG_W)), f"Ball bearing SMR74ZZ 4x7x2.5 inner ({who})", BEARING),
+        "bolt": part(bolt, f"Hex bolt M4x30 ISO 4014 A4 = shaft ({who})", STEEL),
+        "brg_out": part(ring(SHAFT_R, BRG_RO, z(BRG_OUT_U), z(BRG_OUT_U + BRG_W)), f"Ball bearing igus xiros BB-684-B180-30-GL 4x9x4 outer ({who})", BEARING),
+        "brg_in": part(ring(SHAFT_R, BRG_RO, z(BRG_IN_U), z(BRG_IN_U + BRG_W)), f"Ball bearing igus xiros BB-684-B180-30-GL 4x9x4 inner ({who})", BEARING),
         "spacer": part(ring(SHAFT_R, SPACER_RO, z(BRG_IN_U + BRG_W), z(U_HEAD)), f"Brass spacer 5x4.1x1 ({who})", BRASS),
-        "spacer2": part(ring(SHAFT_R, SPACER_RO, z(BRG_OUT_U), z(U_NUT)), f"Brass spacer 5x4.1x3.5 ({who})", BRASS),
+        "spacer2": part(ring(SHAFT_R, SPACER_RO, z(BRG_OUT_U), z(U_NUT)), f"Brass spacer 5x4.1x5.5 ({who})", BRASS),
         "magnet": part(zcyl(MAG_R, z(U_HEAD_END), z(U_MAG_END)), f"Magnet D4x2 diametric N35 ({who})", MAGNET),
         "nut": part(nut, f"Nyloc nut M4 ISO 10511 A4 ({who})", STEEL),
     }
@@ -226,12 +226,12 @@ def lug(c, a):
 
 
 def bolt_positions():
-    F = Z_ROTOR_FACE
+    F, zb = Z_ROTOR_FACE, U_LIP2 + 6.4                                # zb 17.5: bolts just past the neck
     lo, hi = rod_pt(16, -6.6), rod_pt(22, 6.6)
     return [  # (bolt (x, z), lug anchor (x, z))
-        ((LUG_X, -14.5), (6.5, -14.5)),
-        ((-LUG_X, -14.5), (-6.5, -14.5)),
-        ((LUG_X, F + 14.5), (6.5, F + 14.5)),
+        ((LUG_X, -zb), (6.5, -zb)),
+        ((-LUG_X, -zb), (-6.5, -zb)),
+        ((LUG_X, F + zb), (6.5, F + zb)),
         ((lo[0], lo[2]), (rod_pt(16)[0], rod_pt(16)[2])),       # under the rod, by the body
         ((hi[0], hi[2]), (rod_pt(22)[0], rod_pt(22)[2])),       # over the rod, socket end
     ]
@@ -259,13 +259,14 @@ def seal_groove(outer):
 
 def body():
     F = Z_ROTOR_FACE
-    outer = rev_z([(0, 0), (6, 0), (6, -9), (8.5, -11.5), (8.5, F + 11.5), (6, F + 9), (6, F), (0, F)])
+    S = U_LIP2 + 0.9                                                 # 12.0: end of the slim neck (r 6) round the bearings
+    outer = rev_z([(0, 0), (6, 0), (6, -S), (8.5, -S - 2.5), (8.5, F + S + 2.5), (6, F + S), (6, F), (0, F)])
     outer += cyl(rod_pt(0), rod_pt(SOCK_END), SOCK_R)
     for c, a in bolt_positions():
         outer += lug(c, a)
     seal = seal_groove(outer)
-    cavity = rev_z([(0, -U_LIP2), (CHAMBER_R, -U_LIP2), (CHAMBER_R, -10.0), (7.3, -12.7), (7.3, F + 12.7),
-                    (CHAMBER_R, F + 10.0), (CHAMBER_R, F + U_LIP2), (0, F + U_LIP2)])
+    cavity = rev_z([(0, -U_LIP2), (CHAMBER_R, -U_LIP2), (CHAMBER_R, -S - 1.0), (7.3, -S - 3.7), (7.3, F + S + 3.7),
+                    (CHAMBER_R, F + S + 1.0), (CHAMBER_R, F + U_LIP2), (0, F + U_LIP2)])
     b = outer - cavity - bearing_seat(Z_VANE_FACE, -1) - bearing_seat(F, +1)
     b -= cyl(rod_pt(RODBORE_S0), rod_pt(SOCK_END + 1), RODBORE_R)  # rod bore
     b -= cyl(rod_pt(-1), rod_pt(RODBORE_S0 + 0.5), RODPASS_R)      # wire passage
@@ -296,7 +297,7 @@ def area_moment(pts):
 
 
 def vane_top():
-    return -(U_BOLT_END - 1.0)                                      # hub end 1 mm past the bolt end: 17.5
+    return -(U_BOLT_END - 1.0)                                      # hub end 1 mm past the bolt end: 19.5
 
 
 def fin_pts(x_tail):
@@ -436,7 +437,7 @@ def electronics():
         tmag, tmr = pick("SOT-23-6"), pick("SOT-23-3")
         rest = [c.moved(loc) for c in kids if c.label not in ("SOT-23-6", "SOT-23-3")]
         return [
-            part(Compound(rest), "PCB-04 head board with passives, LIS2DW12, BME280 (KiCad STEP)", PCB),
+            part(Compound(rest), "PCB-04 head board with passives, LIS2DW12, BMP390 (KiCad STEP)", PCB),
             part(tmag[0], "TMAG5273A1 SOT-23-6 (vane angle)", CHIP),
             part(tmr[0], "TMR bipolar latch SOT-23-3 (rotor)", CHIP),
             part(box(-E73_W / 2, -0.8, E73_TOP - E73_L, E73_W / 2, -0.8 + E73_T, E73_TOP), "E73-2G4M08S1C (antenna end up)",
@@ -630,7 +631,7 @@ def assembly_images(hp, hn, v, brass, r, U_vane, U_rotor, elec, bolts, nuts, out
     preview_png(parts, out / "01_bearing_unit.png", elev=12, azim=-55, zoom=1.0, size=(6, 9), labels=[
         ("vane hub, pocket below", (9, 0, 44)), ("nyloc nut M4", (6, 0, 19)), ("spacer 5x4.1x3.5", (6, 0, 7)),
         ("outer bearing", (6, 0, -1)),
-        ("inner bearing", (6, 0, -12)), ("spacer 5x4.1x1", (6, 0, -21)), ("bolt M4x25", (6, 0, -36)),
+        ("inner bearing", (6, 0, -12)), ("spacer 5x4.1x1", (6, 0, -21)), ("bolt M4x30", (6, 0, -36)),
         ("magnet D4x2", (6, 0, -46))])
     # 2: the open -Y half with bearing units, electronics and rod laid in (view into the half)
     units = [p for U in (U_vane, U_rotor) for p in U.values()]

@@ -12,13 +12,13 @@ photos of a real build will follow. Time: about 1 hour plus epoxy curing.
 | 1 | P-01b body half −Y | [STL](../3D_design/stl/tern_P-01b_body_half_minusY_revC5.stl), nut pockets, carrier groove |
 | 1 | P-02 vane | [STL](../3D_design/stl/tern_P-02_vane_revC5.stl) |
 | 1 | P-03 rotor | [STL](../3D_design/stl/tern_P-03_rotor_revC5.stl) |
-| 2 | hex bolt M4 × 25, ISO 4014 / DIN 931, A4 | the shafts, used as bought (11 mm shank, 14 mm thread) |
+| 2 | hex bolt M4 × 30, ISO 4014 / DIN 931, A4 | the shafts, used as bought (16 mm shank, 14 mm thread) |
 | 2 | nyloc nut M4, ISO 10511 / DIN 985, A4 | |
-| 4 | ball bearing SMR74ZZ, 4 × 7 × 2.5 | stainless, shielded |
-| 2 + 2 | brass tube 5 × 0.45 (ID 4.1), cut to 1.0 and 3.5 mm | spacers |
+| 4 | polymer ball bearing igus xiros BB-684-B180-30-GL, 4 × 9 × 4 | xirodur B180 rings and cage, glass balls |
+| 2 + 2 | brass tube 5 × 0.45 (ID 4.1), cut to 1.0 and 5.5 mm | spacers |
 | 2 | magnet Ø4 × 2, diametrically magnetised, N35 | |
 | 5 + 5 | bolt M2 × 6 ISO 4762 A4, nut M2 ISO 4032 A4 | close the body |
-| 1 | hex bolt M8 × 20 ISO 4017 / DIN 933 A4, head cut off, cut to 13.8 mm | vane counterweight |
+| 1 | hex bolt M8 × 20 ISO 4017 / DIN 933 A4, head cut off, cut to 13.7 mm | vane counterweight |
 | 1 | PCB-04 head board with E73, TMAG5273 and TMR latch, 14.2 × 23.6 × 0.8 | [cost and sources](../bom/README.md) |
 | 1 | carbon tube 8 × 6 | mast rod |
 | – | 2-part epoxy (slow), neutral-cure silicone sealant, 2-core cable, PTFE vent sticker | |
@@ -55,7 +55,7 @@ Keep the two units apart while the epoxy cures – the magnets pull them togethe
    face up.
 2. Lay each unit into its seat: heads inside, threads out at the top and the bottom.
    The printed shoulder between the bearings holds them apart, and the lips hold them in.
-3. On each thread put the 3.5 mm spacer, then screw on the nyloc nut with the 7 mm wrench.
+3. On each thread put the 5.5 mm spacer, then screw on the nyloc nut with the 7 mm wrench.
    Hold the bare thread end with the pliers (that part ends up inside the hub).
 4. Tighten until the unit has **no axial play but still spins freely**. Check with a finger
    on the head. The nyloc nut holds the setting.
@@ -85,7 +85,7 @@ Keep the two units apart while the epoxy cures – the magnets pull them togethe
    a V-groove (1.6 mm wide, 0.8 mm deep) all round: body, lugs, rod socket, top and bottom
    faces. Fill it with neutral-cure silicone sealant (not acetic: it corrodes the
    electronics), smooth it with a wet finger, and also run a bead round the rod where it
-   enters the socket. Leave the vent hole open (BME280); cover it from inside with a
+   enters the socket. Leave the vent hole open (BMP390); cover it from inside with a
    breathable membrane (e.g. a PTFE vent sticker).
 
 ## 5 · Glue on vane and rotor
@@ -95,7 +95,7 @@ Keep the two units apart while the epoxy cures – the magnets pull them togethe
 The hubs are the housings for the bolt ends: a hex pocket slides over spacer and nut,
 and a blind bore takes the thread end.
 
-1. Cut the head off the M8 bolt and cut the threaded part to 13.8 mm; deburr. Glue it into
+1. Cut the head off the M8 bolt and cut the threaded part to 13.7 mm; deburr. Glue it into
    the vane's holder.
 2. Fill the vane's hub pocket about half with epoxy and push the vane onto the top nut
    until the pocket rests on the nut. Wipe off any epoxy that reaches the body: the hub

@@ -34,7 +34,8 @@ def build():
     s = k.Schematic(NAME, "PCB-04 head carrier", REV)
     g = 2.54
     # ---------------- U1 radio module
-    u1_conn = {"19": "VBAT", "23": "VBAT", "5": "GND", "21": "GND", "37": "SWDIO", "39": "SWCLK", "26": "NRESET"}
+    u1_conn = {"19": "VBAT", "23": "VBAT", "5": "GND", "21": "GND", "37": "SWDIO", "39": "SWCLK", "26": "NRESET",
+               "27": "VBUS", "29": "USB_DM", "31": "USB_DP"}
     for net, (pin, _) in PINMAP.items():
         u1_conn[pin] = net
     u1_nc = [p for p in LIB["tern:E73-2G4M08S1C"].pins if p not in u1_conn]
@@ -58,9 +59,10 @@ def build():
              "SDA": "SDA", "SCL": "SCL", "INT1": "ACC_INT"}, nc=["INT2", "NC"],
             fields={"MPN": "LIS2DW12TR", "LCSC": "C189624", "Note": "I2C 0x19 (SA0 high)"})
     s.place(C, "C7", "100n", (205.74, 101.6), {"1": "VBAT", "2": "GND"}, C0402, fields=C100N)
-    s.place(k.load_lib_symbol("Sensor", "BME280"), "U5", "BME280", (264.16, 106.68),
-            {"VDD": "VBAT", "VDDIO": "VBAT", "1": "GND", "7": "GND", "CSB": "VBAT", "SDO": "GND", "SDI": "SDA", "SCK": "SCL"},
-            fields={"MPN": "BME280", "LCSC": "C92489", "Note": "I2C 0x76 (SDO low); near the vent"})
+    s.place(LIB["tern:BMP390"], "U5", "BMP390", (264.16, 106.68),
+            {"VDD": "VBAT", "VDDIO": "VBAT", "3": "GND", "8": "GND", "9": "GND", "CSB": "VBAT", "SDO": "VBAT",
+             "SDI": "SDA", "SCK": "SCL"}, nc=["INT"],
+            fields={"MPN": "BMP390", "LCSC": "C5124834", "Note": "I2C 0x77 (SDO high, CSB high = I2C); near the vent"})
     s.place(C, "C8", "100n", (287.02, 101.6), {"1": "VBAT", "2": "GND"}, C0402, fields=C100N)
     # ---------------- I2C pull-ups
     s.place(R, "R1", "4k7", (139.7, 58.42), {"1": "VBAT", "2": "SDA"}, R0402)
@@ -70,13 +72,20 @@ def build():
                                           ("GND", "TestPoint:TestPoint_Pad_1.5x1.5mm", "cable -"),
                                           ("SWDIO", "TestPoint:TestPoint_Pad_D1.0mm", "SWD"),
                                           ("SWCLK", "TestPoint:TestPoint_Pad_D1.0mm", "SWD"),
-                                          ("NRESET", "TestPoint:TestPoint_Pad_D1.0mm", "SWD")], 1):
+                                          ("NRESET", "TestPoint:TestPoint_Pad_D1.0mm", "SWD"),
+                                          ("VBUS", "TestPoint:TestPoint_Pad_D1.0mm", "USB (development: UF2 bootloader, CircuitPython)"),
+                                          ("USB_DM", "TestPoint:TestPoint_Pad_D1.0mm", "USB D-"),
+                                          ("USB_DP", "TestPoint:TestPoint_Pad_D1.0mm", "USB D+")], 1):
         s.place(TP, f"TP{i}", net, (264.16 + (i - 1) * 12.7, 165.1), {"1": net}, fp, fields={"Note": note}, in_bom=False)
+    s.place(C, "C9", "4u7", (264.16, 139.7), {"1": "VBUS", "2": "GND"}, C0402, fields={"Note": "VBUS decoupling (Nordic ref.)"})
+    s.pwr_flag("VBUS", (25.4, 40.64))
     s.pwr_flag("VBAT", (40.64, 40.64))
     s.pwr_flag("GND", (55.88, 40.64))
     notes = ["Power: LiFePO4 via 2-core rod cable (VBAT 2.7-3.5 V, set by BQ25504 on PCB-03), no regulator.",
-             "nRF52840 normal-voltage mode: VDDH = VDD, DCCH open, VBUS/USB unused. VDD measured internally (battery).",
-             "I2C: TMAG5273A1 0x35 (polled), LIS2DW12 0x19, BME280 0x76. No 32.768 kHz crystal: internal RC (LFRC).",
+             "nRF52840 normal-voltage mode: VDDH = VDD, DCCH open. VDD measured internally (battery).",
+             "USB pads TP6-8 (VBUS, D-, D+) for development only: UF2 bootloader + CircuitPython; VBUS does not power"
+             " the board - VBAT (cell or 3.3 V bench supply) must be connected too.",
+             "I2C: TMAG5273A1 0x35 (polled), LIS2DW12 0x19, BMP390 0x77. No 32.768 kHz crystal: internal RC (LFRC).",
              "Pins: " + ", ".join(f"{n} {p[1]} (pad {p[0]})" for n, p in PINMAP.items()),
              "E73: edge pads only; bottom pads 12-24, 28-42 unused. Antenna end towards the board top (vane).",
              "P0.10 (SCL) is NFC2: firmware must set UICR NFCPINS = GPIO. P0.09 (NFC1) not connected."]

@@ -24,7 +24,7 @@ ELEC_PRICE = {
     "TMAG5273A1QDBVR": (0.64, "C3716049", "lcsc_tmag", False),
     "TMR1215S": (1.50, "", "est", False),     # not at LCSC: DigiKey/Mouser (TMR1215S or LF11215TMR), by hand
     "LIS2DW12": (0.94, "C189624", "lcsc_lis", True),
-    "BME280": (3.30, "C92489", "lcsc_bme", True),
+    "BMP390": (3.00, "C5124834", "est", True),       # LCSC page shows no price to scripts: estimate
     "BQ25504RGTR": (3.32, "C2876746", "lcsc_bq", True),
     "22u": (0.30, "C90320", "est", True),      # Taiyo Yuden CBC3225T220MR
     "10u": (0.02, "", "est", True), "4u7": (0.01, "", "est", True), "100n": (0.005, "", "est", True),
@@ -36,14 +36,15 @@ HIGH_OHM = 0.01                 # the M-ohm 1 % resistors of the BQ25504 divider
 MECH = [
     ("printed", 1, "head P-01a/b, P-02, P-03 (~14 cm3) + base housing and lid (not designed yet), PETG ~45 g "
      "incl. waste", 0.90, 20.00, "est", "1 kg spool ~20 USD"),
-    ("bearing unit", 4, "ball bearing SMR74ZZ 4 x 7 x 2.5, stainless, shielded", 2.75, 11.00, "wych", ""),
-    ("bearing unit", 2, "hex bolt M4 x 25 ISO 4014 / DIN 931 A4", 0.30, 5.00, "est", "pack of 10-20"),
+    ("bearing unit", 4, "polymer ball bearing igus xiros BB-684-B180-30-GL, 4 x 9 x 4, glass balls", 2.50, 10.00,
+     "est", "price not looked up: igus shop"),
+    ("bearing unit", 2, "hex bolt M4 x 30 ISO 4014 / DIN 931 A4", 0.30, 5.00, "est", "pack of 10-20"),
     ("bearing unit", 2, "nyloc nut M4 ISO 10511 / DIN 985 A4", 0.10, 3.00, "est", "pack of 20-50"),
     ("bearing unit", 2, "magnet D4 x 2 diametric N35", 0.30, 6.00, "est", "pack of 20"),
-    ("bearing unit", 1, "brass tube 5 x 0.45, 9 mm cut into 2 x 1.0 + 2 x 3.5", 0.15, 4.00, "est", "300 mm tube"),
+    ("bearing unit", 1, "brass tube 5 x 0.45, 13 mm cut into 2 x 1.0 + 2 x 5.5", 0.15, 4.00, "est", "300 mm tube"),
     ("body", 5, "bolt M2 x 6 ISO 4762 A4", 0.08, 5.00, "est", "pack of 50-100"),
     ("body", 5, "nut M2 ISO 4032 A4", 0.04, 3.00, "est", "pack of 50-100"),
-    ("vane", 1, "hex bolt M8 x 20 ISO 4017 A4, head cut off, cut to 13.8 mm (counterweight)", 0.40, 4.00, "est",
+    ("vane", 1, "hex bolt M8 x 20 ISO 4017 A4, head cut off, cut to 13.7 mm (counterweight)", 0.40, 4.00, "est",
      "pack of 10"),
     ("mast", 1, "carbon tube 8 x 6, ~0.5 m", 4.00, 8.00, "est", "1 m tube"),
     ("mast", 1, "2-core cable, ~0.7 m, through the rod", 0.40, 4.00, "est", "5 m roll"),
@@ -60,7 +61,7 @@ FAB = [
     ("PCB-04", "PCB 2 layers, 0.8 mm, 5 pcs", 4.00, "est", "small board; 0.8 mm may add a little"),
     ("PCB-04", "Economic assembly set-up (one side: the back)", 8.18, "jlc_pcba", "TMAG5273 and E73 on the front: by hand"),
     ("PCB-04", "stencil", 1.50, "est", ""),
-    ("PCB-04", "extended-part loading fee, 2 parts (LIS2DW12, BME280)", 2 * 3.00, "jlc_pcba",
+    ("PCB-04", "extended-part loading fee, 2 parts (LIS2DW12, BMP390)", 2 * 3.00, "jlc_pcba",
      "1.50-3 USD each depending on JLCPCB's current rate"),
     ("PCB-03", "PCB 2 layers, 1.6 mm, 16 x 16 mm, 5 pcs", 4.00, "est", ""),
     ("PCB-03", "Economic assembly set-up", 8.18, "jlc_pcba", ""),
@@ -74,10 +75,9 @@ FAB = [
 SOURCES = {
     "lcsc_e73": "https://www.lcsc.com/product-image/C356849.html",
     "lcsc_tmag": "https://www.lcsc.com/product-detail/C3716049.html",
-    "lcsc_bme": "https://jlcpcb.com/partdetail/BoschSensortec-BME280/C92489",
+    "lcsc_bmp": "https://www.lcsc.com/product-detail/C5124834.html",
     "lcsc_lis": "https://www.lcsc.com/product-detail/C189624.html",
     "lcsc_bq": "https://jlcpcb.com/partdetail/TexasInstruments-BQ25504RGTR/C2876746",
-    "wych": "https://wychbearings.co.uk/smf74zz_ezo_miniature_bearing_shielded.html",
     "jlc_pcba": "https://jlcpcb.com/help/article/pcb-assembly-price",
     "est": "",
 }

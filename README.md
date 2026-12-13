@@ -22,9 +22,10 @@
   the rod. A bevel on both halves makes the seam a V-groove that is filled with silicone
   sealant.
 - **Bearings – one unit, used twice:** vane and rotor each sit on the same parts, mirrored
-  (vane at the body top, rotor at the body bottom). The shaft is a plain M4 × 25 A4 hex bolt
-  (ISO 4014), used as bought: its head is inside the body, its shank runs in two SMR74ZZ ball
-  bearings (4 × 7 × 2.5), and its thread comes out of the body. Brass spacers under the head
+  (vane at the body top, rotor at the body bottom). The shaft is a plain M4 × 30 A4 hex bolt
+  (ISO 4014), used as bought: its head is inside the body, its shank runs in two igus xiros
+  polymer ball bearings (BB-684-B180-30-GL, 4 × 9 × 4, glass balls, no rust), and its thread
+  comes out of the body. Brass spacers under the head
   and under a nyloc nut on the thread clamp both inner rings. The shaft is then captive both
   ways, so the same unit works standing (vane) and hanging (rotor). The vane and rotor hubs
   are housings: a hex pocket slides over the nut and the thread end and is glued with epoxy.
@@ -33,7 +34,7 @@
   top end reads the vane angle, a TMR latch at its bottom end counts rotor turns
   (2 edges per turn).
 - **Vane:** one plate from the tail to the hub, joined to the hub over its full height (stiff);
-  1758 mm², centroid 33 mm aft of the axis (the same area × lever arm as the earlier 1240 mm²
+  1787 mm², centroid 33 mm aft of the axis (the same area × lever arm as the earlier 1240 mm²
   triangle at 47 mm). Balanced by an M8 stainless counterweight – a bolt with its head cut off,
   cut to the length the model solves – in a holder on the opposite side.
 - **Rotor:** three cups on flat strips (10 mm wide, 2 mm high, low drag). Each cup is a "teardrop" half
@@ -41,7 +42,7 @@
   hemisphere (1155 mm³).
 - **Electronics – all in the head:** the head board PCB-04 (14.2 × 23.6 mm) carries the
   E73 nRF52840 BLE module (antenna end up, clear of the aluminium mast top), both magnet
-  sensors, a BME280 (pressure, temperature, humidity; vent in the body) and a LIS2DW12
+  sensors, a BMP390 (pressure, temperature; vent in the body) and a LIS2DW12
   accelerometer (heel, pitch). No regulator: every chip runs straight from the cell.
 - **Base** at the mast top, power only: BQ25504 solar harvester (PCB-03), LiFePO4 14250 cell,
   flexible solar cells on the lid. A 2-core cable (VBAT, GND) runs up through the rod.
@@ -53,11 +54,11 @@ section drawing (PDF/DXF), the pictures above and the assembly pictures. Current
 
 | | |
 |---|---|
-| printed parts (PETG) | body 3.2 g + 3.1 g (two halves), vane 5.9 g, rotor 6.3 g |
-| body | 53.2 mm long (axis), Ø17, lugs ±3 mm on the split plane |
-| vane | counterweight M8 × 13.8 stainless (4.5 g), centre of mass 0.04 mm from the axis |
+| printed parts (PETG) | body 3.3 g + 3.1 g (two halves), vane 6.1 g, rotor 6.2 g |
+| body | 59.2 mm long (axis), Ø17, lugs ±3 mm on the split plane |
+| vane | counterweight M8 × 13.7 stainless (4.4 g), centre of mass 0.01 mm from the axis |
 | interference | none between any two parts |
-| clearance (full turn) | rotor–rod 6.4 mm, hub–body 0.5 mm, bolt head and nut–body 0.4 mm |
+| clearance (full turn) | rotor–rod 9.0 mm, hub–body 0.5 mm, bolt head and nut–body 0.4 mm |
 | magnet to sensor | 1.6 mm (TMAG5273, vane), 2.4 mm (TMR latch, rotor) |
 | head board | PCB-04 from KiCad (STEP) in the model, E73 to body 0.44 mm |
 
@@ -75,7 +76,7 @@ both sensors on the E73 carrier.
   in the 3D model.
 - **PCB-03 layout** (base, 16 × 16 mm for now) is done the same way, DRC clean.
 - The base housing, ordering the boards and the firmware are next.
-- **Cost estimate:** about 74 USD per sensor when building five, about 217 USD for a single
+- **Cost estimate:** about 72 USD per sensor when building five, about 213 USD for a single
   one (PCB orders, set-up fees and shipping are fixed) – see [`bom/`](bom/).
 
 <img src="docs/images/pcb04_revC1_front_back.png" alt="PCB-04 head board, front and back" height="300">
@@ -91,7 +92,7 @@ Older revisions (rev A model, rev B drawing set, rev C1 Onshape exports) are in 
 | [`assembly/`](assembly/) | step-by-step assembly guide with pictures |
 | [`bom/`](bom/) | bill of materials and cost estimate |
 | [`electronics/`](electronics/) | rev C PCB plan; PCB-04 head (schematic, layout) and PCB-03 base (schematic) |
-| [`software/`](software/) | firmware (to come) |
+| [`software/`](software/) | firmware in CircuitPython (to come), flashing |
 | [`docs/images/`](docs/images/) | pictures for this README |
 | [`_bak/`](_bak/) | superseded revisions, kept for reference |
 

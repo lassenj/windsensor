@@ -5,7 +5,8 @@ C5,100.000mm,-101.250mm,Bottom,0
 C6,102.600mm,-121.900mm,Bottom,-90
 C7,101.200mm,-113.400mm,Bottom,0
 C8,98.400mm,-109.400mm,Bottom,0
+C9,105.900mm,-113.300mm,Bottom,90
 R1,96.600mm,-108.400mm,Bottom,0
 R2,103.100mm,-108.600mm,Bottom,0
 U4,101.200mm,-115.400mm,Bottom,-90
-U5,98.400mm,-111.600mm,Bottom,90
+U5,98.400mm,-111.600mm,Bottom,0

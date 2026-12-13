@@ -40,7 +40,16 @@ def tmr_latch_symbol():
                          footprint="Package_TO_SOT_SMD:SOT-23-3", descr="TMR bipolar latch, push-pull")
 
 
-SYMBOLS = [e73_symbol(), lis2dw12_symbol(), tmr_latch_symbol()]
+def bmp390_symbol():
+    # Bosch BST-BMP390-DS002 rev 1.7, table 52
+    left = [("10", "VDD", PW), ("1", "VDDIO", PW), ("6", "CSB", IN), ("5", "SDO", IO),
+            ("3", "VSS", PW), ("8", "VSS", PW), ("9", "VSS", PW)]
+    right = [("4", "SDI", IO), ("2", "SCK", IN), ("7", "INT", OUT)]
+    return k.make_symbol("tern:BMP390", "U", "BMP390", left, right, footprint="tern:Bosch_LGA-10_2x2mm_P0.5mm",
+                         descr="Bosch barometric pressure + temperature sensor, I2C/SPI, LGA-10 2x2")
+
+
+SYMBOLS = [e73_symbol(), lis2dw12_symbol(), tmr_latch_symbol(), bmp390_symbol()]
 
 
 def e73_footprint():
@@ -91,8 +100,40 @@ def e73_footprint():
     return "\n".join(t) + "\n"
 
 
+def bmp390_footprint():
+    """Bosch BMP390 LGA-10 2.0 x 2.0 x 0.75, top view (datasheet fig. 23/26, land pattern = pad outline, sect. 7.2):
+    pads 0.1 mm in from the body edge; side columns x +-0.7625 (1.525 apart), rows y -0.5/0/+0.5, pads 0.275 x 0.250;
+    top/bottom rows x +-0.25 (0.5 apart), pads 0.250 x 0.275. Top view: 1-2 top row (1 right), 3-5 left column
+    downwards, 6-7 bottom row (6 left), 8-10 right column upwards."""
+    c = 1.0 - 0.1 - 0.275 / 2                           # 0.7625
+    side = (0.275, 0.250)
+    row = (0.250, 0.275)
+    pads = [(1, 0.25, -c, *row), (2, -0.25, -c, *row),
+            (3, -c, -0.5, *side), (4, -c, 0.0, *side), (5, -c, 0.5, *side),
+            (6, -0.25, c, *row), (7, 0.25, c, *row),
+            (8, c, 0.5, *side), (9, c, 0.0, *side), (10, c, -0.5, *side)]
+    t = ['(footprint "Bosch_LGA-10_2x2mm_P0.5mm" (version 20241229) (generator "tern_make_lib") (layer "F.Cu")',
+         '(descr "Bosch BMP390 LGA-10 2.0x2.0x0.75 mm, pitch 0.5; land pattern = pad outline (BST-BMP390-DS002 7.2)")',
+         '(attr smd)',
+         '(property "Reference" "REF**" (at 0 -2 0) (layer "F.SilkS") (effects (font (size 0.5 0.5) (thickness 0.08))))',
+         '(property "Value" "BMP390" (at 0 2 0) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.08))))',
+         '(fp_rect (start -1 -1) (end 1 1) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))',
+         '(fp_rect (start -1.25 -1.25) (end 1.25 1.25) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))',
+         # pin 1 mark: silk corner at the top right (pin 1 is the right pad of the top row)
+         '(fp_line (start 0.55 -1.12) (end 1.12 -1.12) (stroke (width 0.1) (type solid)) (layer "F.SilkS"))',
+         '(fp_line (start 1.12 -1.12) (end 1.12 -0.85) (stroke (width 0.1) (type solid)) (layer "F.SilkS"))']
+    for n, px, py, w, h in pads:
+        t.append(f'(pad "{n}" smd rect (at {px:g} {py:g}) (size {w:g} {h:g}) (layers "F.Cu" "F.Mask" "F.Paste"))')
+    # body stand-in for the 3D model: KiCad's 2x2 LGA-10 (1.0 high, the BMP390 is 0.75: conservative in the fit check)
+    t.append('(model "${KICAD10_3DMODEL_DIR}/Package_LGA.3dshapes/ST_HLGA-10_2x2mm_P0.5mm_LayoutBorder3x2y.step" '
+             '(offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))')
+    t.append(")")
+    return "\n".join(t) + "\n"
+
+
 if __name__ == "__main__":
     k.write_symbol_lib(HERE / "tern.kicad_sym", SYMBOLS)
     (HERE / "tern.pretty").mkdir(exist_ok=True)
     (HERE / "tern.pretty/E73-2G4M08S1C.kicad_mod").write_text(e73_footprint(), encoding="utf-8")
-    print("tern.kicad_sym:", ", ".join(s.lib_id for s in SYMBOLS), "| tern.pretty: E73-2G4M08S1C")
+    (HERE / "tern.pretty/Bosch_LGA-10_2x2mm_P0.5mm.kicad_mod").write_text(bmp390_footprint(), encoding="utf-8")
+    print("tern.kicad_sym:", ", ".join(s.lib_id for s in SYMBOLS), "| tern.pretty: E73-2G4M08S1C, Bosch_LGA-10_2x2mm_P0.5mm")
