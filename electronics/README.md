@@ -3,11 +3,12 @@
 ## Rev C plan (2026-12-13)
 Decided: **all electronics in the head**, the base is power only; **TMR switch** for the rotor;
 circuit in **Python → KiCad 10** schematics, outline and sensor positions scripted from
-[`3D_design/tern_head.py`](../3D_design/tern_head.py); **JLCPCB assembly** (E73 and cable soldered by hand).
+[`3D_design/tern_head.py`](../3D_design/tern_head.py); **JLCPCB assembly** (E73, TMAG5273 and cable soldered by hand).
+Parts, prices and cost: [`../bom/`](../bom/).
 
 | Board | Size | Content |
 |---|---|---|
-| PCB-04 head carrier ([`PCB-04_head/`](PCB-04_head/)) | 14.2 × 23.6 × 0.8, in the groove of body half −Y | front: E73-2G4M08S1C (nRF52840, antenna end up), TMAG5273A1 at the top edge on the axis (vane, Hall element 3.2 mm from the magnet), TMR latch at the bottom edge on the axis (rotor, 2.6 mm from the magnet); back: BME280, accelerometer/IMU (heel, pitch), I²C pull-ups, decoupling, SWD pads, cable pads |
+| PCB-04 head carrier ([`PCB-04_head/`](PCB-04_head/)) | 14.2 × 23.6 × 0.8, in the groove of body half −Y | front: E73-2G4M08S1C (nRF52840, antenna end up), TMAG5273A1 at the top edge on the axis (vane, Hall element 3.2 mm from the magnet), TMR latch at the bottom edge on the axis (rotor); back: BME280, LIS2DW12 accelerometer (heel, pitch), I²C pull-ups, decoupling, SWD pads, cable pads |
 | PCB-03 base ([`PCB-03_base/`](PCB-03_base/)) | to be sized | BQ25504 harvester, LiFePO4 14250, solar pads, cable pads |
 
 2-core cable through the rod: VBAT and GND. The LiFePO4 cell (2.5–3.6 V) feeds the head directly: every chip

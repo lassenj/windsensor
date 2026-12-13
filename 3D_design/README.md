@@ -12,7 +12,8 @@ The script builds the printed and purchased parts in one coordinate system (z = 
 top, Z = spindle axis, rod towards −X), solves the brass counterweight for static balance of
 the vane, checks every pair of parts for interference and the moving parts for clearance over a
 full turn, and writes STEP, STL, the section drawing, the pictures and the assembly pictures
-(`../assembly/images/`). A full run takes about 45 s.
+(`../assembly/images/`). A full run takes about 5 minutes (the head board's KiCad STEP is loaded from
+`../electronics/PCB-04_head/PCB-04_head.step`).
 
 **3D view:** [complete head rev C5](stl/tern_head_assembly_revC5.stl) (opens in GitHub's STL viewer).
 

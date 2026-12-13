@@ -27,7 +27,7 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
       rotor flange), FDM allowances on holes/fits, material (ASA/PETG), test coupons
 - [ ] **Optimise assembly** – assembly order, press fits (bearings), glue points (nut pocket, magnet),
       drip edges, cable routing through the rod, serviceability
-- [ ] Base housing and lid in build123d (solar cells, BQ25570, LiFePO4 14250), top-level "Tern" assembly
+- [ ] Base housing and lid in build123d (solar cells, PCB-03 with BQ25504, LiFePO4 14250), top-level "Tern" assembly
       (head + rod + base)
 - [x] Retire `model.py` (rev A), the ZWCAD drawing set (rev B) and the Onshape scripts: moved to `_bak/`
 - [ ] Purchased-part sourcing: SMR74ZZ, M4×25 ISO 4014 A4, nyloc M4 A4, M2×6 + M2 nuts A4, brass tube 5 × 0.45,

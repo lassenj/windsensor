@@ -11,7 +11,8 @@
 **3D view:** [head rev C5 in GitHub's STL viewer](3D_design/stl/tern_head_assembly_revC5.stl) ·
 **model:** [`3D_design/tern_head.py`](3D_design/tern_head.py) (build123d, Python) ·
 **section:** [PDF, 1:1 on A4](3D_design/drawings/head_revC5_section.pdf) ·
-**build it:** [assembly guide](assembly/)
+**build it:** [assembly guide](assembly/) · **cost:** [bill of materials](bom/) ·
+**electronics:** [PCB plan, schematics, head board](electronics/)
 
 ## How it works
 - **Head** on a carbon rod (8 × 6) at the masthead, from bottom to top: cup rotor, body with
@@ -33,12 +34,12 @@
   (2 edges per turn).
 - **Vane:** triangular fin (1240 mm², centroid 47 mm aft of the axis), balanced by a brass
   Ø8 counterweight whose length the model solves.
-- **Base** at the mast top: BQ25570 solar harvester, LiFePO4 14250 cell, flexible solar
-  cells on the lid. Rev A/B also had the radio in the base; from rev C the **E73 nRF52840
-  module sits in the head** (PCB-04 carrier, antenna end up), clear of the aluminium mast top.
-  Rev A/B: LSM6DSO IMU (heel/pitch) and BME280 (pressure, temperature, humidity) on the
-  base board. In rev C the BME280 moves into the head as well (vent in the body); the IMU
-  location is still open.
+- **Electronics – all in the head:** the head board PCB-04 (14.2 × 23.6 mm) carries the
+  E73 nRF52840 BLE module (antenna end up, clear of the aluminium mast top), both magnet
+  sensors, a BME280 (pressure, temperature, humidity; vent in the body) and a LIS2DW12
+  accelerometer (heel, pitch). No regulator: every chip runs straight from the cell.
+- **Base** at the mast top, power only: BQ25504 solar harvester (PCB-03), LiFePO4 14250 cell,
+  flexible solar cells on the lid. A 2-core cable (VBAT, GND) runs up through the rod.
 
 ## Status – 3D model rev C5 (2026-12-13)
 The head is modelled in code with [build123d](https://github.com/gumyr/build123d) (OpenCascade):
@@ -52,7 +53,8 @@ section drawing (PDF/DXF), the pictures above and the assembly pictures. Current
 | vane | brass Ø8 × 13.6 (5.8 g), centre of mass 0.04 mm from the axis |
 | interference | none between any two parts |
 | clearance (full turn) | rotor–rod 5.2 mm, hub–body 0.5 mm, bolt head and nut–body 0.4 mm |
-| magnet to sensor | 1.7 mm (TMAG5273, vane), 1.9 mm (rotor switch) |
+| magnet to sensor | 1.6 mm (TMAG5273, vane), 2.4 mm (TMR latch, rotor) |
+| head board | PCB-04 from KiCad (STEP) in the model, E73 to body 0.44 mm |
 
 Rev C5 splits the body into two halves so the bearings and the carrier board can be laid in,
 and uses uncut M4 A4 hex bolts as shafts. The head is inside and the thread points out into
@@ -60,6 +62,17 @@ the hub: the bolt's 14 mm thread inside the body would have made it 24 mm longer
 Rev C4 replaced C3's two different bearings by this one ball-bearing unit (C3's rotor
 could not have worked: its downward cone tip cannot carry a hub hanging below it) and put
 both sensors on the E73 carrier.
+
+## Status – electronics and cost (2026-12-13)
+- **Schematics** for PCB-04 (head) and PCB-03 (base) are written in Python and generated as
+  KiCad 10 projects, ERC clean.
+- **PCB-04 layout** is placed and routed by a script: DRC clean, tracks at 0/45/90°, checked
+  in the 3D model.
+- **PCB-03 layout**, the base housing and the firmware are next.
+- **Cost estimate:** about 71 USD per sensor when building five, about 203 USD for a single
+  one (PCB orders, set-up fees and shipping are fixed) – see [`bom/`](bom/).
+
+<img src="docs/images/pcb04_revC1_front_back.png" alt="PCB-04 head board, front and back" height="300">
 
 Next steps: [`backlog.md`](backlog.md).
 
@@ -71,7 +84,7 @@ Older revisions (rev A model, rev B drawing set, rev C1 Onshape exports) are in 
 | [`3D_design/`](3D_design/) | rev C5 model (`tern_head.py`), STEP/STL exports, section drawing |
 | [`assembly/`](assembly/) | step-by-step assembly guide with pictures |
 | [`bom/`](bom/) | bill of materials and cost estimate |
-| [`electronics/`](electronics/) | rev C PCB plan; PCB-03 base and PCB-04 head (ECAD to come) |
+| [`electronics/`](electronics/) | rev C PCB plan; PCB-04 head (schematic, layout) and PCB-03 base (schematic) |
 | [`software/`](software/) | firmware (to come) |
 | [`docs/images/`](docs/images/) | pictures for this README |
 | [`_bak/`](_bak/) | superseded revisions, kept for reference |
