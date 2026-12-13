@@ -31,3 +31,10 @@ desktop.ini
 
 # DWG not published (file metadata holds the local login); rebuild it with _bak/3D_design/cad_tools
 *.dwg
+
+# KiCad: generated / local files (schematics, PDFs, BOMs are kept)
+electronics/**/out/
+electronics/tools/.kicad_docs/
+*.kicad_prl
+fp-info-cache
+*-backups/

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "tern")(type "KiCad")(uri "${KIPRJMOD}/../lib/tern.pretty")(options "")(descr ""))
+)

@@ -2,7 +2,7 @@
 
 ## Rev C plan (2026-12-13)
 Decided: **all electronics in the head**, the base is power only; **TMR switch** for the rotor;
-netlist in **Python (SKiDL) + KiCad 9**, outline and sensor positions scripted from
+circuit in **Python → KiCad 10** schematics, outline and sensor positions scripted from
 [`3D_design/tern_head.py`](../3D_design/tern_head.py); **JLCPCB assembly** (E73 and cable soldered by hand).
 
 | Board | Size | Content |
@@ -43,7 +43,17 @@ Steps:
    Still open: whether the E73 has the DC/DC inductors on board (pin 25 DCCH is brought out and the manual
    quotes TX current "DC/DC, 3 V", so probably yes – test by enabling DCDC and measuring); TMAG5273 Hall element
    position from the TI datasheet; JLCPCB/LCSC stock of the TMR latch.
-3. [ ] Schematics PCB-04 and PCB-03 (SKiDL -> KiCad netlist)
+3. [x] Schematics PCB-04 and PCB-03 (2026-12-13): written in Python, generated as native KiCad 10 schematics
+   (every pin carries a net label), checked with KiCad's ERC, exported to PDF, netlist and BOM:
+   - PCB-04 head: [schematic PDF](PCB-04_head/PCB-04_head.pdf), [nets](PCB-04_head/nets.md),
+     [BOM](PCB-04_head/PCB-04_head_bom.csv) – ERC: 0 errors, 1 warning (BME280 address pin tied to GND, intended)
+   - PCB-03 base: [schematic PDF](PCB-03_base/PCB-03_base.pdf), [nets](PCB-03_base/nets.md),
+     [BOM](PCB-03_base/PCB-03_base_bom.csv) – ERC clean; BQ25504: VBAT_OV 3.50 V (3.39–3.56 V over the VBIAS
+     tolerance, always below the nRF52840's 3.6 V), VBAT_UV 2.69 V, MPPT 78 %
+   - nRF52840 pins: SDA P0.28, SCL P1.11, TMAG_INT P0.03, ACC_INT P0.02, ROTOR P1.09; SWD and reset on test pads;
+     32.768 kHz crystal footprint not fitted (internal RC)
+   - E73 footprint from the Ebyte drawing: the 28 castellated edge pads only (the even pins 12–24 and 28–42 are
+     bottom-only pads); antenna keep-out in the footprint. The module is **3.0 mm** thick (3D model: 2.0 – fix in step 5)
 4. [ ] Layout: outline and sensor positions from the 3D model (DXF), placement script, routing in KiCad
 5. [ ] Board STEP back into the 3D model, fit check
 6. [ ] Order (JLCPCB, 0.8 mm, assembly), bring-up
@@ -55,3 +65,19 @@ Risks:
 - 14.2 mm board width leaves little room on the back for parts and the SWD pads.
 
 Rev B board set (PCB-01 sensor disc, PCB-02 Hall strip, PCB-03 main, 5-core cable): [`../_bak/electronics/README_revB.md`](../_bak/electronics/README_revB.md).
+
+## Files
+| Path | Content |
+|---|---|
+| `PCB-04_head/pcb04_head.py`, `PCB-03_base/pcb03_base.py` | the circuits; run them to regenerate schematic, PDF, BOM, nets |
+| `lib/make_lib.py` → `lib/tern.kicad_sym`, `lib/tern.pretty/` | parts KiCad does not ship: E73-2G4M08S1C (symbol + footprint), LIS2DW12, TMR latch |
+| `tools/kisch.py` | small KiCad schematic writer used by the scripts |
+| `calc/` | magnet field and power budget |
+
+Regenerate (needs KiCad 10; `KICAD_DIR` = the KiCad installation folder):
+
+```
+python lib/make_lib.py
+python PCB-04_head/pcb04_head.py
+python PCB-03_base/pcb03_base.py
+```

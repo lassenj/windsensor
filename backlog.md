@@ -41,7 +41,9 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
       3-core cable, TMR switch for the rotor (DRV5032 too slow above ~13 m/s), SKiDL + KiCad 9, JLCPCB assembly
 - [x] PCB part checks (plan step 2): TMAG5273A1, TMR bipolar latch (TMR1215S / LF11215TMR), LIS2DW12, BME280,
       E73 without 32 kHz crystal (LFRC), BQ25504, cell feeds the head directly (2-core cable), budget ~28 µA
-- [ ] **Create PCB** – steps 3–6 of the plan: schematics (SKiDL), layout from the 3D model, fit check, order
+- [x] Schematics PCB-04 head and PCB-03 base (KiCad 10, generated from Python, ERC clean)
+- [ ] **Create PCB** – steps 4–6 of the plan: layout from the 3D model, fit check (E73 is 3.0 mm thick), order;
+      LCSC part numbers; TMR latch pin-out from its datasheet; inductor part for the BQ25504
 - [ ] **Test PCB** – bring-up, current consumption in sleep and while advertising, harvester start-up from an
       empty cell, sensor readings against a reference
 - [ ] RF test: BLE range from the masthead (halyard test, nRF dongle / nRF Connect), Coded PHY
