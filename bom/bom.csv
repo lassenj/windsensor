@@ -35,7 +35,7 @@ PCB-04 fab,1,"PCB 2 layers, 0.8 mm, 5 pcs",,,4.0,4.0,4.0,0.8,est.,small board; 0
 PCB-04 fab,1,Economic assembly set-up (one side: the back),,,8.18,8.18,8.18,1.64,https://jlcpcb.com/help/article/pcb-assembly-price,TMAG5273 and E73 on the front: by hand
 PCB-04 fab,1,stencil,,,1.5,1.5,1.5,0.3,est.,
 PCB-04 fab,1,"extended-part loading fee, 3 parts (TMR, LIS2DW12, BME280)",,,9.0,9.0,9.0,1.8,https://jlcpcb.com/help/article/pcb-assembly-price,1.50-3 USD each depending on JLCPCB's current rate
-PCB-03 fab,1,"PCB 2 layers, 5 pcs (not laid out yet)",,,4.0,4.0,4.0,0.8,est.,
+PCB-03 fab,1,"PCB 2 layers, 1.6 mm, 16 x 16 mm, 5 pcs",,,4.0,4.0,4.0,0.8,est.,
 PCB-03 fab,1,Economic assembly set-up,,,8.18,8.18,8.18,1.64,https://jlcpcb.com/help/article/pcb-assembly-price,
 PCB-03 fab,1,stencil,,,1.5,1.5,1.5,0.3,est.,
 PCB-03 fab,1,"extended-part loading fee, ~4 parts (BQ25504, inductor, M-ohm resistors)",,,12.0,12.0,12.0,2.4,https://jlcpcb.com/help/article/pcb-assembly-price,

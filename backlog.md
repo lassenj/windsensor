@@ -44,7 +44,8 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
 - [x] Schematics PCB-04 head and PCB-03 base (KiCad 10, generated from Python, ERC clean)
 - [x] Layout PCB-04 head (KiCad 10, placed and routed by script, DRC clean)
 - [x] Fit check of PCB-04 in the 3D model (board STEP + E73 3.0 mm): no interference
-- [ ] **Create PCB** – step 6 of the plan: order; layout PCB-03 base;
+- [x] Layout PCB-03 base (16 × 16 provisional, DRC clean)
+- [ ] **Create PCB** – step 6 of the plan: order; PCB-03 size and pad positions once the base housing exists;
       LCSC part numbers; TMR latch pin-out and sensing direction from its datasheet; inductor for the BQ25504
 - [ ] **Test PCB** – bring-up, current consumption in sleep and while advertising, harvester start-up from an
       empty cell, sensor readings against a reference

@@ -70,7 +70,7 @@ How the columns are meant:
 | PCB-04 fab | 1 | Economic assembly set-up (one side: the back) |  | 8.18 | 1.64 | TMAG5273 and E73 on the front: by hand |
 | PCB-04 fab | 1 | stencil |  | 1.50 | 0.30 |  |
 | PCB-04 fab | 1 | extended-part loading fee, 3 parts (TMR, LIS2DW12, BME280) |  | 9.00 | 1.80 | 1.50-3 USD each depending on JLCPCB's current rate |
-| PCB-03 fab | 1 | PCB 2 layers, 5 pcs (not laid out yet) |  | 4.00 | 0.80 |  |
+| PCB-03 fab | 1 | PCB 2 layers, 1.6 mm, 16 x 16 mm, 5 pcs |  | 4.00 | 0.80 |  |
 | PCB-03 fab | 1 | Economic assembly set-up |  | 8.18 | 1.64 |  |
 | PCB-03 fab | 1 | stencil |  | 1.50 | 0.30 |  |
 | PCB-03 fab | 1 | extended-part loading fee, ~4 parts (BQ25504, inductor, M-ohm resistors) |  | 12.00 | 2.40 |  |

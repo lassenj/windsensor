@@ -61,7 +61,7 @@ FAB = [
     ("PCB-04", "stencil", 1.50, "est", ""),
     ("PCB-04", "extended-part loading fee, 3 parts (TMR, LIS2DW12, BME280)", 3 * 3.00, "jlc_pcba",
      "1.50-3 USD each depending on JLCPCB's current rate"),
-    ("PCB-03", "PCB 2 layers, 5 pcs (not laid out yet)", 4.00, "est", ""),
+    ("PCB-03", "PCB 2 layers, 1.6 mm, 16 x 16 mm, 5 pcs", 4.00, "est", ""),
     ("PCB-03", "Economic assembly set-up", 8.18, "jlc_pcba", ""),
     ("PCB-03", "stencil", 1.50, "est", ""),
     ("PCB-03", "extended-part loading fee, ~4 parts (BQ25504, inductor, M-ohm resistors)", 4 * 3.00, "jlc_pcba", ""),

@@ -9,7 +9,7 @@ Parts, prices and cost: [`../bom/`](../bom/).
 | Board | Size | Content |
 |---|---|---|
 | PCB-04 head carrier ([`PCB-04_head/`](PCB-04_head/)) | 14.2 × 23.6 × 0.8, in the groove of body half −Y | front: E73-2G4M08S1C (nRF52840, antenna end up), TMAG5273A1 at the top edge on the axis (vane, Hall element 3.2 mm from the magnet), TMR latch at the bottom edge on the axis (rotor); back: BME280, LIS2DW12 accelerometer (heel, pitch), I²C pull-ups, decoupling, SWD pads, cable pads |
-| PCB-03 base ([`PCB-03_base/`](PCB-03_base/)) | to be sized | BQ25504 harvester, LiFePO4 14250, solar pads, cable pads |
+| PCB-03 base ([`PCB-03_base/`](PCB-03_base/)) | 16 × 16 × 1.6 (provisional, until the base housing exists) | BQ25504 harvester; wire pads for solar cells, the LiFePO4 14250 cell and the rod cable |
 
 2-core cable through the rod: VBAT and GND. The LiFePO4 cell (2.5–3.6 V) feeds the head directly: every chip
 on PCB-04 runs from 1.7–1.8 V up to 3.6 V, so no regulator is needed, and the nRF52840 measures its own supply
@@ -83,7 +83,19 @@ Steps:
    Gaps: E73 to the +Y half 0.44 mm, board in its groove 0.10 mm at the ends, carbon rod end to the board
    edge 0.48 mm, electronics to the M2 bolts 1.23 mm, turning bolt/nut/magnet to anything 0.40 mm; magnets to
    the nearest chip 1.6 mm (vane) and 2.4 mm (rotor).
-6. [ ] Order (JLCPCB, 0.8 mm, assembly), bring-up
+   - PCB-03 base laid out the same way (2026-12-13, [`PCB-03_base/layout.py`](PCB-03_base/layout.py)):
+     **DRC 0 violations, 0 unconnected, matches the schematic.**
+
+     ![PCB-03 front and back](../docs/images/pcb03_revC1_front_back.png)
+
+     16 × 16 × 1.6 mm for now – the base housing isn't designed yet; the size and the pad positions are
+     constants at the top of the script. All parts on the front (one-sided assembly), BQ25504 in the middle
+     as its datasheet layout asks: input capacitor at VIN_DC/VSS, the switching node LBST 2 mm long straight
+     to the inductor, CBYP/CSTOR at VSTOR, the 4–15 MΩ dividers short and away from LBST. GND fill on both
+     sides with a via at every GND pad and in the exposed pad. The six wire pads (1.5 mm) are on the back,
+     labelled: SUN+/− top left, HEAD+/− (rod cable) top right, CELL+/− bottom right (seen from the back).
+     Tracks 0.2 mm.
+6. [ ] Order (JLCPCB: PCB-04 0.8 mm, PCB-03 1.6 mm, one-sided assembly each), bring-up
 
 Risks:
 - **Antenna near metal:** the E73 antenna is 5–8 mm from the M4 bolt, nut and bearings of the vane unit; the
@@ -101,9 +113,10 @@ Rev B board set (PCB-01 sensor disc, PCB-02 Hall strip, PCB-03 main, 5-core cabl
 |---|---|
 | `PCB-04_head/pcb04_head.py`, `PCB-03_base/pcb03_base.py` | the circuits; run them to regenerate schematic, PDF, BOM, nets |
 | `lib/make_lib.py` → `lib/tern.kicad_sym`, `lib/tern.pretty/` | parts KiCad does not ship: E73-2G4M08S1C (symbol + footprint), LIS2DW12, TMR latch |
-| `PCB-04_head/layout.py` → `PCB-04_head.kicad_pcb` | board layout: placement, routing, GND fill, DRC (run with KiCad's Python) |
+| `PCB-04_head/layout.py`, `PCB-03_base/layout.py` → `*.kicad_pcb` | board layouts: placement and board-specific copper (run with KiCad's Python) |
+| `tools/kilayout.py` | shared layout steps: place, route, GND fill, DRC with schematic parity, clean-up |
 | `tools/kisch.py` | small KiCad schematic writer used by the scripts |
-| `tools/kipcb.py` | small 2-layer grid router used by `layout.py` |
+| `tools/kipcb.py` | small 2-layer grid router used by the layouts |
 | `tools/board_png.py`, `tools/drc_summary.py` | board picture from a KiCad PDF plot; short DRC report |
 | `calc/` | magnet field and power budget |
 
@@ -114,6 +127,7 @@ python lib/make_lib.py
 python PCB-04_head/pcb04_head.py
 python PCB-03_base/pcb03_base.py
 "%KICAD_DIR%/bin/python.exe" PCB-04_head/layout.py
+"%KICAD_DIR%/bin/python.exe" PCB-03_base/layout.py
 ```
 
 `kicad-cli` needs a writable documents folder; if it crashes on start, set `KICAD_DOCUMENTS_HOME` to any folder.

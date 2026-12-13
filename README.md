@@ -68,7 +68,8 @@ both sensors on the E73 carrier.
   KiCad 10 projects, ERC clean.
 - **PCB-04 layout** is placed and routed by a script: DRC clean, tracks at 0/45/90°, checked
   in the 3D model.
-- **PCB-03 layout**, the base housing and the firmware are next.
+- **PCB-03 layout** (base, 16 × 16 mm for now) is done the same way, DRC clean.
+- The base housing, ordering the boards and the firmware are next.
 - **Cost estimate:** about 71 USD per sensor when building five, about 203 USD for a single
   one (PCB orders, set-up fees and shipping are fixed) – see [`bom/`](bom/).
 
