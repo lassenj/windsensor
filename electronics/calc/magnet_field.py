@@ -31,9 +31,11 @@ def magnet(z_center, angle_deg):
 F = T.Z_ROTOR_FACE
 z_vane_mag = -(T.U_HEAD_END + T.MAG_L / 2)          # magnet centres
 z_rot_mag = F + T.U_HEAD_END + T.MAG_L / 2
-# sensing elements: centre of the package outline in tern_head.py, die ~0.5 mm above the board (global y)
-tmag = np.array([0.0, -0.8 + 0.5, T.CAR_TOP - 1.65])
-tmr = np.array([0.0, -0.8 + 0.4, T.CAR_BOT + 1.1])
+# sensing elements as placed in PCB-04_head/layout.py (board front face at global y -0.8, back face at -1.6):
+# TMAG5273 on the front, Hall elements on the axis 1.15 mm below the board top edge, ~0.5 mm above the board;
+# TMR latch on the back, package centre on the axis 2.15 mm above the board bottom edge, die ~0.5 mm below the board
+tmag = np.array([0.0, -0.8 + 0.5, T.CAR_TOP - 1.15])
+tmr = np.array([0.0, -1.6 - 0.5, T.CAR_BOT + 2.15])
 
 angles = np.arange(0, 360, 5)
 
@@ -59,9 +61,10 @@ for name, p, z_own, z_other in (("TMAG5273 (vane)", tmag, z_vane_mag, z_rot_mag)
           f" -> worst angle error {err:.2f} deg")
 
 # TMAG5273 range choice
-b = rows[0][4].max()
-print(f"\nTMAG5273: {b:.0f} mT at the element -> " + ("A1 (+-40 mT) is enough" if b < 36 else
-      "use A2 (+-133 mT); A1 (+-40 mT) would saturate" if b < 120 else "too strong even for A2"))
+# A1 has two ranges, +-40 and +-80 mT; allow +-0.5 mm element position and N35 remanence up to 1.22 T (+3 %)
+b = max(np.hypot(*field_at(tmag + np.array([0, 0, dz]), z_vane_mag)[:, :2].T).max() for dz in (-0.5, 0, 0.5)) * 1.03
+print(f"\nTMAG5273: up to {b:.0f} mT at the element -> " + ("A1, 40 mT range" if b < 36 else
+      "A1, 80 mT range (firmware: X_Y_RANGE = 80 mT)" if b < 72 else "A2 (+-133 mT)" if b < 120 else "too strong"))
 
 # sensitivity to the real Hall element position (TMAG5273 datasheet: check)
 for dz in (-0.5, 0.0, 0.5):

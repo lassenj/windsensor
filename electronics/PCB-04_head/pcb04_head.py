@@ -23,18 +23,17 @@ R, C = k.load_lib_symbol("Device", "R"), k.load_lib_symbol("Device", "C")
 TP = k.load_lib_symbol("Connector", "TestPoint")
 R0402, C0402, C0603 = "Resistor_SMD:R_0402_1005Metric", "Capacitor_SMD:C_0402_1005Metric", "Capacitor_SMD:C_0603_1608Metric"
 
-# nRF52840 pin use (E73 edge pads). Low-frequency pins (manual: P1.10, P0.03, P1.13, P0.02, P0.29, P0.31, P0.30)
-# only for slow signals; I2C on P0.28 / P1.11.
-PINMAP = {"SDA": ("4", "P0.28"), "SCL": ("1", "P1.11"), "TMAG_INT": ("3", "P0.03"), "ACC_INT": ("7", "P0.02"),
-          "ROTOR": ("17", "P1.09")}
+# nRF52840 pin use (E73 edge pads), chosen for the layout: SDA and SCL on the two pads next to the antenna end,
+# straight below the TMAG5273 tracks in the board-edge strips. P0.10 is NFC2: firmware sets UICR NFCPINS to GPIO.
+# Low-frequency pins (P1.10, P0.03, P1.13, P0.02, P0.29, P0.31, P0.30) only for slow signals.
+PINMAP = {"SDA": ("1", "P1.11"), "SCL": ("43", "P0.10/NFC2"), "ACC_INT": ("7", "P0.02"), "ROTOR": ("17", "P1.09")}
 
 
 def build():
     s = k.Schematic(NAME, "PCB-04 head carrier", REV)
     g = 2.54
     # ---------------- U1 radio module
-    u1_conn = {"19": "VBAT", "23": "VBAT", "5": "GND", "21": "GND", "37": "SWDIO", "39": "SWCLK", "26": "NRESET",
-               "11": "XL1", "13": "XL2"}
+    u1_conn = {"19": "VBAT", "23": "VBAT", "5": "GND", "21": "GND", "37": "SWDIO", "39": "SWCLK", "26": "NRESET"}
     for net, (pin, _) in PINMAP.items():
         u1_conn[pin] = net
     u1_nc = [p for p in LIB["tern:E73-2G4M08S1C"].pins if p not in u1_conn]
@@ -42,15 +41,10 @@ def build():
             fields={"MPN": "E73-2G4M08S1C", "LCSC": "C356849"})
     s.place(C, "C1", "10u", (40.64, 60.96), {"1": "VBAT", "2": "GND"}, C0603, fields={"Note": "bulk, at U1 VDD"})
     s.place(C, "C2", "100n", (50.8, 60.96), {"1": "VBAT", "2": "GND"}, C0402, fields={"Note": "at U1 VDD"})
-    # optional 32.768 kHz crystal (internal RC by default)
-    s.place(k.load_lib_symbol("Device", "Crystal"), "Y1", "32.768k", (40.64, 152.4), {"1": "XL1", "2": "XL2"},
-            "Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm", dnp=True, fields={"Note": "optional, firmware uses LFRC"})
-    s.place(C, "C3", "12p", (33.02, 162.56), {"1": "XL1", "2": "GND"}, C0402, dnp=True)
-    s.place(C, "C4", "12p", (48.26, 162.56), {"1": "XL2", "2": "GND"}, C0402, dnp=True)
     # ---------------- vane angle: TMAG5273A1 at the top edge, on the axis
     s.place(k.load_lib_symbol("Sensor_Magnetic", "TMAG5273x1QDBV"), "U2", "TMAG5273A1QDBVR", (180.34, 60.96),
-            {"VCC": "VBAT", "GND": "GND", "TEST": "GND", "SCL": "SCL", "SDA": "SDA", "~{INT}": "TMAG_INT"},
-            fields={"MPN": "TMAG5273A1QDBVR", "Note": "on the axis, 1.5 mm below the board top edge"})
+            {"VCC": "VBAT", "GND": "GND", "TEST": "GND", "SCL": "SCL", "SDA": "SDA"}, nc=["~{INT}"],
+            fields={"MPN": "TMAG5273A1QDBVR", "Note": "Hall elements on the axis, 1.15 mm below the board top edge; polled, INT not used"})
     s.place(C, "C5", "100n", (200.66, 60.96), {"1": "VBAT", "2": "GND"}, C0402)
     # ---------------- rotor: TMR bipolar latch at the bottom edge, on the axis
     s.place(LIB["tern:TMR_Latch_SOT23"], "U3", "TMR1215S", (180.34, 160.02), {"VCC": "VBAT", "GND": "GND", "OUT": "ROTOR"},
@@ -76,14 +70,15 @@ def build():
                                           ("SWDIO", "TestPoint:TestPoint_Pad_D1.0mm", "SWD"),
                                           ("SWCLK", "TestPoint:TestPoint_Pad_D1.0mm", "SWD"),
                                           ("NRESET", "TestPoint:TestPoint_Pad_D1.0mm", "SWD")], 1):
-        s.place(TP, f"TP{i}", net, (264.16 + (i - 1) * 12.7, 165.1), {"1": net}, fp, fields={"Note": note})
+        s.place(TP, f"TP{i}", net, (264.16 + (i - 1) * 12.7, 165.1), {"1": net}, fp, fields={"Note": note}, in_bom=False)
     s.pwr_flag("VBAT", (40.64, 40.64))
     s.pwr_flag("GND", (55.88, 40.64))
     notes = ["Power: LiFePO4 via 2-core rod cable (VBAT 2.7-3.5 V, set by BQ25504 on PCB-03), no regulator.",
              "nRF52840 normal-voltage mode: VDDH = VDD, DCCH open, VBUS/USB unused. VDD measured internally (battery).",
-             "I2C: TMAG5273A1 0x35, LIS2DW12 0x19, BME280 0x76. 32.768 kHz crystal Y1/C3/C4 not fitted (LFRC).",
+             "I2C: TMAG5273A1 0x35 (polled), LIS2DW12 0x19, BME280 0x76. No 32.768 kHz crystal: internal RC (LFRC).",
              "Pins: " + ", ".join(f"{n} {p[1]} (pad {p[0]})" for n, p in PINMAP.items()),
-             "E73: edge pads only; bottom pads 12-24, 28-42 unused. Antenna end towards the board top (vane)."]
+             "E73: edge pads only; bottom pads 12-24, 28-42 unused. Antenna end towards the board top (vane).",
+             "P0.10 (SCL) is NFC2: firmware must set UICR NFCPINS = GPIO. P0.09 (NFC1) not connected."]
     for i, t in enumerate(notes):
         s.text(t, (25.4, 228.6 + i * 5.08), 1.5)
     return s

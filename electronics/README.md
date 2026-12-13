@@ -50,11 +50,29 @@ Steps:
    - PCB-03 base: [schematic PDF](PCB-03_base/PCB-03_base.pdf), [nets](PCB-03_base/nets.md),
      [BOM](PCB-03_base/PCB-03_base_bom.csv) – ERC clean; BQ25504: VBAT_OV 3.50 V (3.39–3.56 V over the VBIAS
      tolerance, always below the nRF52840's 3.6 V), VBAT_UV 2.69 V, MPPT 78 %
-   - nRF52840 pins: SDA P0.28, SCL P1.11, TMAG_INT P0.03, ACC_INT P0.02, ROTOR P1.09; SWD and reset on test pads;
-     32.768 kHz crystal footprint not fitted (internal RC)
+   - nRF52840 pins (chosen in step 4 for the layout): SDA P1.11 (pad 1), SCL P0.10/NFC2 (pad 43), ACC_INT P0.02,
+     ROTOR P1.09; SWD and reset on test pads. The TMAG5273 is polled (its INT is not used) and there is no
+     32.768 kHz crystal (internal RC), both to keep the wiring past the antenna to four tracks
    - E73 footprint from the Ebyte drawing: the 28 castellated edge pads only (the even pins 12–24 and 28–42 are
      bottom-only pads); antenna keep-out in the footprint. The module is **3.0 mm** thick (3D model: 2.0 – fix in step 5)
-4. [ ] Layout: outline and sensor positions from the 3D model (DXF), placement script, routing in KiCad
+4. [x] Layout (2026-12-13): [`PCB-04_head/layout.py`](PCB-04_head/layout.py) builds the board in KiCad from the
+   3D model's numbers – outline 14.2 × 23.6 mm, placement, routing – and checks it with KiCad's DRC:
+   **0 violations, 0 unconnected, board matches the schematic.**
+
+   ![PCB-04 front and back](../docs/images/pcb04_revC1_front_back.png)
+
+   - Front (left): E73 with the antenna end up, 3.4 mm below the top edge; TMAG5273 above it, turned so its
+     Hall elements sit on the vane axis, 1.15 mm below the edge (2.65 mm from the magnet face).
+   - Back (right): TMR latch on the rotor axis, 2.15 mm above the bottom edge (3.65 mm from the magnet);
+     LIS2DW12, BME280, decoupling, I²C pull-ups, SWD pads (3 round), cable pads VBAT/GND (2 square), GND fill.
+   - The four TMAG5273 wires pass the antenna in the 0.6 mm strips between module and board edge
+     (SDA/SCL on the front, VBAT/GND on the back). No copper under the antenna end (keep-out in the footprint).
+   - Front tracks only under the middle of the module, clear of the E73's own bottom pads; vias there tented.
+   - Rules: 0.15 mm tracks and gaps, 0.6/0.3 mm vias, 0.2 mm copper to the edge (JLCPCB 2-layer standard).
+   - Fields at the layout positions ([`calc/magnet_field.py`](calc/magnet_field.py)): TMAG5273 35.6 mT, up to
+     51 mT with tolerances → A1 in its **80 mT range**; TMR latch 15.8 mT = 9 × BOP, 8 ms per state at 40 m/s.
+   - The routing is done by a small grid router ([`tools/kipcb.py`](tools/kipcb.py)) – fine for 13 nets on a
+     tiny board, but worth a look in KiCad before ordering (`PCB-04_head/PCB-04_head.kicad_pcb`).
 5. [ ] Board STEP back into the 3D model, fit check
 6. [ ] Order (JLCPCB, 0.8 mm, assembly), bring-up
 
@@ -62,7 +80,10 @@ Risks:
 - **Antenna near metal:** the E73 antenna is 5–8 mm from the M4 bolt, nut and bearings of the vane unit; the
   E73 manual asks for the antenna exposed, "preferably vertically upward", away from metal -> early range test
   with a prototype (antenna end up vs. down); fallback: module with an external antenna.
-- 14.2 mm board width leaves little room on the back for parts and the SWD pads.
+- 14.2 mm board width leaves little room on the back for parts and the SWD pads (solved in the layout).
+- The TMR latch's sensing direction (board x assumed) and pin-out are from the MDT TMR1302B datasheet; check
+  them for the part ordered. On the back, 2.1 mm off the axis, it also sees an alternating axial field of
+  16 mT, so it switches in either in-plane orientation.
 
 Rev B board set (PCB-01 sensor disc, PCB-02 Hall strip, PCB-03 main, 5-core cable): [`../_bak/electronics/README_revB.md`](../_bak/electronics/README_revB.md).
 
@@ -71,7 +92,10 @@ Rev B board set (PCB-01 sensor disc, PCB-02 Hall strip, PCB-03 main, 5-core cabl
 |---|---|
 | `PCB-04_head/pcb04_head.py`, `PCB-03_base/pcb03_base.py` | the circuits; run them to regenerate schematic, PDF, BOM, nets |
 | `lib/make_lib.py` → `lib/tern.kicad_sym`, `lib/tern.pretty/` | parts KiCad does not ship: E73-2G4M08S1C (symbol + footprint), LIS2DW12, TMR latch |
+| `PCB-04_head/layout.py` → `PCB-04_head.kicad_pcb` | board layout: placement, routing, GND fill, DRC (run with KiCad's Python) |
 | `tools/kisch.py` | small KiCad schematic writer used by the scripts |
+| `tools/kipcb.py` | small 2-layer grid router used by `layout.py` |
+| `tools/board_png.py`, `tools/drc_summary.py` | board picture from a KiCad PDF plot; short DRC report |
 | `calc/` | magnet field and power budget |
 
 Regenerate (needs KiCad 10; `KICAD_DIR` = the KiCad installation folder):
@@ -80,4 +104,7 @@ Regenerate (needs KiCad 10; `KICAD_DIR` = the KiCad installation folder):
 python lib/make_lib.py
 python PCB-04_head/pcb04_head.py
 python PCB-03_base/pcb03_base.py
+"%KICAD_DIR%/bin/python.exe" PCB-04_head/layout.py
 ```
+
+`kicad-cli` needs a writable documents folder; if it crashes on start, set `KICAD_DOCUMENTS_HOME` to any folder.

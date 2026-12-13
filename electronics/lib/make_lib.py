@@ -67,18 +67,21 @@ def e73_footprint():
     x, y = W / 2, H / 2
     for (a, b) in [((-x, -y), (x, -y)), ((x, -y), (x, y)), ((x, y), (-x, y)), ((-x, y), (-x, -y))]:
         t.append(f'(fp_line (start {a[0]:g} {a[1]:g}) (end {b[0]:g} {b[1]:g}) (stroke (width 0.1) (type solid)) (layer "F.Fab"))')
-    cx, cy = x + 0.5, y + 0.5
-    t.append(f'(fp_rect (start {-cx:g} {-cy:g}) (end {cx:g} {cy:g}) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))')
-    ay = H / 2 - 3.97
+    # courtyard: around the pads on three sides, tight at the antenna end (TMAG5273 sits just beyond it)
+    t.append(f'(fp_rect (start {-(x + out + 0.15):g} {-(y + out + 0.15):g}) (end {x + out + 0.15:g} {y + 0.05:g}) '
+             '(stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))')
+    ay = H / 2 - 3.47
     t.append(f'(fp_line (start {-x:g} {ay:g}) (end {x:g} {ay:g}) (stroke (width 0.1) (type dash)) (layer "F.Fab"))')
     t.append(f'(fp_text user "ANTENNA" (at 0 {(ay + y) / 2:g} 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.1))))')
-    t.append(f'(fp_circle (center {x + 0.6:g} {y - 3.97 + 0.0:g}) (end {x + 0.8:g} {y - 3.97:g}) (stroke (width 0.2) (type solid)) '
-             f'(fill yes) (layer "F.SilkS"))')   # pin 1 mark (pin 1 is the right-edge pad next to the antenna)
+    t.append(f'(fp_circle (center {x - 1.2:g} {y - 3.97:g}) (end {x - 1.0:g} {y - 3.97:g}) (stroke (width 0.1) (type solid)) '
+             f'(fill yes) (layer "F.Fab"))')   # pin 1 mark (pin 1 is the right-edge pad next to the antenna)
     for n, px, py, w, h in pads:
         t.append(f'(pad "{n}" smd roundrect (at {px:.3f} {py:.3f}) (size {w:g} {h:g}) (layers "F.Cu" "F.Mask" "F.Paste") '
                  f'(roundrect_rratio 0.25))')
-    kz = 0.5
-    pts = " ".join(f"(xy {a:g} {b:g})" for a, b in [(-x - kz, ay), (x + kz, ay), (x + kz, y + 2.0), (-x - kz, y + 2.0)])
+    # keep-out: no copper under the pad-free antenna end (both layers), to 0.3 mm beyond the module end;
+    # the 0.6 mm strips between module and board edge stay usable
+    ka = 3.97 - 0.4 - 0.1
+    pts = " ".join(f"(xy {a:g} {b:g})" for a, b in [(-x, y - ka), (x, y - ka), (x, y + 0.3), (-x, y + 0.3)])
     t.append('(zone (net 0) (net_name "") (layers "F&B.Cu") (name "antenna keep-out") (hatch edge 0.5) '
              '(connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no) '
              '(keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) '

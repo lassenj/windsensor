@@ -7,8 +7,4 @@ Qty,References,Value,Footprint,MPN,LCSC,Fitted
 1,R2,15M,Resistor_SMD:R_0402_1005Metric,,,yes
 2,R3 R6,4.64M,Resistor_SMD:R_0402_1005Metric,,,yes
 2,R4 R5,5.36M,Resistor_SMD:R_0402_1005Metric,,,yes
-1,TP1,VSOLAR,TestPoint:TestPoint_Pad_1.5x1.5mm,,,yes
-3,TP2 TP4 TP6,GND,TestPoint:TestPoint_Pad_1.5x1.5mm,,,yes
-1,TP3,VCELL,TestPoint:TestPoint_Pad_1.5x1.5mm,,,yes
-1,TP5,VSTOR,TestPoint:TestPoint_Pad_1.5x1.5mm,,,yes
 1,U1,BQ25504RGTR,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm,BQ25504RGTR,,yes

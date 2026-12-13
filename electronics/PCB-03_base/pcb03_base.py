@@ -55,7 +55,7 @@ def build():
             ("VSTOR", "rod cable + (head VBAT)"), ("GND", "rod cable -")]
     for i, (net, note) in enumerate(pads, 1):
         s.place(TP, f"TP{i}", net, (60.96 + (i - 1) * 15.24, 175.26), {"1": net}, "TestPoint:TestPoint_Pad_1.5x1.5mm",
-                fields={"Note": note})
+                fields={"Note": note}, in_bom=False)
     s.pwr_flag("VSOLAR", (40.64, 40.64))
     s.pwr_flag("GND", (55.88, 40.64))
     ov, uv, mp = thresholds()

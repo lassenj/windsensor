@@ -15,8 +15,16 @@ from pathlib import Path
 GRID = 2.54
 
 
-def uid():
-    return str(_uuid.uuid4())
+NS = _uuid.UUID("6f1b7c1e-2d43-4a8e-9c1e-7e5e1a0b7a11")
+_COUNT = [0]
+
+
+def uid(key=None):
+    """deterministic uuid: from a key, or from a running counter (same script -> same file)"""
+    if key is None:
+        _COUNT[0] += 1
+        key = f"#{_COUNT[0]}"
+    return str(_uuid.uuid5(NS, key))
 
 
 def kicad_dir():
@@ -149,17 +157,19 @@ def write_symbol_lib(path, symbols):
 class Schematic:
     def __init__(self, project, title, rev, paper="A3"):
         self.project, self.title, self.rev, self.paper = project, title, rev, paper
-        self.uuid = uid()
+        _COUNT[0] = 0
+        self.uuid = uid(f"{project}/sheet")
         self.libs = {}
         self.items = []
         self.parts = []          # (ref, value, footprint, lib_id, dnp, fields)
         self.nets = {}           # net -> [(ref, pin)]
         self.pwr_n = 0
+        self.not_in_bom = set()
 
     def _lib(self, sym):
         self.libs.setdefault(sym.lib_id, sym)
 
-    def place(self, sym, ref, value, at, conn, footprint=None, dnp=False, fields=None, nc=()):
+    def place(self, sym, ref, value, at, conn, footprint=None, dnp=False, fields=None, nc=(), in_bom=True):
         """conn: {pin number or name: net}; pins not in conn and not in nc raise an error"""
         self._lib(sym)
         X, Y = at
@@ -195,12 +205,17 @@ class Schematic:
             hide = "" if side else " (hide yes)"
             ptxt.append(f'(property "{k}" "{v}" (at {X:g} {yy:g} 0) (effects (font (size 1.27 1.27)){hide}))')
         self.items.append(
-            f'(symbol (lib_id "{sym.lib_id}") (at {X:g} {Y:g} 0) (unit 1) (exclude_from_sim no) (in_bom {"no" if sym.is_power else "yes"}) '
-            f'(on_board {"no" if sym.is_power else "yes"}) (dnp {"yes" if dnp else "no"}) (uuid "{uid()}")\n'
+            f'(symbol (lib_id "{sym.lib_id}") (at {X:g} {Y:g} 0) (unit 1) (exclude_from_sim no) (in_bom {"yes" if in_bom and not sym.is_power else "no"}) '
+            f'(on_board {"no" if sym.is_power else "yes"}) (dnp {"yes" if dnp else "no"}) (uuid "{self.sym_uuid(ref)}")\n'
             + "\n".join(ptxt) + "\n" + "\n".join(pin_uuids)
             + f'\n(instances (project "{self.project}" (path "/{self.uuid}" (reference "{ref}") (unit 1)))))')
         if not sym.is_power:
             self.parts.append((ref, value, fp, sym.lib_id, dnp, fields))
+            if not in_bom:
+                self.not_in_bom.add(ref)
+
+    def sym_uuid(self, ref):
+        return uid(f"{self.project}/{ref}")
 
     def pwr_flag(self, net, at):
         self.pwr_n += 1
@@ -222,7 +237,20 @@ class Schematic:
 
 def write_project(folder, name, extra_sym_libs=(), extra_fp_libs=()):
     folder = Path(folder)
-    (folder / f"{name}.kicad_pro").write_text('{"meta": {"filename": "%s.kicad_pro", "version": 1}}\n' % name, encoding="utf-8")
+    import json
+    pro = {"meta": {"filename": f"{name}.kicad_pro", "version": 3},
+           # JLCPCB 2-layer capabilities, with some margin; net class: 0.15 mm tracks and gaps, 0.6/0.3 mm vias
+           "board": {"design_settings": {"rules": {
+               "min_clearance": 0.127, "min_track_width": 0.127, "min_copper_edge_clearance": 0.2,
+               "min_via_diameter": 0.5, "min_via_annular_width": 0.1, "min_through_hole_diameter": 0.3,
+               "min_hole_clearance": 0.2, "min_hole_to_hole": 0.25, "min_silk_clearance": 0.0},
+               # footprints are adapted by the layout scripts (fields, silkscreen moved to fab)
+               "rule_severities": {"lib_footprint_mismatch": "ignore", "lib_footprint_issues": "ignore"}}},
+           "net_settings": {"meta": {"version": 3}, "classes": [
+               {"name": "Default", "clearance": 0.15, "track_width": 0.15, "via_diameter": 0.6, "via_drill": 0.3,
+                "microvia_diameter": 0.3, "microvia_drill": 0.1, "diff_pair_width": 0.2, "diff_pair_gap": 0.25,
+                "wire_width": 6, "bus_width": 12, "line_style": 0, "priority": 2147483647}]}}
+    (folder / f"{name}.kicad_pro").write_text(json.dumps(pro, indent=2) + "\n", encoding="utf-8")
     sl = "".join(f'  (lib (name "{n}")(type "KiCad")(uri "{u}")(options "")(descr ""))\n' for n, u in extra_sym_libs)
     fl = "".join(f'  (lib (name "{n}")(type "KiCad")(uri "{u}")(options "")(descr ""))\n' for n, u in extra_fp_libs)
     (folder / "sym-lib-table").write_text(f"(sym_lib_table\n  (version 7)\n{sl})\n", encoding="utf-8")
@@ -252,6 +280,8 @@ def outputs(s, folder, NAME, REV, script):
     # BOM (comma separated), grouped by value + footprint
     groups = {}
     for ref, val, fp, lib_id, dnp, fields in s.parts:
+        if ref in s.not_in_bom:
+            continue
         key = (val, fp, dnp, fields.get("MPN", ""), fields.get("LCSC", ""))
         groups.setdefault(key, []).append(ref)
     with open(folder / f"{NAME}_bom.csv", "w", newline="", encoding="utf-8") as f:
