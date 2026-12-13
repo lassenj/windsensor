@@ -32,8 +32,13 @@
   The E73 carrier board PCB-04 holds both sensors: a TMAG5273 3D Hall sensor (I²C) at its
   top end reads the vane angle, a TMR latch at its bottom end counts rotor turns
   (2 edges per turn).
-- **Vane:** triangular fin (1240 mm², centroid 47 mm aft of the axis), balanced by a brass
-  Ø8 counterweight whose length the model solves.
+- **Vane:** one plate from the tail to the hub, joined to the hub over its full height (stiff);
+  1758 mm², centroid 33 mm aft of the axis (the same area × lever arm as the earlier 1240 mm²
+  triangle at 47 mm). Balanced by an M8 stainless counterweight – a bolt with its head cut off,
+  cut to the length the model solves – in a holder on the opposite side.
+- **Rotor:** three cups on flat bars (2 mm thick, 6.4 mm high). Each cup is a "teardrop" half
+  shell – a sphere band with a 45° roof and a flat floor – with the same volume as the earlier
+  hemisphere (1155 mm³).
 - **Electronics – all in the head:** the head board PCB-04 (14.2 × 23.6 mm) carries the
   E73 nRF52840 BLE module (antenna end up, clear of the aluminium mast top), both magnet
   sensors, a BME280 (pressure, temperature, humidity; vent in the body) and a LIS2DW12
@@ -48,11 +53,11 @@ section drawing (PDF/DXF), the pictures above and the assembly pictures. Current
 
 | | |
 |---|---|
-| printed parts (PETG) | body 3.3 g + 3.2 g (two halves), vane 4.6 g, rotor 4.1 g |
+| printed parts (PETG) | body 3.2 g + 3.1 g (two halves), vane 5.9 g, rotor 5.6 g |
 | body | 53.2 mm long (axis), Ø17, lugs ±3 mm on the split plane |
-| vane | brass Ø8 × 13.6 (5.8 g), centre of mass 0.04 mm from the axis |
+| vane | counterweight M8 × 13.8 stainless (4.5 g), centre of mass 0.04 mm from the axis |
 | interference | none between any two parts |
-| clearance (full turn) | rotor–rod 5.2 mm, hub–body 0.5 mm, bolt head and nut–body 0.4 mm |
+| clearance (full turn) | rotor–rod 6.4 mm, hub–body 0.5 mm, bolt head and nut–body 0.4 mm |
 | magnet to sensor | 1.6 mm (TMAG5273, vane), 2.4 mm (TMR latch, rotor) |
 | head board | PCB-04 from KiCad (STEP) in the model, E73 to body 0.44 mm |
 
@@ -93,8 +98,9 @@ Older revisions (rev A model, rev B drawing set, rev C1 Onshape exports) are in 
 ## Printing
 Printed parts in ASA (UV-stable) or PETG. Rev C5: no print pauses (all magnets sit on the bolt
 heads). The body halves are exported ready to print, split face down on the bed, without
-supports (the cavity roof bridges about 10 mm). FDM allowances for the bearing seats are
-still open (see the backlog).
+supports (the cavity roof bridges about 10 mm). Vane and rotor print standing upright on their
+flat bottoms, without supports: no surface flatter than 45°. FDM allowances for the bearing
+seats are still open (see the backlog).
 
 ## Licence
 Hardware: CERN-OHL-P-2.0 · Software: MIT – see [LICENSE](LICENSE).

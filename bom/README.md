@@ -34,7 +34,7 @@ How the columns are meant:
 
 | Group | Qty | Part | LCSC | Unit | Per sensor | Note |
 |---|---:|---|---|---:|---:|---|
-| printed | 1 | head P-01a/b, P-02, P-03 (~12 cm3) + base housing and lid (not designed yet), PETG ~45 g incl. waste |  | 0.90 | 4.00 | 1 kg spool ~20 USD |
+| printed | 1 | head P-01a/b, P-02, P-03 (~14 cm3) + base housing and lid (not designed yet), PETG ~45 g incl. waste |  | 0.90 | 4.00 | 1 kg spool ~20 USD |
 | bearing unit | 4 | ball bearing SMR74ZZ 4 x 7 x 2.5, stainless, shielded |  | 2.75 | 11.00 |  |
 | bearing unit | 2 | hex bolt M4 x 25 ISO 4014 / DIN 931 A4 |  | 0.30 | 1.00 | pack of 10-20 |
 | bearing unit | 2 | nyloc nut M4 ISO 10511 / DIN 985 A4 |  | 0.10 | 0.60 | pack of 20-50 |
@@ -42,7 +42,7 @@ How the columns are meant:
 | bearing unit | 1 | brass tube 5 x 0.45, 9 mm cut into 2 x 1.0 + 2 x 3.5 |  | 0.15 | 0.80 | 300 mm tube |
 | body | 5 | bolt M2 x 6 ISO 4762 A4 |  | 0.08 | 1.00 | pack of 50-100 |
 | body | 5 | nut M2 ISO 4032 A4 |  | 0.04 | 0.60 | pack of 50-100 |
-| vane | 1 | brass rod D8, 13.6 mm (counterweight) |  | 0.40 | 0.80 | 100 mm rod |
+| vane | 1 | hex bolt M8 x 20 ISO 4017 A4, head cut off, cut to 13.8 mm (counterweight) |  | 0.40 | 0.80 | pack of 10 |
 | mast | 1 | carbon tube 8 x 6, ~0.5 m |  | 4.00 | 4.00 | 1 m tube |
 | mast | 1 | 2-core cable, ~0.7 m, through the rod |  | 0.40 | 0.80 | 5 m roll |
 | base | 1 | LiFePO4 cell 14250 (1/2 AA), 3.2 V, 200-280 mAh |  | 4.00 | 4.00 |  |

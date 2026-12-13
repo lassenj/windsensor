@@ -34,7 +34,7 @@ HIGH_OHM = 0.01                 # the M-ohm 1 % resistors of the BQ25504 divider
 
 # mechanical and other parts: (group, qty per sensor, part, unit price, first buy price, source, note)
 MECH = [
-    ("printed", 1, "head P-01a/b, P-02, P-03 (~12 cm3) + base housing and lid (not designed yet), PETG ~45 g "
+    ("printed", 1, "head P-01a/b, P-02, P-03 (~14 cm3) + base housing and lid (not designed yet), PETG ~45 g "
      "incl. waste", 0.90, 20.00, "est", "1 kg spool ~20 USD"),
     ("bearing unit", 4, "ball bearing SMR74ZZ 4 x 7 x 2.5, stainless, shielded", 2.75, 11.00, "wych", ""),
     ("bearing unit", 2, "hex bolt M4 x 25 ISO 4014 / DIN 931 A4", 0.30, 5.00, "est", "pack of 10-20"),
@@ -43,7 +43,8 @@ MECH = [
     ("bearing unit", 1, "brass tube 5 x 0.45, 9 mm cut into 2 x 1.0 + 2 x 3.5", 0.15, 4.00, "est", "300 mm tube"),
     ("body", 5, "bolt M2 x 6 ISO 4762 A4", 0.08, 5.00, "est", "pack of 50-100"),
     ("body", 5, "nut M2 ISO 4032 A4", 0.04, 3.00, "est", "pack of 50-100"),
-    ("vane", 1, "brass rod D8, 13.6 mm (counterweight)", 0.40, 4.00, "est", "100 mm rod"),
+    ("vane", 1, "hex bolt M8 x 20 ISO 4017 A4, head cut off, cut to 13.8 mm (counterweight)", 0.40, 4.00, "est",
+     "pack of 10"),
     ("mast", 1, "carbon tube 8 x 6, ~0.5 m", 4.00, 8.00, "est", "1 m tube"),
     ("mast", 1, "2-core cable, ~0.7 m, through the rod", 0.40, 4.00, "est", "5 m roll"),
     ("base", 1, "LiFePO4 cell 14250 (1/2 AA), 3.2 V, 200-280 mAh", 4.00, 4.00, "est", ""),

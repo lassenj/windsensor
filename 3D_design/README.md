@@ -9,7 +9,7 @@ python tern_head.py
 ```
 
 The script builds the printed and purchased parts in one coordinate system (z = 0 at the body
-top, Z = spindle axis, rod towards −X), solves the brass counterweight for static balance of
+top, Z = spindle axis, rod towards −X), solves the counterweight (M8 stainless) for static balance of
 the vane, checks every pair of parts for interference and the moving parts for clearance over a
 full turn, and writes STEP, STL, the section drawing, the pictures and the assembly pictures
 (`../assembly/images/`). A full run takes about 5 minutes (the head board's KiCad STEP is loaded from

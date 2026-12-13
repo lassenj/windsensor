@@ -23,17 +23,18 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
 - [ ] Bolt shank: check the real shank diameter of the bought M4×25 bolts against the 4 mm bearing bore
       (rolled threads can have a reduced shank ~3.3 mm – then the bolt does not work as a shaft)
 - [ ] Nut preload: no axial play but free spin – test on the first build; epoxy type for the hub pocket
-- [ ] **Optimise for 3D printing** – print orientation per part, support-free overhangs (vane booms, cup shells,
-      rotor flange), FDM allowances on holes/fits, material (ASA/PETG), test coupons
+- [x] Vane and rotor printable upright without support: vane one plate joined to the hub, flat bottom; rotor
+      flat bottom, teardrop cups (45° max), flat bars 2 × 6.4; counterweight M8 stainless (bolt, head cut off)
+- [ ] **Optimise for 3D printing** – FDM allowances on holes/fits, material (ASA/PETG), test coupons
 - [ ] **Optimise assembly** – assembly order, press fits (bearings), glue points (nut pocket, magnet),
       drip edges, cable routing through the rod, serviceability
 - [ ] Base housing and lid in build123d (solar cells, PCB-03 with BQ25504, LiFePO4 14250), top-level "Tern" assembly
       (head + rod + base)
 - [x] Retire `model.py` (rev A), the ZWCAD drawing set (rev B) and the Onshape scripts: moved to `_bak/`
 - [ ] Purchased-part sourcing: SMR74ZZ, M4×25 ISO 4014 A4, nyloc M4 A4, M2×6 + M2 nuts A4, brass tube 5 × 0.45,
-      magnets D4×2 diametric
+      magnets D4×2 diametric, M8×20 ISO 4017 A4 (counterweight)
 - [ ] **Test print + build** – print all parts, fit bearings, bolts, spacers, magnets; spin-down and start-up
-      test of rotor and vane; balance the vane by trimming the brass
+      test of rotor and vane; balance the vane by filing the counterweight
 - [ ] add sealing edge  to the housing so we can fill with conventional silicone sealant. 
 
 ## Electronics

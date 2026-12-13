@@ -18,7 +18,7 @@ photos of a real build will follow. Time: about 1 hour plus epoxy curing.
 | 2 + 2 | brass tube 5 × 0.45 (ID 4.1), cut to 1.0 and 3.5 mm | spacers |
 | 2 | magnet Ø4 × 2, diametrically magnetised, N35 | |
 | 5 + 5 | bolt M2 × 6 ISO 4762 A4, nut M2 ISO 4032 A4 | close the body |
-| 1 | brass rod Ø8 × 13.6 | vane counterweight |
+| 1 | hex bolt M8 × 20 ISO 4017 / DIN 933 A4, head cut off, cut to 13.8 mm | vane counterweight |
 | 1 | PCB-04 head board with E73, TMAG5273 and TMR latch, 14.2 × 23.6 × 0.8 | [cost and sources](../bom/README.md) |
 | 1 | carbon tube 8 × 6 | mast rod |
 | – | 2-part epoxy (slow), neutral-cure silicone sealant, 2-core cable, PTFE vent sticker | |
@@ -29,8 +29,9 @@ Tools: 7 mm wrench, small flat-nose pliers, 1.5 mm hex key, side cutter.
 slide into a bearing. Some cheap bolts have a thinner shank (rolled thread); those don't work
 as shafts.
 
-**Printing:** print both body halves split face down, without supports. Vane and rotor:
-see [`backlog.md`](../backlog.md) (print orientation is still open). Check that the
+**Printing:** print both body halves split face down, without supports. Vane and rotor
+print standing upright on their flat bottoms (as in the pictures), without supports: no
+surface is flatter than 45°, only the pocket ceilings are bridged. Check that the
 bearings drop into their seats in both halves.
 
 ## 1 · Build the two bearing units
@@ -94,7 +95,8 @@ Keep the two units apart while the epoxy cures – the magnets pull them togethe
 The hubs are the housings for the bolt ends: a hex pocket slides over spacer and nut,
 and a blind bore takes the thread end.
 
-1. Glue the brass counterweight into the vane holder.
+1. Cut the head off the M8 bolt and cut the threaded part to 13.8 mm; deburr. Glue it into
+   the vane's holder.
 2. Fill the vane's hub pocket about half with epoxy and push the vane onto the top nut
    until the pocket rests on the nut. Wipe off any epoxy that reaches the body: the hub
    must not touch the body (0.5 mm gap).
@@ -108,7 +110,7 @@ and a blind bore takes the thread end.
 
 Checks:
 - the vane balances: hold the head with the axis horizontal; the vane stays put at any angle
-  (if it doesn't, trim the brass);
+  (if it doesn't, file the counterweight shorter);
 - the rotor spins freely and runs down slowly; the vane turns with a light breath;
 - the readings: vane angle and rotor pulses arrive over BLE (calibration: see the backlog).
 

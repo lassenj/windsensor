@@ -3,7 +3,8 @@
     python tern_head.py            build, check, export STEP/STL, section drawing, preview and assembly images
 
 Rev C5. Layout, bottom to top: cup rotor below the body (clear of the 30 deg rod), body with the
-electronics, vane on top with a triangular fin close to the axis.
+electronics, vane on top: one plate from the tail to the hub, counterweight (M8 stainless) opposite.
+Vane and rotor print standing upright on a flat bottom, no overhang flatter than 45 deg.
 
 Coordinates in mm. Z = spindle axis (up), +X = forward, the rod runs aft-down (-X) at 30 deg below
 horizontal. z = 0 is the top face of the body.
@@ -23,12 +24,12 @@ One bearing unit, used twice (vane: body top, pointing up; rotor: body bottom, p
   hub (vane / rotor) = housing: hex pocket open towards the body slides over the nut, blind bore over the
   thread end, filled with epoxy -> the hub is glued onto nut and bolt, closed on top
   magnet D4x2 diametric glued on the bolt head; the sensor sits on the axis in front of it:
-  TMAG5273 (vane angle) at the top and DRV5032 (rotor pulses) at the bottom of the E73 carrier PCB-04
+  TMAG5273 (vane angle) at the top and a TMR latch (rotor pulses) at the bottom of the head board PCB-04
 """
 import math
 from pathlib import Path
 
-from build123d import (Axis, Box, Color, Compound, Plane, Polyline, Pos, RegularPolygon, Rot, Solid, Sphere,
+from build123d import (Axis, Box, Color, Compound, Cone, Plane, Polyline, Pos, RegularPolygon, Rot, Solid, Sphere,
                        export_step, export_stl, extrude, make_face, revolve, section)
 
 HERE = Path(__file__).resolve().parent
@@ -36,7 +37,8 @@ ROOT = HERE.parent
 REV = "revC5"
 
 RHO_PRINT = 1.27e-3   # g/mm3, PETG solid (ASA 1.07)
-RHO_BRASS = 8.47e-3   # g/mm3, CuZn39Pb3
+RHO_BRASS = 8.47e-3   # g/mm3, CuZn39Pb3 (spacers)
+RHO_STEEL = 7.95e-3   # g/mm3, stainless A2/A4
 
 # ---------------------------------------------------------------- parameters (mm)
 # bearing unit, local coordinate u = depth into the body from its outer face (negative = into the hub)
@@ -74,15 +76,23 @@ RODBORE_R, RODBORE_S0 = 4.0, 11.0       # rod bore = rod (clamped by the halves)
 RODPASS_R = 3.0                         # wire passage into the cavity
 ROD_R, ROD_ID_R, ROD_SHOWN = 4.0, 3.0, 150.0
 
-Z_ARM = Z_ROTOR_FACE - 17.0             # cup centre height
-CUP_RAD, CUP_SR, CUP_WALL = 34.0, 9.0, 0.8
-ARM_R, ARM_X0 = 1.25, 5.0
+# rotor: 3 cups, each a "teardrop" half shell (sphere band +-45 deg, 45 deg cone roof, flat floor on the print bed)
+# so the rotor prints upright without support; inner volume = the rev C4 hemisphere cup (r 8.2)
+CUP_RAD, CUP_WALL = 34.0, 0.8
+CUP_VOL = 2 / 3 * math.pi * 8.2 ** 3    # 1155 mm3 per cup
+CUP_TOP = Z_ROTOR_FACE - 8.0            # -61.2: cup top as rev C4 (keeps the clearance to the rod)
+ARM_X0, ARM_T = 5.0, 2.0                # arm: flat bar 2 mm thick, 1/3 of the cup height, on the print bed
 
-Z_BOOM, BOOM_R = 5.0, 1.5               # vane booms
-FIN = [(-6.0, Z_BOOM - 1.5), (-68.0, Z_BOOM - 1.5), (-68.0, Z_BOOM + 38.5)]   # triangle in XZ
-FIN_T = 1.2
-X_HOLDER, HOLDER_R, BRASS_R = 8.0, 5.0, 4.0
+# vane: one plate (fin) from the tail to the hub, over the full hub height; prints upright on its flat bottom
 SKIRT_R = 7.5                           # vane rain skirt over the body top (body r 6)
+Z_VBED = -2.0                           # vane bottom = skirt bottom = print bed
+FIN_T, WEB_T = 1.2, 2.0                 # fin plate; web carrying the counterweight holder
+FIN_TOP, FIN_FLAT = 43.5, 11.0          # fin height at the tail; flat top at the tail
+FIN_REF = [(-6.0, 3.5), (-68.0, 3.5), (-68.0, 43.5)]   # rev C4 fin triangle: the new fin keeps its area moment
+Z_BOOM = 5.0                            # counterweight axis
+X_HOLDER, HOLDER_R = 8.0, 5.0
+CW_D, CW_D2 = 8.0, 7.188                # counterweight: M8 thread (stainless bolt, head cut off); pitch diameter
+                                        # for its mass
 
 CAR_W, CAR_T = 14.2, 0.8                # PCB-04 carrier, y -1.6..-0.8, in a groove of the -Y half
 CAR_TOP = -U_MAG_END - SENSOR_GAP       # -14.8
@@ -275,24 +285,69 @@ def body_halves(b):
     return hp, hn
 
 
-def vane_without_counterweight():
-    top_u = U_BOLT_END - 1.0                                        # hub end 1 mm past the bolt end
+def area_moment(pts):
+    """area and first moment about the Z axis (sum of area * x) of a closed (x, z) polygon"""
+    A = Mx = 0.0
+    for (x0, z0), (x1, z1) in zip(pts, pts[1:] + pts[:1]):
+        c = x0 * z1 - x1 * z0
+        A += c / 2
+        Mx += (x0 + x1) * c / 6
+    return abs(A), Mx if A > 0 else -Mx
+
+
+def vane_top():
+    return -(U_BOLT_END - 1.0)                                      # hub end 1 mm past the bolt end: 17.5
+
+
+def fin_pts(x_tail):
+    return [(-HUB_R + 0.5, Z_VBED), (x_tail, Z_VBED), (x_tail, FIN_TOP), (x_tail + FIN_FLAT, FIN_TOP),
+            (-HUB_R + 0.5, vane_top())]
+
+
+def web_pts(L):
+    xe = X_HOLDER + L + 1
+    return [(HUB_R - 0.5, Z_VBED), (xe, Z_VBED), (xe, Z_BOOM + HOLDER_R), (HUB_R - 0.5, vane_top())]
+
+
+def fin_tail():
+    """tail position: the fin's side area has the same moment about the axis (area x lever arm) as rev C4's"""
+    ref = area_moment(FIN_REF)[1]
+    lo, hi = -120.0, -20.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if area_moment(fin_pts(mid))[1] < ref else (lo, mid)
+    return round((lo + hi) / 2, 1)
+
+
+def teardrop_x(r, zc, x0, x1):
+    """bar along X with a teardrop section (circle + 45 deg roof), for holes printed with X horizontal"""
+    c = cyl((x0, 0, zc), (x1, 0, zc), r)
+    k = r / math.sqrt(2)
+    tri = make_face(Plane(origin=(x0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) *
+                    Polyline((-k, zc + k), (k, zc + k), (0, zc + r * math.sqrt(2)), close=True))
+    return c + extrude(tri, amount=x1 - x0)
+
+
+def vane_without_counterweight(x_tail):
+    top = vane_top()
     cut = hub_seat(Z_VANE_FACE, -1)
-    hub = rev_z([(0, HUB_GAP), (SKIRT_R - 1.0, HUB_GAP), (SKIRT_R - 1.0, -2.0), (SKIRT_R, -2.0), (SKIRT_R, HUB_GAP + 1.2),
-                 (HUB_R, HUB_GAP + 3.1), (HUB_R, -top_u), (0, -top_u)])
-    boom = cyl((FIN[1][0], 0, Z_BOOM), (-HUB_R + 0.5, 0, Z_BOOM), BOOM_R)
-    fin = extrude(profile(FIN), amount=FIN_T / 2, both=True)
-    return hub + boom + fin - cut
+    hub = rev_z([(0, HUB_GAP), (SKIRT_R - 1.0, HUB_GAP), (SKIRT_R - 1.0, Z_VBED), (SKIRT_R, Z_VBED),
+                 (SKIRT_R, HUB_GAP + 1.2), (HUB_R, HUB_GAP + 3.1), (HUB_R, top), (0, top)])
+    fin = extrude(profile(fin_pts(x_tail)), amount=FIN_T / 2, both=True)
+    fin -= zcyl(SKIRT_R - 1.0, Z_VBED - 1, HUB_GAP)                 # keep the skirt free inside
+    return hub + fin - cut
 
 
 def counterweight(L):
-    """printed boom + holder for a brass D8 x L (holder minus bore), and the brass itself"""
-    x0 = X_HOLDER
-    printed = cyl((HUB_R - 0.5, 0, Z_BOOM), (x0 + 0.5, 0, Z_BOOM), BOOM_R)
-    printed += cyl((x0, 0, Z_BOOM), (x0 + L + 1, 0, Z_BOOM), HOLDER_R)
-    printed -= cyl((x0 + 1, 0, Z_BOOM), (x0 + L + 2, 0, Z_BOOM), BRASS_R + 0.1)
-    brass = cyl((x0 + 1, 0, Z_BOOM), (x0 + 1 + L, 0, Z_BOOM), BRASS_R)
-    return printed, brass
+    """printed web + holder for an M8 x L stainless counterweight (holder minus bore), and the counterweight.
+    Holder: teardrop section on a flat foot down to the print bed; bore teardrop too (no support)."""
+    x0, xe = X_HOLDER, X_HOLDER + L + 1
+    printed = extrude(profile(web_pts(L)), amount=WEB_T / 2, both=True)
+    printed -= zcyl(SKIRT_R - 1.0, Z_VBED - 1, HUB_GAP)
+    printed += teardrop_x(HOLDER_R, Z_BOOM, x0, xe) + box(x0, -HOLDER_R, Z_VBED, xe, HOLDER_R, Z_BOOM)
+    printed -= teardrop_x(CW_D / 2 + 0.1, Z_BOOM, x0 + 1, xe + 1)
+    weight = cyl((x0 + 1, 0, Z_BOOM), (x0 + 1 + L, 0, Z_BOOM), CW_D2 / 2)
+    return printed, weight
 
 
 def moment_x(shape, rho):
@@ -300,36 +355,67 @@ def moment_x(shape, rho):
 
 
 def vane():
-    """vane + brass, brass length solved for static balance about the axis (centre of mass on Z)"""
-    base = vane_without_counterweight()
-    m_tail = moment_x(base, RHO_PRINT)
+    """vane + counterweight: tail from the fin area moment (as rev C4), counterweight length solved for static
+    balance about the axis (centre of mass on Z)"""
+    x_tail = fin_tail()
+    base = vane_without_counterweight(x_tail)
 
     def total(L):
         p, b = counterweight(L)
-        return moment_x(base + p, RHO_PRINT) + moment_x(b, RHO_BRASS)
+        return moment_x(base + p, RHO_PRINT) + moment_x(b, RHO_STEEL)
     lo, hi = 1.0, 60.0
-    for _ in range(30):
+    for _ in range(25):
         mid = (lo + hi) / 2
         lo, hi = (lo, mid) if total(mid) > 0 else (mid, hi)
     L = round((lo + hi) / 2, 1)
+    base = vane_without_counterweight(x_tail)
+    m_tail = moment_x(base, RHO_PRINT)
     p, b = counterweight(L)
     v = base + p
-    return (part(v, f"P-02 Vane ({REV})", BLUE), part(b, f"Brass counterweight D8x{L} (vane)", BRASS), L, m_tail)
+    return (part(v, f"P-02 Vane ({REV})", BLUE), part(b, f"Counterweight M8x{L} stainless (vane)", STEEL), L, m_tail,
+            x_tail)
+
+
+def teardrop(r, xc, zc, z_floor):
+    """sphere r at (xc, 0, zc) with a 45 deg cone roof (tangent), cut flat at z_floor"""
+    k = r / math.sqrt(2)
+    t = Pos(xc, 0, zc) * Sphere(r) + Pos(xc, 0, zc + k + k / 2) * Cone(k, 0, k)
+    return t - box(xc - r - 1, -r - 1, z_floor - 2 * r, xc + r + 1, r + 1, z_floor)
+
+
+def cup_geometry():
+    """inner radius for the cup volume; outer = inner + wall; centre so the cup top stays at CUP_TOP"""
+    def vol(ri):
+        ro = ri + CUP_WALL
+        zc = CUP_TOP - ro * math.sqrt(2)
+        z_bed = zc - ro / math.sqrt(2)
+        t = teardrop(ri, 0, zc, z_bed + CUP_WALL)
+        return t.volume / 2
+    lo, hi = 6.0, 10.0
+    for _ in range(25):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if vol(mid) < CUP_VOL else (lo, mid)
+    ri = (lo + hi) / 2
+    ro = ri + CUP_WALL
+    zc = CUP_TOP - ro * math.sqrt(2)
+    return ri, ro, zc, zc - ro / math.sqrt(2)
 
 
 def rotor():
     F = Z_ROTOR_FACE
+    ri, ro, zc, z_bed = cup_geometry()
     z_top = F - HUB_GAP
-    z_bot = Z_ARM - 4.0
     cut = hub_seat(F, +1)
-    hub = rev_z([(0, z_top), (HUB_R, z_top), (HUB_R, Z_ARM + 6.0), (6.5, Z_ARM + 3.5), (6.5, z_bot), (0, z_bot)])
-    cup = Pos(CUP_RAD, 0, Z_ARM) * Sphere(CUP_SR) - Pos(CUP_RAD, 0, Z_ARM) * Sphere(CUP_SR - CUP_WALL)
-    cup -= box(CUP_RAD - CUP_SR - 1, -CUP_SR - 1, Z_ARM - CUP_SR - 1, CUP_RAD + CUP_SR + 1, 0.0, Z_ARM + CUP_SR + 1)
-    cup += cyl((ARM_X0, 0, Z_ARM), (CUP_RAD - CUP_SR + 0.6, 0, Z_ARM), ARM_R)
+    hub = rev_z([(0, z_top), (HUB_R, z_top), (HUB_R, z_bed + 10.0), (6.5, z_bed + 7.5), (6.5, z_bed), (0, z_bed)])
+    inner = teardrop(ri, CUP_RAD, zc, z_bed + CUP_WALL)
+    cup = teardrop(ro, CUP_RAD, zc, z_bed) - inner
+    cup -= box(CUP_RAD - ro - 1, -ro - 1, z_bed - 1, CUP_RAD + ro + 1, 0.0, CUP_TOP + 1)    # open towards -Y
+    arm_h = (CUP_TOP - z_bed) / 3
+    cup += box(ARM_X0, -ARM_T / 2, z_bed, CUP_RAD, ARM_T / 2, z_bed + arm_h) - inner
     r = hub
     for a in (0, 120, 240):
         r += Rot(0, 0, a) * cup
-    return part(r - cut, f"P-03 Rotor ({REV})", ORANGE)
+    return part(r - cut, f"P-03 Rotor ({REV})", ORANGE), (ri, ro, zc, z_bed, arm_h)
 
 
 # ---------------------------------------------------------------- purchased parts and electronics
@@ -564,8 +650,8 @@ def assembly_images(hp, hn, v, brass, r, U_vane, U_rotor, elec, bolts, nuts, out
 def main():
     full = body()
     hp, hn = body_halves(full)
-    v, brass, L, m_tail = vane()
-    r = rotor()
+    v, brass, L, m_tail, x_tail = vane()
+    r, (cri, cro, czc, cbed, carm) = rotor()
     U_vane = bearing_unit(Z_VANE_FACE, -1, "vane")
     U_rotor = bearing_unit(Z_ROTOR_FACE, +1, "rotor")
     elec = electronics()
@@ -575,15 +661,21 @@ def main():
     purchased = list(U_vane.values()) + list(U_rotor.values()) + [brass] + elec + bolts + nuts
     allp = printed + purchased + [rod]
 
-    print(f"body length {-Z_ROTOR_FACE:.1f} mm, rod joint z {JOINT_Z:.1f}, cups z {Z_ARM:.1f}")
+    print(f"body length {-Z_ROTOR_FACE:.1f} mm, rod joint z {JOINT_Z:.1f}")
+    fa, fm = area_moment(fin_pts(x_tail))
+    ra, rm = area_moment(FIN_REF)
+    print(f"vane fin: tail x {x_tail}, area {fa:.0f} mm2 (rev C4 {ra:.0f}), centroid {fm / fa:+.1f} mm "
+          f"(rev C4 {rm / ra:+.1f}), height {FIN_TOP - Z_VBED:.1f}")
+    print(f"rotor cups: inner r {cri:.2f}, outer r {cro:.2f}, centre z {czc:.1f}, top {CUP_TOP:.1f}, print bed z "
+          f"{cbed:.1f}, arm {ARM_T} x {carm:.1f} mm; rotor height {Z_ROTOR_FACE - HUB_GAP - cbed:.1f} mm")
     print("printed parts (PETG):")
     for p in printed:
         print(f"  {p.label:44s} {p.volume:9.1f} mm3  {RHO_PRINT * p.volume:6.2f} g  solids {len(p.solids())}")
-    mv, mb = RHO_PRINT * v.volume, RHO_BRASS * brass.volume
+    mv, mb = RHO_PRINT * v.volume, RHO_STEEL * brass.volume
     cg = (mv * v.center().X + mb * brass.center().X) / (mv + mb)
-    print(f"vane: tail moment without counterweight {m_tail:.1f} g*mm -> brass D8x{L} ({mb:.2f} g),"
+    print(f"vane: tail moment without counterweight {m_tail:.1f} g*mm -> counterweight M8x{L} stainless ({mb:.2f} g),"
           f" vane total {mv + mb:.2f} g, centre of mass x {cg:+.3f} mm")
-    print(f"  Izz vane {inertia_zz(v, RHO_PRINT) + inertia_zz(brass, RHO_BRASS):.0f} g*mm2,"
+    print(f"  Izz vane {inertia_zz(v, RHO_PRINT) + inertia_zz(brass, RHO_STEEL):.0f} g*mm2,"
           f" rotor {inertia_zz(r, RHO_PRINT):.0f} g*mm2")
 
     bad = interference(allp)
@@ -616,7 +708,7 @@ def main():
     section_drawing([full_p, v, r] + purchased + [rod], img / f"head_{REV}_section.png",
                     ROOT / f"3D_design/drawings/head_{REV}_section.pdf",
                     str(ROOT / f"3D_design/drawings/head_{REV}_section.dxf"),
-                    f'TAKE FIVE wind sensor "Tern" - head {REV}\nsection Y=0, brass D8x{L}')
+                    f'TAKE FIVE wind sensor "Tern" - head {REV}\nsection Y=0, counterweight M8x{L}')
     assembly_images(hp, hn, v, brass, r, U_vane, U_rotor, elec, bolts, nuts, ROOT / "assembly/images")
     print("exported STEP, STL, preview, section and assembly images")
 
