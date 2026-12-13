@@ -29,8 +29,8 @@
   are housings: a hex pocket slides over the nut and the thread end and is glued with epoxy.
 - **Sensing:** a Ø4 × 2 diametric magnet is glued on each bolt head, on the axis.
   The E73 carrier board PCB-04 holds both sensors: a TMAG5273 3D Hall sensor (I²C) at its
-  top end reads the vane angle, a DRV5032 Hall switch at its bottom end counts rotor turns
-  (2 pulses per turn).
+  top end reads the vane angle, a TMR latch at its bottom end counts rotor turns
+  (2 edges per turn).
 - **Vane:** triangular fin (1240 mm², centroid 47 mm aft of the axis), balanced by a brass
   Ø8 counterweight whose length the model solves.
 - **Base** at the mast top: BQ25570 solar harvester, LiFePO4 14250 cell, flexible solar
@@ -70,6 +70,7 @@ Older revisions (rev A model, rev B drawing set, rev C1 Onshape exports) are in 
 |---|---|
 | [`3D_design/`](3D_design/) | rev C5 model (`tern_head.py`), STEP/STL exports, section drawing |
 | [`assembly/`](assembly/) | step-by-step assembly guide with pictures |
+| [`bom/`](bom/) | bill of materials and cost estimate |
 | [`electronics/`](electronics/) | rev C PCB plan; PCB-03 base and PCB-04 head (ECAD to come) |
 | [`software/`](software/) | firmware (to come) |
 | [`docs/images/`](docs/images/) | pictures for this README |

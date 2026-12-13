@@ -60,7 +60,7 @@ rod at 30°, one ball-bearing unit for vane and rotor, body in two bolted halves
       (NMEA 0183/2000, SignalK, Wi-Fi); housing, power from the boat supply
 
 ## Documentation
-- [ ] **Create bill of materials (BOM)** – printed parts, purchased parts with sources and prices, PCBs, rod,
-      fasteners, consumables
+- [x] Bill of materials and cost estimate (`bom/`): ~71 USD per sensor in a batch of 5, ~203 USD for a single one
+- [ ] BOM: LCSC numbers for TMR latch, LIS2DW12, passives, BQ25504 inductor; real prices for cell, solar, base
 - [x] Assembly guide with rendered pictures (`assembly/README.md`)
 - [ ] Installation guide (photos of a real build), calibration procedure

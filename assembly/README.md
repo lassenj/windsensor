@@ -19,7 +19,7 @@ photos of a real build will follow. Time: about 1 hour plus epoxy curing.
 | 2 | magnet Ø4 × 2, diametrically magnetised, N35 | |
 | 5 + 5 | bolt M2 × 6 ISO 4762 A4, nut M2 ISO 4032 A4 | close the body |
 | 1 | brass rod Ø8 × 13.6 | vane counterweight |
-| 1 | PCB-04 E73 carrier with TMAG5273 and DRV5032, 14.2 × 23.6 × 0.8 | |
+| 1 | PCB-04 head board with E73, TMAG5273 and TMR latch, 14.2 × 23.6 × 0.8 | [cost and sources](../bom/README.md) |
 | 1 | carbon tube 8 × 6 | mast rod |
 | – | 2-part epoxy (slow), neutral-cure silicone sealant, 2-core cable, PTFE vent sticker | |
 
@@ -65,8 +65,8 @@ Keep the two units apart while the epoxy cures – the magnets pull them togethe
 
 1. Pull the cable through the rod and solder it to the carrier.
 2. Lay the carrier into the groove, E73 module facing up, with the **TMAG5273 at the top**
-   (under the vane magnet) and the DRV5032 at the bottom. Both chips sit on the axis,
-   1.7–1.9 mm from the magnets.
+   (under the vane magnet) and the TMR latch at the bottom. Both chips sit on the axis,
+   1.6 mm (vane) and 2.4 mm (rotor) from the magnets.
 3. Fix the carrier with a dab of silicone at each end.
 4. Lay the rod into its half socket, pushed in up to the step.
 
