@@ -64,7 +64,9 @@ Steps:
    - Front (left): E73 with the antenna end up, 3.4 mm below the top edge; TMAG5273 above it, turned so its
      Hall elements sit on the vane axis, 1.15 mm below the edge (2.65 mm from the magnet face).
    - Back (right): TMR latch on the rotor axis, 2.15 mm above the bottom edge (3.65 mm from the magnet);
-     LIS2DW12, BME280, decoupling, I²C pull-ups, SWD pads (3 round), cable pads VBAT/GND (2 square), GND fill.
+     LIS2DW12, BME280, decoupling, I²C pull-ups, SWD pads (3 round), GND fill, and the cable pads VBAT/GND
+     (2 square) at the bottom on the rod side. Seen from the front the board's right is the model's −X, where
+     the rod enters.
    - The four TMAG5273 wires pass the antenna in the 0.6 mm strips between module and board edge
      (SDA/SCL on the front, VBAT/GND on the back). No copper under the antenna end (keep-out in the footprint).
    - Front tracks only under the middle of the module, clear of the E73's own bottom pads; vias there tented.
@@ -74,7 +76,12 @@ Steps:
      51 mT with tolerances → A1 in its **80 mT range**; TMR latch 15.8 mT = 9 × BOP, 8 ms per state at 40 m/s.
    - The routing is done by a small grid router ([`tools/kipcb.py`](tools/kipcb.py)) – fine for 13 nets on a
      tiny board, but worth a look in KiCad before ordering (`PCB-04_head/PCB-04_head.kicad_pcb`).
-5. [ ] Board STEP back into the 3D model, fit check
+5. [x] Fit check (2026-12-13): the board's KiCad STEP (`PCB-04_head/PCB-04_head.step`, exported by hand with
+   `kicad-cli pcb export step --user-origin 100x100mm --subst-models`) is placed in `3D_design/tern_head.py`
+   together with a 13 × 18 × 3.0 mm block for the E73 (now 3.0 mm, as in the Ebyte drawing). No interference.
+   Gaps: E73 to the +Y half 0.44 mm, board in its groove 0.10 mm at the ends, carbon rod end to the board
+   edge 0.48 mm, electronics to the M2 bolts 1.23 mm, turning bolt/nut/magnet to anything 0.40 mm; magnets to
+   the nearest chip 1.6 mm (vane) and 2.4 mm (rotor).
 6. [ ] Order (JLCPCB, 0.8 mm, assembly), bring-up
 
 Risks:

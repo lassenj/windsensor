@@ -87,7 +87,7 @@ SKIRT_R = 7.5                           # vane rain skirt over the body top (bod
 CAR_W, CAR_T = 14.2, 0.8                # PCB-04 carrier, y -1.6..-0.8, in a groove of the -Y half
 CAR_TOP = -U_MAG_END - SENSOR_GAP       # -14.8
 CAR_BOT = CAR_TOP - CAR_LEN             # -38.4
-E73_W, E73_L, E73_T = 13.0, 18.0, 2.0
+E73_W, E73_L, E73_T = 13.0, 18.0, 3.0        # Ebyte drawing: 13 x 18 x 3.0
 E73_TOP = CAR_TOP - 3.4
 
 SEAL = 0.8                              # sealing bevel on the split edge, per half (V-groove 1.6 x 0.8)
@@ -333,7 +333,28 @@ def rotor():
 
 
 # ---------------------------------------------------------------- purchased parts and electronics
+PCB04_STEP = ROOT / "electronics/PCB-04_head/PCB-04_head.step"
+
+
 def electronics():
+    """PCB-04 from its KiCad STEP (electronics/PCB-04_head/layout.py; origin at the board top edge on the axis,
+    x to the right seen from the front, y up, z out of the front). The front faces +Y here, so
+    board x -> model -X, board y -> model +Z, board z -> model +Y, board back face at y = -1.6.
+    Returns [board with passives, TMAG5273, TMR latch, E73 block] (the E73 has no 3D model in KiCad)."""
+    if PCB04_STEP.exists():
+        from build123d import Location, import_step
+        loc = Location(Plane(origin=(0, -1.6, CAR_TOP), x_dir=(-1, 0, 0), z_dir=(0, 1, 0)))
+        kids = list(import_step(str(PCB04_STEP)).children)
+        pick = lambda name: [c.moved(loc) for c in kids if c.label == name]
+        tmag, tmr = pick("SOT-23-6"), pick("SOT-23-3")
+        rest = [c.moved(loc) for c in kids if c.label not in ("SOT-23-6", "SOT-23-3")]
+        return [
+            part(Compound(rest), "PCB-04 head board with passives, LIS2DW12, BME280 (KiCad STEP)", PCB),
+            part(tmag[0], "TMAG5273A1 SOT-23-6 (vane angle)", CHIP),
+            part(tmr[0], "TMR bipolar latch SOT-23-3 (rotor)", CHIP),
+            part(box(-E73_W / 2, -0.8, E73_TOP - E73_L, E73_W / 2, -0.8 + E73_T, E73_TOP), "E73-2G4M08S1C (antenna end up)",
+                 Color(0.75, 0.75, 0.78)),
+        ]
     return [
         part(box(-CAR_W / 2, -1.6, CAR_BOT, CAR_W / 2, -1.6 + CAR_T, CAR_TOP), "PCB-04 E73 carrier with TMAG5273 + DRV5032", PCB),
         part(box(-0.8, -0.8, CAR_TOP - 3.1, 0.8, 0.65, CAR_TOP - 0.2), "TMAG5273A2 SOT-23-6 (vane angle, X-Z axes)", CHIP),
@@ -383,9 +404,25 @@ def inertia_zz(shape, rho):
 
 
 # ---------------------------------------------------------------- outputs
-def mesh(shape, tol=0.02, ang=0.1):
+def mesh(shape, tol=0.02, ang=0.1, max_edge=1.5):
+    """triangles; long ones are split so the painter's sort in preview_png gets the depth order right"""
     verts, tris = shape.tessellate(tol, ang)
-    return [(v.X, v.Y, v.Z) for v in verts], tris
+    verts = [(v.X, v.Y, v.Z) for v in verts]
+    out = []
+    todo = [tuple(t) for t in tris]
+    while todo:
+        t = todo.pop()
+        p = [verts[i] for i in t]
+        e = [math.dist(p[k], p[(k + 1) % 3]) for k in range(3)]
+        if max(e) <= max_edge:
+            out.append(t)
+            continue
+        k = e.index(max(e))                                # split the longest edge at its middle
+        a, b, c = t[k], t[(k + 1) % 3], t[(k + 2) % 3]
+        verts.append(tuple((u + v) / 2 for u, v in zip(verts[a], verts[b])))
+        m = len(verts) - 1
+        todo += [(a, m, c), (m, b, c)]
+    return verts, out
 
 
 def preview_png(parts, path, elev=18, azim=-60, zoom=1.3, size=(8, 9), labels=()):

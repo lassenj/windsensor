@@ -5,8 +5,10 @@
 
 Board 14.2 x 23.6 x 0.8 mm (3D_design/tern_head.py: CAR_W, CAR_LEN, CAR_T). Board coordinates here: origin at the
 top edge on the axis, x to the right seen from the front, y down; top = vane end, bottom = rotor end.
+In the 3D model the front faces +Y, so board x = model -X (the rod side is the board's right), board y = CAR_TOP - z.
 Front: E73 module (antenna end up, 3.4 mm below the top edge), TMAG5273 above it with its Hall elements on the axis.
-Back: TMR latch on the axis at the bottom edge, accelerometer, BME280, passives, SWD and cable pads, GND fill.
+Back: TMR latch on the axis at the bottom edge, accelerometer, BME280, passives, SWD pads, GND fill; cable pads at
+the bottom right, next to where the rod enters. VBAT rail down the left edge, GND rail down the right edge.
 The four TMAG5273 wires pass the antenna in the 0.6 mm strips between module and board edge (both layers),
 all other connections are found by tools/kipcb.py; KiCad's DRC checks the result.
 """
@@ -49,8 +51,8 @@ PLACE = {
     "C1": (-2.6, 18.2, 0, "B"),
     "U3": (0.0, 21.45, 90, "B"),         # TMR latch: long side across the board (sensing axis = board x, check datasheet)
     "C6": (2.6, 21.9, 90, "B"),
-    "TP1": (-5.55, 22.6, 0, "B"),
-    "TP2": (-5.5, 19.95, 0, "B"),
+    "TP1": (5.6, 22.6, 0, "B"),          # cable pads on the rod side (board right = model -X)
+    "TP2": (5.6, 20.0, 0, "B"),
 }
 ORDER = ["SDA", "SCL", "ACC_INT", "ROTOR", "SWCLK", "SWDIO", "NRESET", "VBAT", "GND"]
 AUTO_ORIENT = {"C1": "VBAT", "C2": "VBAT", "C5": "VBAT", "C6": "VBAT", "C7": "VBAT", "C8": "VBAT",
@@ -198,8 +200,8 @@ class Layout:
         vx, vy = P("U2", "4")
         self.track("VBAT", "F", [(vx, vy), (-2.2, vy), (-2.55, vy + 0.35)])
         self.via("VBAT", (-2.55, vy + 0.35))
-        tx, ty = P("TP1", "1")
-        self.track("VBAT", "B", [(-2.55, vy + 0.35), (-STRIP_X, vy + 0.35), (-STRIP_X, ty), (tx, ty)])  # rail to the cable pad
+        cx, cy = P("C1", "1" if self.pin_net[("C1", "1")] == "VBAT" else "2")
+        self.track("VBAT", "B", [(-2.55, vy + 0.35), (-STRIP_X, vy + 0.35), (-STRIP_X, cy), (cx, cy)])  # rail to C1
         # LIS2DW12: neighbouring pins on the same net joined directly
         self.track("VBAT", "B", [P("U4", "2"), P("U4", "3")])        # CS, SA0
         self.track("VBAT", "B", [P("U4", "9"), P("U4", "10")])       # VDD, VDD_IO
